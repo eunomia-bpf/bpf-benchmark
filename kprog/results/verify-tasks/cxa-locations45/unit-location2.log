@@ -1,0 +1,196 @@
+EEEE                                                                     [100%]
+==================================== ERRORS ====================================
+_ ERROR at setup of test_measurement_keeps_stack_sizes_and_executable_instructions _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/var/tmp/kprog-tmp/cxa-locations45/tests2'), _trace=<pluggy._tracing.TagTra...e1d100>, _basetemp=PosixPath('/var/tmp/kprog-tmp/cxa-locations45/tests2'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope='module')
+    def compiled(tmp_path_factory):
+        directory = tmp_path_factory.mktemp('frame-debug')
+        source = directory / 'input.c'
+        source.write_text('''struct cell { unsigned long value; };
+    static __attribute__((always_inline)) inline unsigned long load(struct cell *p) {
+      return p->value + 3;
+    }
+    unsigned long probe(struct cell *p) {
+      volatile unsigned long scratch[4];
+      scratch[1] = load(p);
+      return scratch[1];
+    }
+    ''')
+        bitcode, original = directory / 'input.bc', directory / 'original.mir'
+        subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-emit-llvm',
+                        '-c', str(source), '-o', str(bitcode)], check=True,
+                       capture_output=True)
+        command = ['llc-18', '-O2', '-march=bpf', '-mcpu=v4', '-bpf-stack-size=4096']
+        subprocess.run([*command, '-stop-before=prologepilog', str(bitcode),
+                        '-o', str(original)], check=True, capture_output=True)
+        text = original.read_text()
+        reduced = directory / 'measurement.mir'
+>       reduced.write_text(frame_measurement_mir(text))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+kprog/verify/test_arm64_frame_measurement_debug.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+kprog/arm64/micro-prog/arm64_frame_layout.py:314: in frame_measurement_mir
+    return compact_arm64_mir_locations(text)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+kprog/arm64/micro-prog/arm64_frame_layout.py:292: in compact_arm64_mir_locations
+    line = location.sub(lambda m: m['prefix'] + '!' + outer[m['node']]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+m = <re.Match object; span=(87, 94), match='!dbg !8'>
+
+>   line = location.sub(lambda m: m['prefix'] + '!' + outer[m['node']]
+                                                      ^^^^^^^^^^^^^^^^
+                        if m['node'] else m[0], line)
+E   KeyError: '8'
+
+kprog/arm64/micro-prog/arm64_frame_layout.py:292: KeyError
+_ ERROR at setup of test_measurement_keeps_machine_operands_and_memory_annotations _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/var/tmp/kprog-tmp/cxa-locations45/tests2'), _trace=<pluggy._tracing.TagTra...e1d100>, _basetemp=PosixPath('/var/tmp/kprog-tmp/cxa-locations45/tests2'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope='module')
+    def compiled(tmp_path_factory):
+        directory = tmp_path_factory.mktemp('frame-debug')
+        source = directory / 'input.c'
+        source.write_text('''struct cell { unsigned long value; };
+    static __attribute__((always_inline)) inline unsigned long load(struct cell *p) {
+      return p->value + 3;
+    }
+    unsigned long probe(struct cell *p) {
+      volatile unsigned long scratch[4];
+      scratch[1] = load(p);
+      return scratch[1];
+    }
+    ''')
+        bitcode, original = directory / 'input.bc', directory / 'original.mir'
+        subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-emit-llvm',
+                        '-c', str(source), '-o', str(bitcode)], check=True,
+                       capture_output=True)
+        command = ['llc-18', '-O2', '-march=bpf', '-mcpu=v4', '-bpf-stack-size=4096']
+        subprocess.run([*command, '-stop-before=prologepilog', str(bitcode),
+                        '-o', str(original)], check=True, capture_output=True)
+        text = original.read_text()
+        reduced = directory / 'measurement.mir'
+>       reduced.write_text(frame_measurement_mir(text))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+kprog/verify/test_arm64_frame_measurement_debug.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+kprog/arm64/micro-prog/arm64_frame_layout.py:314: in frame_measurement_mir
+    return compact_arm64_mir_locations(text)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+kprog/arm64/micro-prog/arm64_frame_layout.py:292: in compact_arm64_mir_locations
+    line = location.sub(lambda m: m['prefix'] + '!' + outer[m['node']]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+m = <re.Match object; span=(87, 94), match='!dbg !8'>
+
+>   line = location.sub(lambda m: m['prefix'] + '!' + outer[m['node']]
+                                                      ^^^^^^^^^^^^^^^^
+                        if m['node'] else m[0], line)
+E   KeyError: '8'
+
+kprog/arm64/micro-prog/arm64_frame_layout.py:292: KeyError
+____ ERROR at setup of test_measurement_preserves_quoted_metadata_spelling _____
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/var/tmp/kprog-tmp/cxa-locations45/tests2'), _trace=<pluggy._tracing.TagTra...e1d100>, _basetemp=PosixPath('/var/tmp/kprog-tmp/cxa-locations45/tests2'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope='module')
+    def compiled(tmp_path_factory):
+        directory = tmp_path_factory.mktemp('frame-debug')
+        source = directory / 'input.c'
+        source.write_text('''struct cell { unsigned long value; };
+    static __attribute__((always_inline)) inline unsigned long load(struct cell *p) {
+      return p->value + 3;
+    }
+    unsigned long probe(struct cell *p) {
+      volatile unsigned long scratch[4];
+      scratch[1] = load(p);
+      return scratch[1];
+    }
+    ''')
+        bitcode, original = directory / 'input.bc', directory / 'original.mir'
+        subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-emit-llvm',
+                        '-c', str(source), '-o', str(bitcode)], check=True,
+                       capture_output=True)
+        command = ['llc-18', '-O2', '-march=bpf', '-mcpu=v4', '-bpf-stack-size=4096']
+        subprocess.run([*command, '-stop-before=prologepilog', str(bitcode),
+                        '-o', str(original)], check=True, capture_output=True)
+        text = original.read_text()
+        reduced = directory / 'measurement.mir'
+>       reduced.write_text(frame_measurement_mir(text))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+kprog/verify/test_arm64_frame_measurement_debug.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+kprog/arm64/micro-prog/arm64_frame_layout.py:314: in frame_measurement_mir
+    return compact_arm64_mir_locations(text)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+kprog/arm64/micro-prog/arm64_frame_layout.py:292: in compact_arm64_mir_locations
+    line = location.sub(lambda m: m['prefix'] + '!' + outer[m['node']]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+m = <re.Match object; span=(87, 94), match='!dbg !8'>
+
+>   line = location.sub(lambda m: m['prefix'] + '!' + outer[m['node']]
+                                                      ^^^^^^^^^^^^^^^^
+                        if m['node'] else m[0], line)
+E   KeyError: '8'
+
+kprog/arm64/micro-prog/arm64_frame_layout.py:292: KeyError
+_ ERROR at setup of test_final_emission_retains_outer_file_line_column_and_scope _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/var/tmp/kprog-tmp/cxa-locations45/tests2'), _trace=<pluggy._tracing.TagTra...e1d100>, _basetemp=PosixPath('/var/tmp/kprog-tmp/cxa-locations45/tests2'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope='module')
+    def compiled(tmp_path_factory):
+        directory = tmp_path_factory.mktemp('frame-debug')
+        source = directory / 'input.c'
+        source.write_text('''struct cell { unsigned long value; };
+    static __attribute__((always_inline)) inline unsigned long load(struct cell *p) {
+      return p->value + 3;
+    }
+    unsigned long probe(struct cell *p) {
+      volatile unsigned long scratch[4];
+      scratch[1] = load(p);
+      return scratch[1];
+    }
+    ''')
+        bitcode, original = directory / 'input.bc', directory / 'original.mir'
+        subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-emit-llvm',
+                        '-c', str(source), '-o', str(bitcode)], check=True,
+                       capture_output=True)
+        command = ['llc-18', '-O2', '-march=bpf', '-mcpu=v4', '-bpf-stack-size=4096']
+        subprocess.run([*command, '-stop-before=prologepilog', str(bitcode),
+                        '-o', str(original)], check=True, capture_output=True)
+        text = original.read_text()
+        reduced = directory / 'measurement.mir'
+>       reduced.write_text(frame_measurement_mir(text))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+kprog/verify/test_arm64_frame_measurement_debug.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+kprog/arm64/micro-prog/arm64_frame_layout.py:314: in frame_measurement_mir
+    return compact_arm64_mir_locations(text)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+kprog/arm64/micro-prog/arm64_frame_layout.py:292: in compact_arm64_mir_locations
+    line = location.sub(lambda m: m['prefix'] + '!' + outer[m['node']]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+m = <re.Match object; span=(87, 94), match='!dbg !8'>
+
+>   line = location.sub(lambda m: m['prefix'] + '!' + outer[m['node']]
+                                                      ^^^^^^^^^^^^^^^^
+                        if m['node'] else m[0], line)
+E   KeyError: '8'
+
+kprog/arm64/micro-prog/arm64_frame_layout.py:292: KeyError
+=========================== short test summary info ============================
+ERROR kprog/verify/test_arm64_frame_measurement_debug.py::test_measurement_keeps_stack_sizes_and_executable_instructions
+ERROR kprog/verify/test_arm64_frame_measurement_debug.py::test_measurement_keeps_machine_operands_and_memory_annotations
+ERROR kprog/verify/test_arm64_frame_measurement_debug.py::test_measurement_preserves_quoted_metadata_spelling
+ERROR kprog/verify/test_arm64_frame_measurement_debug.py::test_final_emission_retains_outer_file_line_column_and_scope
+4 errors in 0.09s

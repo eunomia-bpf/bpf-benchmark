@@ -1,0 +1,9 @@
+mismatched subprogram between llvm.dbg.value variable and !dbg attachment
+  tail call void @llvm.dbg.value(metadata ptr %0, metadata !28, metadata !DIExpression()), !dbg !31
+label %1
+ptr @probe
+!28 = !DILocalVariable(name: "p", arg: 1, scope: !29, file: !9, line: 2, type: !13)
+!29 = distinct !DISubprogram(name: "load", scope: !9, file: !9, line: 2, type: !10, scopeLine: 2, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, retainedNodes: !30)
+!31 = distinct !DILocation(line: 7, column: 16, scope: !8)
+!8 = distinct !DISubprogram(name: "probe", scope: !9, file: !9, line: 5, type: !10, scopeLine: 5, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !0, retainedNodes: !17)
+warning: ignoring invalid debug info in /var/tmp/kprog-tmp/cxa-locations45/tests/frame-debug0/outer.mir
