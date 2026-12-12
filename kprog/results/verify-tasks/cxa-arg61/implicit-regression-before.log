@@ -1,0 +1,19 @@
+.......F.                                                                [100%]
+=================================== FAILURES ===================================
+________ test_narrow_reload_keeps_its_implicit_superregister_definition ________
+
+    def test_narrow_reload_keeps_its_implicit_superregister_definition():
+        source = document(8, '''  bb.0:
+        $r1 = MOV_ri 257
+        STB32 $w1, %stack.0, 0
+        $w7 = LDB32 %stack.0, 0, implicit-def $r7, debug-location !4
+        RET
+    ''')
+        result, changes = rematerialize_frame_constants(source, narrow_cells=True)
+>       assert changes and '%stack.0' not in result
+E       assert ([])
+
+kprog/verify/test_arm64_narrow_constants.py:114: AssertionError
+=========================== short test summary info ============================
+FAILED kprog/verify/test_arm64_narrow_constants.py::test_narrow_reload_keeps_its_implicit_superregister_definition
+1 failed, 8 passed in 0.04s
