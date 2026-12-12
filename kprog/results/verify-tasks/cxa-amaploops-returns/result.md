@@ -9,3 +9,5 @@ Corrected generation and frame measurement run under driver PID 152986, with one
 The retained kernel is 7.0.0-rc2+; Linux 6.19.6 verification remains unperformed. Native inputs, the verifier loader, paper and benchmark settings are unchanged. Both earlier verdicts and new B versions remain retained.
 
 Next: read countdown-returns/result.json and continue.log. If accepted but landing needs continuation, resolve the forward integration and run wt.sh land cxa-amaploops, then run the harvest.py command with /workspaces/kprog-raw/cxa-amaploops and cxa-amaploops. Only actual landed gains enter the census. Then continue the 16-twin argument-frame family. Worktree creation: 00:07Z; TTL at most three hours.
+
+2026-12-12T00:40Z update: corrected B generated at 839517b18e with a measured 320-byte frame and 320-byte combined call chain. Iterator constructor sites: 9 in the first B, 13 in the corrected B. The corrected B awaits its first serial load after the existing execve_send load; argument generation PID 150974 has resumed.
