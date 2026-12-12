@@ -6359,6 +6359,209 @@ def _x86_two_latch_counted_loops(text, bodies, *, isa, branch_sources):
 
 
 
+def _x86_rotated_stride_counted_loops(text, bodies, *, isa, branch_sources):
+    """Lower single-entry rotated fixed counted loops whose body advances the counter
+    by the same amount on every path (e.g. Tracee uprobe_syscall_table_check, unrolled) to bpf_for:
+       xor ctr32, ctr32; ...; jmp hdr;
+       latch: <straight line>; inc: inc ctr32; cmp $N, ctr32; je exit;
+       hdr: ... (every path hdr -> jmp/jcc latch|inc runs exactly K `inc ctr32`) ...; jmp latch|inc
+    The counter at hdr is it * (K + 1) and the loop runs N / (K + 1) rounds; see kprog/docs/design.md.
+    """
+    target = lambda i: (i.reloc_target if i.reloc_target is not None
+                        else isa.branch_target(i.operands[0]))
+
+    def is_inc1(ins, reg):
+        if not ins.operands:
+            return False
+        ri = isa.reg_info(ins.operands[0])
+        if ri != (reg, 32, 0):
+            return False
+        if ins.mnemonic == 'inc' and len(ins.operands) == 1:
+            return True
+        return (ins.mnemonic == 'add' and len(ins.operands) == 2 and
+                isa.is_int(ins.operands[1]) and isa.parse_int(ins.operands[1]) == 1)
+
+    def direct(ins):
+        return (ins.reloc_symbol is None and ins.operands and
+                isa.has_direct_branch_target(ins.operands[0]))
+
+    for body in bodies:
+        addr_to_idx = {ins.addr: idx for idx, ins in enumerate(body)}
+        non_nop = [idx for idx, ins in enumerate(body) if ins.mnemonic != 'nop']
+        for nn_ej in range(len(non_nop) - 5):
+            ej_idx = non_nop[nn_ej]
+            ej = body[ej_idx]
+            if ej.mnemonic != 'jmp' or not direct(ej):
+                continue
+            hdr_addr = target(ej)
+            if hdr_addr not in addr_to_idx or addr_to_idx[hdr_addr] <= ej_idx:
+                continue
+            hdr_idx = addr_to_idx[hdr_addr]
+            nn_hdr = non_nop.index(hdr_idx) if hdr_idx in non_nop else -1
+            if nn_hdr < nn_ej + 4:
+                continue
+            l1_inc_idx, l1_cmp_idx, l1_je_idx = non_nop[nn_hdr - 3], non_nop[nn_hdr - 2], non_nop[nn_hdr - 1]
+            l1_inc, l1_cmp, l1_je = body[l1_inc_idx], body[l1_cmp_idx], body[l1_je_idx]
+            if l1_inc.mnemonic not in ('inc', 'add') or not l1_inc.operands:
+                continue
+            ctr_ri = isa.reg_info(l1_inc.operands[0])
+            if ctr_ri is None or ctr_ri[1:] != (32, 0):
+                continue
+            ctr_reg = ctr_ri[0]
+            if not is_inc1(l1_inc, ctr_reg):
+                continue
+            if (l1_cmp.mnemonic != 'cmp' or len(l1_cmp.operands) != 2 or
+                    not isa.is_int(l1_cmp.operands[1]) or
+                    isa.reg_info(l1_cmp.operands[0]) != (ctr_reg, 32, 0)):
+                continue
+            N = isa.parse_int(l1_cmp.operands[1])
+            if l1_je.mnemonic != 'je' or not direct(l1_je):
+                continue
+            exit_addr = target(l1_je)
+            if exit_addr in addr_to_idx and ej_idx < addr_to_idx[exit_addr] <= hdr_idx:
+                continue
+            latch_idx = non_nop[nn_ej + 1]
+            if latch_idx > l1_inc_idx:
+                continue
+            # Straight-line latch prefix: no branches, no counter writes, entered only at its head.
+            bad = False
+            for k in range(latch_idx, hdr_idx):
+                ins = body[k]
+                if k > latch_idx and k != l1_inc_idx and branch_sources.get(ins.addr):
+                    bad = True; break
+                if k < l1_inc_idx and (ins.mnemonic.startswith('j') or ins.mnemonic == 'ret' or
+                                       ins.code_table is not None or
+                                       _x86_writes_reg(ins, ctr_reg, isa=isa)):
+                    bad = True; break
+            if bad:
+                continue
+            latch_addr = body[latch_idx].addr
+            back_targets = {latch_addr, l1_inc.addr}
+            back = [src for t in back_targets for src in branch_sources.get(t, [])]
+            if not back or any(sb is not body or addr_to_idx[si.addr] <= hdr_idx for sb, si in back):
+                continue
+            last_idx = max(addr_to_idx[si.addr] for _, si in back)
+            last = body[last_idx]
+            if last.mnemonic != 'jmp' or not direct(last):
+                continue
+            nn_last = non_nop.index(last_idx)
+            if nn_last + 1 >= len(non_nop):
+                continue
+            after_last_idx = non_nop[nn_last + 1]
+            # Single entry: only ej enters [latch, last], at hdr.
+            for k in range(latch_idx, last_idx + 1):
+                for sb, si in branch_sources.get(body[k].addr, []):
+                    s_idx = addr_to_idx.get(si.addr) if sb is body else None
+                    if s_idx is None or not (latch_idx <= s_idx <= last_idx):
+                        if not (sb is body and s_idx == ej_idx and k == hdr_idx):
+                            bad = True; break
+                if bad:
+                    break
+            if bad:
+                continue
+            # Every path hdr -> latch runs the same number of counter increments and no other counter write.
+            counts = {hdr_idx: 0}
+            work = [hdr_idx]
+            K = None
+            while work and not bad:
+                k = work.pop()
+                c = counts[k]
+                ins = body[k]
+                if is_inc1(ins, ctr_reg):
+                    c += 1
+                elif _x86_writes_reg(ins, ctr_reg, isa=isa):
+                    bad = True; break
+                if ins.code_table is not None or ins.mnemonic == 'ret' or ins.mnemonic == 'ud2':
+                    bad = True; break
+                succs = []
+                if ins.mnemonic.startswith('j'):
+                    if not direct(ins):
+                        bad = True; break
+                    t = target(ins)
+                    if t in back_targets:
+                        if K is None:
+                            K = c
+                        elif K != c:
+                            bad = True; break
+                    elif t in addr_to_idx and hdr_idx <= addr_to_idx[t] <= last_idx:
+                        succs.append(addr_to_idx[t])
+                    else:
+                        bad = True; break
+                if ins.mnemonic != 'jmp':
+                    if k + 1 > last_idx:
+                        bad = True; break
+                    succs.append(k + 1)
+                for s in succs:
+                    if s not in counts:
+                        counts[s] = c
+                        work.append(s)
+                    elif counts[s] != c:
+                        bad = True; break
+            if bad or K is None:
+                continue
+            stride = K + 1
+            if N % stride != 0:
+                continue
+            rounds = N // stride
+            if not (2 <= rounds <= 1048576):
+                continue
+            ej_lbl = f'x86_l_{ej.addr:x}:'
+            latch_lbl = f'x86_l_{latch_addr:x}:'
+            l1_inc_lbl = f'x86_l_{l1_inc.addr:x}:'
+            after_last_lbl = f'x86_l_{body[after_last_idx].addr:x}:'
+            l1_je_stmt = _x86_find_jcc_stmt(text, 'X86_CC_E', l1_je.addr, exit_addr)
+            if (l1_je_stmt is None or text.count(ej_lbl) != 1 or text.count(latch_lbl) != 1 or
+                    text.count(l1_inc_lbl) != 1 or text.count(after_last_lbl) != 1):
+                continue
+            p_ej = text.find(ej_lbl)
+            p_latch = text.find(latch_lbl, p_ej)
+            p_l1_inc = text.find(l1_inc_lbl, p_latch)
+            p_l1_je = text.find(l1_je_stmt, p_l1_inc)
+            p_after_last = text.find(after_last_lbl, p_l1_je)
+            if not (0 <= p_ej < p_latch <= p_l1_inc < p_l1_je < p_after_last):
+                continue
+            if 'bpf_for(' in text[p_ej:p_after_last]:
+                continue
+            iter_var = f'__x86_rs_iter_{hdr_addr:x}'
+            orig_ej = text[p_ej + len(ej_lbl):p_latch]
+            l1_end = p_l1_je + len(l1_je_stmt)
+            orig_l1 = text[p_l1_inc + len(l1_inc_lbl):l1_end]
+            repl_ej = (
+                '\n#if defined(__bpf__) || defined(__BPF__)\n'
+                '{\n'
+                f'\tint {iter_var} = 0;\n'
+                f'\tbpf_for({iter_var}, 0, {rounds}) {{\n'
+                f'\tif ((__u32){iter_var} >= {rounds}U) break;\n'
+                f'\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT({ctr_reg}, (__u32){iter_var} * {stride}U, X86_WIDTH_32, 0);\n'
+                f'\tif ((__u32){iter_var} != 0U)\n'
+                f'\t\tX86_SIM_RUN_OP(X86_OP_CMP_IMM, {ctr_reg}, X86_REG_NONE, X86_WIDTH_32, 0, {N}ULL);\n'
+                f'\tgoto x86_l_{hdr_addr:x};\n'
+                '#else\n'
+                + orig_ej +
+                '\n#endif\n'
+            )
+            repl_l1 = (
+                '\n#if defined(__bpf__) || defined(__BPF__)\n'
+                '\tcontinue;\n'
+                '#else\n'
+                + orig_l1 +
+                '\n#endif'
+            )
+            close = (
+                '#if defined(__bpf__) || defined(__BPF__)\n'
+                '\t}\n'
+                f'\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT({ctr_reg}, {N}U, X86_WIDTH_32, 0);\n'
+                f'\tX86_SIM_RUN_OP(X86_OP_CMP_IMM, {ctr_reg}, X86_REG_NONE, X86_WIDTH_32, 0, {N}ULL);\n'
+                f'\tgoto x86_l_{exit_addr:x};\n'
+                '}\n'
+                '#endif\n'
+            )
+            text = text[:p_after_last] + close + text[p_after_last:]
+            text = text[:p_l1_inc + len(l1_inc_lbl)] + repl_l1 + text[l1_end:]
+            text = text[:p_ej + len(ej_lbl)] + repl_ej + text[p_latch:]
+    return text
+
+
 def _x86_qword_copy_loops(text, bodies, *, isa, branch_sources):
     """Lower 8-byte indexed word-copy loops (64-bit and 32-bit index variants) to bpf_for.
 
@@ -6588,6 +6791,7 @@ def x86_counted_iterator_loops(text, bodies, *, isa):
     text = _x86_bounded_guard_inner_loops(text, bodies, isa=isa, branch_sources=branch_sources, skip_ranges=lowered_ranges)
     text = _x86_countdown_setb_loops(text, bodies, isa=isa, branch_sources=branch_sources)
     text = _x86_two_latch_counted_loops(text, bodies, isa=isa, branch_sources=branch_sources)
+    text = _x86_rotated_stride_counted_loops(text, bodies, isa=isa, branch_sources=branch_sources)
     text = _x86_qword_copy_loops(text, bodies, isa=isa, branch_sources=branch_sources)
     return text
 
