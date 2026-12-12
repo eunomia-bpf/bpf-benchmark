@@ -1,0 +1,11 @@
+# ARM64 discriminator frame continuation
+
+2026-12-12. Resumed the existing cxa-arg50 worktree. Production candidate e07eeae61b retains four-byte discriminator accesses and assigns independent live discriminator values separate eight-byte spill granules. Candidate c8ba0cfe38 adds the regression for granule reuse after the last read. The complete unit suite passes: 138 tests. Both commits remain in the task worktree; this receipt lands no production change.
+
+The retained before-MIR was generated at 0557a3df42. The candidate changes frame compaction after this stage, so the saved input supplies the frame-placement diagnostic without another front-end compilation. Diagnostic PID 223348 owns compiler PID 223534 on CPUs 12-13 under the 6 GB process limit. It writes /workspaces/kprog-raw/cxa-arg51/mir-trial.json when complete. No final frame size has been reported yet.
+
+Continuation PID 224190 starts authoritative generation of post-7Jk1zZ and post-JJoagQ with workers=1 only if the diagnostic frame fits 512 bytes. It explicitly supplies ARCH=arm64 and KERNEL_BTF=/workspaces/.agent-state/kprog-ck/build-arm64/vmlinux. Status is /workspaces/kprog-raw/cxa-arg51/continuation.json; compiler captures remain under that raw directory. After completion it preserves diagnostics, removes completed compiler scratch, and saves/removes the worktree. TTL PID 224144 independently saves/removes the worktree by 2026-12-12T08:55:47Z, inside three hours.
+
+The requested Linux 6.19.6 guest kernel is unavailable: the retained ARM64 build reports 7.0.0-rc2+. This continuation starts zero guest loads. The accepted control keeps its indexed verdict; accepted-control.json identifies its B/context and original observation. Acceptance remains 277/326 verifiable programs, 277/349 total. There are zero new accepted families to land or harvest.
+
+Next consume mir-trial.json, continuation.json, gen/*/gen.json and verification.json. If generation completes, measure each final rounded call-chain frame before the first permitted per-program load on the requested kernel; claim each B/context first and keep every exact prior verdict. Source c8ba0cfe38 and e07eeae61b remain in the object database and the saved-worktree record after removal. Commit the completed cleanup manifest to the cleanup record. The paper, benchmark definitions, native loader and kernel remain unchanged.
