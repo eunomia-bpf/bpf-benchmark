@@ -1,0 +1,108 @@
+     eb0: b900abff     	str	wzr, [sp, #0xa8]
+     eb4: f9400000     	ldr	x0, [x0]
+		0000000000000eb4:  R_AARCH64_LD64_GOT_LO12_NC	tg_mb_sel_opts
+     eb8: 94000000     	bl	0xeb8 <generic_kprobe_process_filter+0xeb8>
+		0000000000000eb8:  R_AARCH64_CALL26	bpf_map_lookup_elem
+     ebc: b4002240     	cbz	x0, 0x1304 <generic_kprobe_process_filter+0x1304>
+     ec0: b9400008     	ldr	w8, [x0]
+     ec4: aa0003f7     	mov	x23, x0
+     ec8: 340021e8     	cbz	w8, 0x1304 <generic_kprobe_process_filter+0x1304>
+     ecc: b9406aa9     	ldr	w9, [x21, #0x68]
+     ed0: 37f89e69     	tbnz	w9, #0x1f, 0x229c <generic_kprobe_process_filter+0x229c>
+     ed4: 71006d1f     	cmp	w8, #0x1b
+     ed8: 54009e28     	b.hi	0x229c <generic_kprobe_process_filter+0x229c>
+     edc: 52800029     	mov	w9, #0x1                // =1
+     ee0: 1ac82129     	lsl	w9, w9, w8
+     ee4: 721b053f     	tst	w9, #0x60
+     ee8: 54000e01     	b.ne	0x10a8 <generic_kprobe_process_filter+0x10a8>
+     eec: 5280200a     	mov	w10, #0x100             // =256
+     ef0: 72a0800a     	movk	w10, #0x400, lsl #16
+     ef4: 6a0a013f     	tst	w9, w10
+     ef8: 54000a21     	b.ne	0x103c <generic_kprobe_process_filter+0x103c>
+     efc: 52800029     	mov	w9, #0x1                // =1
+     f00: 1ac82128     	lsl	w8, w9, w8
+     f04: 52804009     	mov	w9, #0x200              // =512
+     f08: 72a10009     	movk	w9, #0x800, lsl #16
+     f0c: 6a09011f     	tst	w8, w9
+     f10: 54009c60     	b.eq	0x229c <generic_kprobe_process_filter+0x229c>
+     f14: 90000000     	adrp	x0, 0x0 <generic_kprobe_process_filter>
+		0000000000000f14:  R_AARCH64_ADR_GOT_PAGE	string_postfix_maps
+     f18: 910012e1     	add	x1, x23, #0x4
+     f1c: f9400000     	ldr	x0, [x0]
+		0000000000000f1c:  R_AARCH64_LD64_GOT_LO12_NC	string_postfix_maps
+     f20: 94000000     	bl	0xf20 <generic_kprobe_process_filter+0xf20>
+		0000000000000f20:  R_AARCH64_CALL26	bpf_map_lookup_elem
+     f24: b4009bc0     	cbz	x0, 0x229c <generic_kprobe_process_filter+0x229c>
+     f28: aa0003f9     	mov	x25, x0
+     f2c: b9406ab3     	ldr	w19, [x21, #0x68]
+     f30: 90000000     	adrp	x0, 0x0 <generic_kprobe_process_filter>
+		0000000000000f30:  R_AARCH64_ADR_GOT_PAGE	string_postfix_maps_heap
+     f34: 52800fe8     	mov	w8, #0x7f               // =127
+     f38: f9400000     	ldr	x0, [x0]
+		0000000000000f38:  R_AARCH64_LD64_GOT_LO12_NC	string_postfix_maps_heap
+     f3c: 9102a3e1     	add	x1, sp, #0xa8
+     f40: 7101fe7f     	cmp	w19, #0x7f
+     f44: 1a88b27c     	csel	w28, w19, w8, lt
+     f48: 94000000     	bl	0xf48 <generic_kprobe_process_filter+0xf48>
+		0000000000000f48:  R_AARCH64_CALL26	bpf_map_lookup_elem
+     f4c: b4009a80     	cbz	x0, 0x229c <generic_kprobe_process_filter+0x229c>
+     f50: 531d7388     	lsl	w8, w28, #3
+     f54: aa0003fb     	mov	x27, x0
+     f58: b9000008     	str	w8, [x0]
+     f5c: b9406ea8     	ldr	w8, [x21, #0x6c]
+     f60: 350002c8     	cbnz	w8, 0xfb8 <generic_kprobe_process_filter+0xfb8>
+     f64: b9406aac     	ldr	w12, [x21, #0x68]
+     f68: 12001b8d     	and	w13, w28, #0x7f
+     f6c: aa1f03e8     	mov	x8, xzr
+     f70: 9107c2a9     	add	x9, x21, #0x1f0
+     f74: 9105c2aa     	add	x10, x21, #0x170
+     f78: 4b1c018b     	sub	w11, w12, w28
+    1350: aa0003f7     	mov	x23, x0
+    1354: 340020a8     	cbz	w8, 0x1768 <generic_kprobe_process_filter+0x1768>
+    1358: b9400369     	ldr	w9, [x27]
+    135c: 37f87a09     	tbnz	w9, #0x1f, 0x229c <generic_kprobe_process_filter+0x229c>
+    1360: 71006d1f     	cmp	w8, #0x1b
+    1364: 540079c8     	b.hi	0x229c <generic_kprobe_process_filter+0x229c>
+    1368: 52800029     	mov	w9, #0x1                // =1
+    136c: 1ac82129     	lsl	w9, w9, w8
+    1370: 721b053f     	tst	w9, #0x60
+    1374: 54000b21     	b.ne	0x14d8 <generic_kprobe_process_filter+0x14d8>
+    1378: 5280200a     	mov	w10, #0x100             // =256
+    137c: 72a0800a     	movk	w10, #0x400, lsl #16
+    1380: 6a0a013f     	tst	w9, w10
+    1384: 54000761     	b.ne	0x1470 <generic_kprobe_process_filter+0x1470>
+    1388: 52800029     	mov	w9, #0x1                // =1
+    138c: 1ac82128     	lsl	w8, w9, w8
+    1390: 52804009     	mov	w9, #0x200              // =512
+    1394: 72a10009     	movk	w9, #0x800, lsl #16
+    1398: 6a09011f     	tst	w8, w9
+    139c: 54007800     	b.eq	0x229c <generic_kprobe_process_filter+0x229c>
+    13a0: 90000000     	adrp	x0, 0x1000 <generic_kprobe_process_filter+0x1000>
+		00000000000013a0:  R_AARCH64_ADR_GOT_PAGE	string_postfix_maps
+    13a4: 910012e1     	add	x1, x23, #0x4
+    13a8: f9400000     	ldr	x0, [x0]
+		00000000000013a8:  R_AARCH64_LD64_GOT_LO12_NC	string_postfix_maps
+    13ac: 94000000     	bl	0x13ac <generic_kprobe_process_filter+0x13ac>
+		00000000000013ac:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    13b0: b4007760     	cbz	x0, 0x229c <generic_kprobe_process_filter+0x229c>
+    13b4: aa0003f9     	mov	x25, x0
+    13b8: b9400373     	ldr	w19, [x27]
+    13bc: 90000000     	adrp	x0, 0x1000 <generic_kprobe_process_filter+0x1000>
+		00000000000013bc:  R_AARCH64_ADR_GOT_PAGE	string_postfix_maps_heap
+    13c0: 52800fe8     	mov	w8, #0x7f               // =127
+    13c4: f9400000     	ldr	x0, [x0]
+		00000000000013c4:  R_AARCH64_LD64_GOT_LO12_NC	string_postfix_maps_heap
+    13c8: 9102a3e1     	add	x1, sp, #0xa8
+    13cc: 7101fe7f     	cmp	w19, #0x7f
+    13d0: 1a88b27c     	csel	w28, w19, w8, lt
+    13d4: 94000000     	bl	0x13d4 <generic_kprobe_process_filter+0x13d4>
+		00000000000013d4:  R_AARCH64_CALL26	bpf_map_lookup_elem
+    13d8: b4007620     	cbz	x0, 0x229c <generic_kprobe_process_filter+0x229c>
+    13dc: 531d7388     	lsl	w8, w28, #3
+    13e0: aa0003e1     	mov	x1, x0
+    13e4: b9000008     	str	w8, [x0]
+    13e8: b9400768     	ldr	w8, [x27, #0x4]
+    13ec: 350002c8     	cbnz	w8, 0x1444 <generic_kprobe_process_filter+0x1444>
+    13f0: b940036c     	ldr	w12, [x27]
+    13f4: 12001b8d     	and	w13, w28, #0x7f
+    13f8: aa1f03e8     	mov	x8, xzr
