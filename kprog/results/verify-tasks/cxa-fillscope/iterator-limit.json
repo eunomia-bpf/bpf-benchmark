@@ -1,0 +1,23 @@
+{
+  "kernel_limit": 8388608,
+  "kernel_source": "vendor/linux-framework/include/linux/bpf.h:2263 and kernel/bpf/bpf_iter.c:770",
+  "same_target_fill_sites": true,
+  "sites": [
+    {
+      "native": "/* 0x8c8: bl 0 <memset> */",
+      "representation": "ARM64_SIM_LIBC_MEMSET_BOUNDED();"
+    },
+    {
+      "native": "/* 0x1398: bl 0 <memset> */",
+      "representation": "ARM64_SIM_LIBC_MEMSET_BOUNDED();"
+    },
+    {
+      "native": "/* 0x1524: bl 0 <memset> */",
+      "representation": "ARM64_SIM_LIBC_MEMSET_BOUNDED();"
+    },
+    {
+      "native": "/* 0x24a8: bl 0 <memset> */",
+      "representation": "ARM64_SIM_LIBC_MEMSET_BOUNDED();"
+    }
+  ]
+}

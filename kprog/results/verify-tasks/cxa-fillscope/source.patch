@@ -692,11 +692,14 @@ index 0d4ed74f85..a8d29c70f2 100644
                  covered = {insn.addr} | (fused - already_fused)
 diff --git a/kprog/arm64_fill_bounds.py b/kprog/arm64_fill_bounds.py
 new file mode 100644
-index 0000000000..ad49dcdf0f
+index 0000000000..a1d3f13f41
 --- /dev/null
 +++ b/kprog/arm64_fill_bounds.py
-@@ -0,0 +1,66 @@
+@@ -0,0 +1,69 @@
 +"""Recover existing native length bounds for byte-fill loop representation."""
++
++# kernel/bpf/bpf_iter.c rejects larger ranges through BPF_MAX_LOOPS.
++NUM_ITER_MAX = 8 * 1024 * 1024
 +
 +
 +def memset_bounds(insns, *, isa, incoming):
@@ -759,7 +762,7 @@ index 0000000000..ad49dcdf0f
 +    for i in insns:
 +        if i.mnemonic == 'bl' and i.reloc_symbol == 'memset':
 +            bound = before(i.addr, isa.reg_const('x2'))
-+            if bound is not None and bound <= 0x7fffffff:
++            if bound is not None and bound <= NUM_ITER_MAX:
 +                result[i.addr] = bound
 +    return result
 diff --git a/kprog/frame_webs.py b/kprog/frame_webs.py
@@ -2910,10 +2913,10 @@ index 0000000000..28e560e8ee
 +
 diff --git a/kprog/verify/test_arm64_fill_bounds.py b/kprog/verify/test_arm64_fill_bounds.py
 new file mode 100644
-index 0000000000..12be1fad1f
+index 0000000000..2170262ed2
 --- /dev/null
 +++ b/kprog/verify/test_arm64_fill_bounds.py
-@@ -0,0 +1,150 @@
+@@ -0,0 +1,154 @@
 +"""Catch missing native length definitions and changed byte-fill effects."""
 +import ctypes
 +from dataclasses import replace
@@ -2959,10 +2962,14 @@ index 0000000000..12be1fad1f
 +    assert bounds(insns) == {}
 +
 +
-+def test_iterator_signed_limit_and_word_zero_extension():
++def test_iterator_kernel_limit_and_word_zero_extension():
 +    insns = example()
-+    insns[1] = replace(insns[1], operands=('w23', 'w8', '#0x7fffffff'))
-+    assert bounds(insns) == {24: 0x7fffffff}
++    insns[1] = replace(insns[1], operands=('w23', 'w8', '#0x7fffff'))
++    assert bounds(insns) == {24: 0x7fffff}
++    insns[1] = replace(insns[1], mnemonic='mov', operands=('w23', '#0x800000'))
++    assert bounds(insns) == {24: 0x800000}
++    insns[1] = replace(insns[1], mnemonic='and', operands=('w23', 'w8', '#0xffffff'))
++    assert bounds(insns) == {}
 +    insns[1] = replace(insns[1], operands=('w23', '#0x0'), mnemonic='mov')
 +    assert bounds(insns) == {24: 0}
 +
