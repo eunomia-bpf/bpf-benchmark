@@ -1,0 +1,11 @@
+# ARM64 argument discriminator frame reaches 512 bytes
+
+2026-12-12. Checked the five latest master commits, the active cxa-arg50 worktree and the shared verdict index. Counts remain 277 accepted / 326 verifiable requests, 349 total, with 49 remaining.
+
+The cached post-7Jk1zZ frame diagnostic at d35c14d854 completes with one 512-byte frame, rounded to 512 bytes. Its unshaped input frame is 648 bytes. This is the diagnostic generated from retained before-MIR at 0557a3df42, with the candidate's independent discriminator granules and temporary measurement debug-scope reduction. The complete diagnostic report remains /workspaces/kprog-raw/cxa-arg51/mir-trial.json; frame-result.json summarizes the exact source identities and frames. The production candidate retains 141 passing unit tests at the preceding receipt.
+
+The attempted process-stack observation started after the compaction process had already completed and reports no such process; its error is retained. It supplies no profiling observation. Removed its completed temporary installation: eight files, 8439808 bytes, all exact paths and sizes in completed-scratch-cleanup.json. Cleanup record 4fe2c0d697 is committed in the task worktree. Active generation scratch and cached MIR remain intact.
+
+The serial continuation advanced to fresh authoritative generation of post-7Jk1zZ and post-JJoagQ at d35c14d854. These represent the shared 16-twin argument family. Generation PID 229622, owned by continuation PID 228755, runs workers=1 with ARCH=arm64 and KERNEL_BTF=/workspaces/.agent-state/kprog-ck/build-arm64/vmlinux. Final frames and first-load observations remain pending. Each new B/context is claimed before its first load; retained observations are reused. Named gains land through wt.sh and exact twins are harvested by the existing continuation.
+
+No new verification verdict, source landing or twin acceptance exists at this receipt. The retained guest is 7.0.0-rc2+; Linux 6.19.6 verification remains unperformed. Next consume /workspaces/kprog-raw/cxa-arg51/continuation.json, gen/*/gen.json, frames.json, verification.json, land.log and harvest.json. TTL PID 224144 saves/removes the task worktree by 08:55:47Z. Raw data is retained.
