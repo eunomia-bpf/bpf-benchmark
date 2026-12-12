@@ -837,3 +837,5 @@ Removed /var/tmp/kprog-tmp/xframe69/reused.mir (199127732 bytes) and layout.mir 
 2026-12-12 cxa-ret36: removed 3139176 bytes of temporary decompressed B and native proof objects after source-line and loop-plan analysis. Exact paths are in /workspaces/kprog-raw/cxa-ret36/completed-analysis-cleanup.json. Original compressed objects and logs remain in /workspaces/kprog-raw/amemset2/gen and its verdict directory.
 
 2026-12-12 cxa-signed40: removed 35,944 bytes of completed test compiler products under /var/tmp/kprog-tmp/cxa-signed40. Exact paths and sizes: kprog/results/verify-tasks/cxa-signed40/completed-scratch-cleanup.json. Raw observations and test logs remain persistent.
+
+2026-12-12 cxa-queue43: removed 213911511 bytes in 69 completed temporary frame-measurement and unit compilation files under /var/tmp/kprog-tmp/cxa-mirdbg43. Exact paths and sizes are retained in /workspaces/kprog-raw/cxa-queue43/completed-scratch-cleanup.json. Original active MIR, guest inputs, raw measurements and check logs remain persistent. The temporary worktree was saved and removed after its source was integrated into the waiting argument candidate.

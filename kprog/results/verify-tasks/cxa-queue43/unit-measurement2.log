@@ -1,0 +1,36 @@
+..F                                                                      [100%]
+=================================== FAILURES ===================================
+_____________ test_measurement_preserves_quoted_metadata_spelling ______________
+
+compiled = ('--- |\n  ; ModuleID = \'/var/tmp/kprog-tmp/cxa-mirdbg43/tests/frame-debug0/input.bc\'\n  source_filename = "/var/tmp...01\x00\x00\x03\x00\x00\x00{\x1a\xf8\xff\x00\x00\x00\x00y\xa0\xf8\xff\x00\x00\x00\x00\x95\x00\x00\x00\x00\x00\x00\x00'])
+
+    def test_measurement_preserves_quoted_metadata_spelling(compiled):
+        original, _, _, _ = compiled
+        marker = r'  !9999999 = !{!"!DILocation(line: 12, scope: !9999998)"}'
+        original = original.replace('  !llvm.module.flags =',
+                                    '  !spelling = !{!9999999}\n' + marker + '\n  !llvm.module.flags =')
+>       reduced = frame_measurement_mir(original)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+kprog/verify/test_arm64_frame_measurement_debug.py:78: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+kprog/arm64/micro-prog/arm64_frame_layout.py:298: in frame_measurement_mir
+    return shaping.compact_mir_debug(definition.sub(coalesce, text))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+kprog/verifier_shaping.py:613: in compact_mir_debug
+    file, subprogram = scope(parent[1])
+                       ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+n = '9999998'
+
+    def scope(n):
+        if n not in scopes:
+>           value = nodes[n]
+                    ^^^^^^^^
+E           KeyError: '9999998'
+
+kprog/verifier_shaping.py:597: KeyError
+=========================== short test summary info ============================
+FAILED kprog/verify/test_arm64_frame_measurement_debug.py::test_measurement_preserves_quoted_metadata_spelling
+1 failed, 2 passed in 0.34s

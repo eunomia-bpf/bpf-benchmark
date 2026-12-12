@@ -1,0 +1,106 @@
+EEE                                                                      [100%]
+==================================== ERRORS ====================================
+_ ERROR at setup of test_measurement_keeps_stack_sizes_and_executable_instructions _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/var/tmp/kprog-tmp/cxa-mirdbg43/tests'), _trace=<pluggy._tracing.TagTracerSub object at 0x7cc588f0be30>, _basetemp=None, _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope='module')
+    def compiled(tmp_path_factory):
+>       directory = tmp_path_factory.mktemp('frame-debug')
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+kprog/verify/test_arm64_frame_measurement_debug.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/virtme-ng/lib/python3.12/site-packages/_pytest/tmpdir.py:138: in mktemp
+    basename = self._ensure_relative_to_basetemp(basename)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/virtme-ng/lib/python3.12/site-packages/_pytest/tmpdir.py:118: in _ensure_relative_to_basetemp
+    if (self.getbasetemp() / basename).resolve().parent != self.getbasetemp():
+        ^^^^^^^^^^^^^^^^^^
+/opt/virtme-ng/lib/python3.12/site-packages/_pytest/tmpdir.py:198: in getbasetemp
+    basetemp.mkdir(mode=0o700)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/var/tmp/kprog-tmp/cxa-mirdbg43/tests'), mode = 448
+parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/kprog-tmp/cxa-mirdbg43/tests'
+
+/usr/lib/python3.12/pathlib.py:1313: FileNotFoundError
+_ ERROR at setup of test_measurement_keeps_machine_operands_and_memory_annotations _
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/var/tmp/kprog-tmp/cxa-mirdbg43/tests'), _trace=<pluggy._tracing.TagTracerSub object at 0x7cc588f0be30>, _basetemp=None, _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope='module')
+    def compiled(tmp_path_factory):
+>       directory = tmp_path_factory.mktemp('frame-debug')
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+kprog/verify/test_arm64_frame_measurement_debug.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/virtme-ng/lib/python3.12/site-packages/_pytest/tmpdir.py:138: in mktemp
+    basename = self._ensure_relative_to_basetemp(basename)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/virtme-ng/lib/python3.12/site-packages/_pytest/tmpdir.py:118: in _ensure_relative_to_basetemp
+    if (self.getbasetemp() / basename).resolve().parent != self.getbasetemp():
+        ^^^^^^^^^^^^^^^^^^
+/opt/virtme-ng/lib/python3.12/site-packages/_pytest/tmpdir.py:198: in getbasetemp
+    basetemp.mkdir(mode=0o700)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/var/tmp/kprog-tmp/cxa-mirdbg43/tests'), mode = 448
+parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/kprog-tmp/cxa-mirdbg43/tests'
+
+/usr/lib/python3.12/pathlib.py:1313: FileNotFoundError
+____ ERROR at setup of test_measurement_preserves_quoted_metadata_spelling _____
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/var/tmp/kprog-tmp/cxa-mirdbg43/tests'), _trace=<pluggy._tracing.TagTracerSub object at 0x7cc588f0be30>, _basetemp=None, _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope='module')
+    def compiled(tmp_path_factory):
+>       directory = tmp_path_factory.mktemp('frame-debug')
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+kprog/verify/test_arm64_frame_measurement_debug.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/virtme-ng/lib/python3.12/site-packages/_pytest/tmpdir.py:138: in mktemp
+    basename = self._ensure_relative_to_basetemp(basename)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/virtme-ng/lib/python3.12/site-packages/_pytest/tmpdir.py:118: in _ensure_relative_to_basetemp
+    if (self.getbasetemp() / basename).resolve().parent != self.getbasetemp():
+        ^^^^^^^^^^^^^^^^^^
+/opt/virtme-ng/lib/python3.12/site-packages/_pytest/tmpdir.py:198: in getbasetemp
+    basetemp.mkdir(mode=0o700)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/var/tmp/kprog-tmp/cxa-mirdbg43/tests'), mode = 448
+parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/kprog-tmp/cxa-mirdbg43/tests'
+
+/usr/lib/python3.12/pathlib.py:1313: FileNotFoundError
+=========================== short test summary info ============================
+ERROR kprog/verify/test_arm64_frame_measurement_debug.py::test_measurement_keeps_stack_sizes_and_executable_instructions
+ERROR kprog/verify/test_arm64_frame_measurement_debug.py::test_measurement_keeps_machine_operands_and_memory_annotations
+ERROR kprog/verify/test_arm64_frame_measurement_debug.py::test_measurement_preserves_quoted_metadata_spelling
+3 errors in 0.19s
