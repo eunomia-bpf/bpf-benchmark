@@ -1,0 +1,181 @@
+{
+  "header": "0x375c",
+  "declined_byte_tail": "0x3784",
+  "replacement": [
+    "#if defined(__bpf__) || defined(__BPF__)",
+    "{ int __a64_word_qword_iter; __u32 __a64_word_last = 0;",
+    "bpf_for(__a64_word_qword_iter, 0, 511) {",
+    "__a64_word_last = (__u32)__a64_word_qword_iter;",
+    "('header', 3543, 'ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X9, (__u32)__a64_word_qword_iter * 8U, ARM64_WIDTH_32);')",
+    "3544",
+    "3545",
+    "3546",
+    "('branch', 3547, 'ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_CMP_REG, ARM64_X9, ARM64_X24, ARM64_REG_NONE, ARM64_REG_NONE, ARM64_WIDTH_32, ARM64_AUX_ALU(0, ARM64_MOD_NONE, 0), 0);')",
+    "3548",
+    "('branch', 3549, 'if (!ARM64_SIM_L_EVAL_COND(ARM64_COND_LS)) break;')",
+    "}",
+    "__u32 __a64_word_end = (__a64_word_last + 1U) * 8U;",
+    "ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X8, __a64_word_end, ARM64_WIDTH_32);",
+    "ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X9, __a64_word_end, ARM64_WIDTH_32);",
+    "goto arm64_l_3778;",
+    "}",
+    "#else",
+    "3543"
+  ],
+  "native": [
+    {
+      "pc": "0x3740",
+      "mnemonic": "str",
+      "operands": [
+        "w8",
+        "[x9, x27]"
+      ]
+    },
+    {
+      "pc": "0x3744",
+      "mnemonic": "b",
+      "operands": [
+        "4fc <generic_retkprobe_event+0x4fc>"
+      ]
+    },
+    {
+      "pc": "0x3748",
+      "mnemonic": "mov",
+      "operands": [
+        "w1",
+        "w24"
+      ]
+    },
+    {
+      "pc": "0x374c",
+      "mnemonic": "bl",
+      "operands": [
+        "0 <bpf_probe_read_user>"
+      ]
+    },
+    {
+      "pc": "0x3750",
+      "mnemonic": "tbnz",
+      "operands": [
+        "w0",
+        "#31",
+        "3738 <generic_retkprobe_event+0x3738>"
+      ]
+    },
+    {
+      "pc": "0x3754",
+      "mnemonic": "b",
+      "operands": [
+        "378c <generic_retkprobe_event+0x378c>"
+      ]
+    },
+    {
+      "pc": "0x3758",
+      "mnemonic": "mov",
+      "operands": [
+        "w9",
+        "wzr"
+      ]
+    },
+    {
+      "pc": "0x375c",
+      "mnemonic": "ldr",
+      "operands": [
+        "x8",
+        "[x2, w9, uxtw]"
+      ]
+    },
+    {
+      "pc": "0x3760",
+      "mnemonic": "str",
+      "operands": [
+        "x8",
+        "[x0, w9, uxtw]"
+      ]
+    },
+    {
+      "pc": "0x3764",
+      "mnemonic": "add",
+      "operands": [
+        "w8",
+        "w9",
+        "#0x8"
+      ]
+    },
+    {
+      "pc": "0x3768",
+      "mnemonic": "add",
+      "operands": [
+        "w9",
+        "w9",
+        "#0x10"
+      ]
+    },
+    {
+      "pc": "0x376c",
+      "mnemonic": "cmp",
+      "operands": [
+        "w9",
+        "w24"
+      ]
+    },
+    {
+      "pc": "0x3770",
+      "mnemonic": "mov",
+      "operands": [
+        "w9",
+        "w8"
+      ]
+    },
+    {
+      "pc": "0x3774",
+      "mnemonic": "b.ls",
+      "operands": [
+        "375c <generic_retkprobe_event+0x375c>"
+      ]
+    },
+    {
+      "pc": "0x3778",
+      "mnemonic": "tbnz",
+      "operands": [
+        "w24",
+        "#2",
+        "37d4 <generic_retkprobe_event+0x37d4>"
+      ]
+    },
+    {
+      "pc": "0x377c",
+      "mnemonic": "tbnz",
+      "operands": [
+        "w24",
+        "#1",
+        "37e4 <generic_retkprobe_event+0x37e4>"
+      ]
+    },
+    {
+      "pc": "0x3780",
+      "mnemonic": "tbz",
+      "operands": [
+        "w24",
+        "#0",
+        "378c <generic_retkprobe_event+0x378c>"
+      ]
+    },
+    {
+      "pc": "0x3784",
+      "mnemonic": "ldrb",
+      "operands": [
+        "w9",
+        "[x2, w8, uxtw]"
+      ]
+    },
+    {
+      "pc": "0x3788",
+      "mnemonic": "strb",
+      "operands": [
+        "w9",
+        "[x0, w8, uxtw]"
+      ]
+    }
+  ]
+}

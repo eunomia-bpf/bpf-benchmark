@@ -1,0 +1,817 @@
+[
+  {
+    "function": "generic_retkprobe_event",
+    "headers": [
+      {
+        "pc": "0x6ec",
+        "source": "ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X9, (__u32)__a64_word_qword_iter * 8U, ARM64_WIDTH_32);",
+        "window": [
+          {
+            "pc": "0x6ec",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x2, w9, uxtw]"
+            ]
+          },
+          {
+            "pc": "0x6f0",
+            "mnemonic": "str",
+            "operands": [
+              "x8",
+              "[x0, w9, uxtw]"
+            ]
+          },
+          {
+            "pc": "0x6f4",
+            "mnemonic": "add",
+            "operands": [
+              "w8",
+              "w9",
+              "#0x8"
+            ]
+          },
+          {
+            "pc": "0x6f8",
+            "mnemonic": "add",
+            "operands": [
+              "w9",
+              "w9",
+              "#0x10"
+            ]
+          },
+          {
+            "pc": "0x6fc",
+            "mnemonic": "cmp",
+            "operands": [
+              "w9",
+              "w29"
+            ]
+          },
+          {
+            "pc": "0x700",
+            "mnemonic": "mov",
+            "operands": [
+              "w9",
+              "w8"
+            ]
+          },
+          {
+            "pc": "0x704",
+            "mnemonic": "b.ls",
+            "operands": [
+              "6ec <generic_retkprobe_event+0x6ec>"
+            ]
+          },
+          {
+            "pc": "0x708",
+            "mnemonic": "tbnz",
+            "operands": [
+              "w29",
+              "#2",
+              "754 <generic_retkprobe_event+0x754>"
+            ]
+          },
+          {
+            "pc": "0x70c",
+            "mnemonic": "tbnz",
+            "operands": [
+              "w29",
+              "#1",
+              "764 <generic_retkprobe_event+0x764>"
+            ]
+          },
+          {
+            "pc": "0x710",
+            "mnemonic": "tbz",
+            "operands": [
+              "w29",
+              "#0",
+              "71c <generic_retkprobe_event+0x71c>"
+            ]
+          }
+        ]
+      },
+      {
+        "pc": "0xc54",
+        "source": "ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X11, (__u64)__a64_qword_iter * 8ULL, ARM64_WIDTH_64);",
+        "window": [
+          {
+            "pc": "0xc54",
+            "mnemonic": "ldr",
+            "operands": [
+              "x12",
+              "[x2, x11]"
+            ]
+          },
+          {
+            "pc": "0xc58",
+            "mnemonic": "str",
+            "operands": [
+              "x12",
+              "[x0, x11]"
+            ]
+          },
+          {
+            "pc": "0xc5c",
+            "mnemonic": "add",
+            "operands": [
+              "x12",
+              "x11",
+              "#0x10"
+            ]
+          },
+          {
+            "pc": "0xc60",
+            "mnemonic": "add",
+            "operands": [
+              "x11",
+              "x11",
+              "#0x8"
+            ]
+          },
+          {
+            "pc": "0xc64",
+            "mnemonic": "cmp",
+            "operands": [
+              "x12",
+              "x8"
+            ]
+          },
+          {
+            "pc": "0xc68",
+            "mnemonic": "b.ls",
+            "operands": [
+              "c54 <generic_retkprobe_event+0xc54>"
+            ]
+          },
+          {
+            "pc": "0xc6c",
+            "mnemonic": "tbnz",
+            "operands": [
+              "w9",
+              "#2",
+              "ca0 <generic_retkprobe_event+0xca0>"
+            ]
+          },
+          {
+            "pc": "0xc70",
+            "mnemonic": "tbnz",
+            "operands": [
+              "w9",
+              "#1",
+              "cb0 <generic_retkprobe_event+0xcb0>"
+            ]
+          },
+          {
+            "pc": "0xc74",
+            "mnemonic": "tbnz",
+            "operands": [
+              "w9",
+              "#0",
+              "cc0 <generic_retkprobe_event+0xcc0>"
+            ]
+          },
+          {
+            "pc": "0xc78",
+            "mnemonic": "cmp",
+            "operands": [
+              "w24",
+              "w23"
+            ]
+          }
+        ]
+      },
+      {
+        "pc": "0xe48",
+        "source": "ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X10, (__u64)__a64_qword_iter * 8ULL, ARM64_WIDTH_64);",
+        "window": [
+          {
+            "pc": "0xe48",
+            "mnemonic": "ldr",
+            "operands": [
+              "x11",
+              "[x27, x10]"
+            ]
+          },
+          {
+            "pc": "0xe4c",
+            "mnemonic": "str",
+            "operands": [
+              "x11",
+              "[x0, x10]"
+            ]
+          },
+          {
+            "pc": "0xe50",
+            "mnemonic": "add",
+            "operands": [
+              "x11",
+              "x10",
+              "#0x10"
+            ]
+          },
+          {
+            "pc": "0xe54",
+            "mnemonic": "add",
+            "operands": [
+              "x10",
+              "x10",
+              "#0x8"
+            ]
+          },
+          {
+            "pc": "0xe58",
+            "mnemonic": "cmp",
+            "operands": [
+              "x11",
+              "x28"
+            ]
+          },
+          {
+            "pc": "0xe5c",
+            "mnemonic": "b.ls",
+            "operands": [
+              "e48 <generic_retkprobe_event+0xe48>"
+            ]
+          },
+          {
+            "pc": "0xe60",
+            "mnemonic": "tbnz",
+            "operands": [
+              "w8",
+              "#2",
+              "e74 <generic_retkprobe_event+0xe74>"
+            ]
+          },
+          {
+            "pc": "0xe64",
+            "mnemonic": "tbnz",
+            "operands": [
+              "w8",
+              "#1",
+              "e84 <generic_retkprobe_event+0xe84>"
+            ]
+          },
+          {
+            "pc": "0xe68",
+            "mnemonic": "ldr",
+            "operands": [
+              "x10",
+              "[sp, #16]"
+            ]
+          },
+          {
+            "pc": "0xe6c",
+            "mnemonic": "tbz",
+            "operands": [
+              "w8",
+              "#0",
+              "da4 <generic_retkprobe_event+0xda4>"
+            ]
+          }
+        ]
+      },
+      {
+        "pc": "0x1658",
+        "source": "ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X9, (__u32)__a64_word_qword_iter * 8U, ARM64_WIDTH_32);",
+        "window": [
+          {
+            "pc": "0x1658",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x2, w9, uxtw]"
+            ]
+          },
+          {
+            "pc": "0x165c",
+            "mnemonic": "str",
+            "operands": [
+              "x8",
+              "[x0, w9, uxtw]"
+            ]
+          },
+          {
+            "pc": "0x1660",
+            "mnemonic": "add",
+            "operands": [
+              "w8",
+              "w9",
+              "#0x8"
+            ]
+          },
+          {
+            "pc": "0x1664",
+            "mnemonic": "add",
+            "operands": [
+              "w9",
+              "w9",
+              "#0x10"
+            ]
+          },
+          {
+            "pc": "0x1668",
+            "mnemonic": "cmp",
+            "operands": [
+              "w9",
+              "w24"
+            ]
+          },
+          {
+            "pc": "0x166c",
+            "mnemonic": "mov",
+            "operands": [
+              "w9",
+              "w8"
+            ]
+          },
+          {
+            "pc": "0x1670",
+            "mnemonic": "b.ls",
+            "operands": [
+              "1658 <generic_retkprobe_event+0x1658>"
+            ]
+          },
+          {
+            "pc": "0x1674",
+            "mnemonic": "tbnz",
+            "operands": [
+              "w24",
+              "#2",
+              "16c4 <generic_retkprobe_event+0x16c4>"
+            ]
+          },
+          {
+            "pc": "0x1678",
+            "mnemonic": "tbnz",
+            "operands": [
+              "w24",
+              "#1",
+              "16d4 <generic_retkprobe_event+0x16d4>"
+            ]
+          },
+          {
+            "pc": "0x167c",
+            "mnemonic": "tbz",
+            "operands": [
+              "w24",
+              "#0",
+              "1688 <generic_retkprobe_event+0x1688>"
+            ]
+          }
+        ]
+      },
+      {
+        "pc": "0x33c8",
+        "source": "ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X9, (__u32)__a64_word_qword_iter * 8U, ARM64_WIDTH_32);",
+        "window": [
+          {
+            "pc": "0x33c8",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x2, w9, uxtw]"
+            ]
+          },
+          {
+            "pc": "0x33cc",
+            "mnemonic": "str",
+            "operands": [
+              "x8",
+              "[x0, w9, uxtw]"
+            ]
+          },
+          {
+            "pc": "0x33d0",
+            "mnemonic": "add",
+            "operands": [
+              "w8",
+              "w9",
+              "#0x8"
+            ]
+          },
+          {
+            "pc": "0x33d4",
+            "mnemonic": "add",
+            "operands": [
+              "w9",
+              "w9",
+              "#0x10"
+            ]
+          },
+          {
+            "pc": "0x33d8",
+            "mnemonic": "cmp",
+            "operands": [
+              "w9",
+              "w23"
+            ]
+          },
+          {
+            "pc": "0x33dc",
+            "mnemonic": "mov",
+            "operands": [
+              "w9",
+              "w8"
+            ]
+          },
+          {
+            "pc": "0x33e0",
+            "mnemonic": "b.ls",
+            "operands": [
+              "33c8 <generic_retkprobe_event+0x33c8>"
+            ]
+          },
+          {
+            "pc": "0x33e4",
+            "mnemonic": "tbnz",
+            "operands": [
+              "w23",
+              "#2",
+              "3438 <generic_retkprobe_event+0x3438>"
+            ]
+          },
+          {
+            "pc": "0x33e8",
+            "mnemonic": "tbnz",
+            "operands": [
+              "w23",
+              "#1",
+              "3448 <generic_retkprobe_event+0x3448>"
+            ]
+          },
+          {
+            "pc": "0x33ec",
+            "mnemonic": "tbz",
+            "operands": [
+              "w23",
+              "#0",
+              "33f8 <generic_retkprobe_event+0x33f8>"
+            ]
+          }
+        ]
+      },
+      {
+        "pc": "0x34fc",
+        "source": "ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X9, (__u32)__a64_word_qword_iter * 8U, ARM64_WIDTH_32);",
+        "window": [
+          {
+            "pc": "0x34fc",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x2, w9, uxtw]"
+            ]
+          },
+          {
+            "pc": "0x3500",
+            "mnemonic": "str",
+            "operands": [
+              "x8",
+              "[x0, w9, uxtw]"
+            ]
+          },
+          {
+            "pc": "0x3504",
+            "mnemonic": "add",
+            "operands": [
+              "w8",
+              "w9",
+              "#0x8"
+            ]
+          },
+          {
+            "pc": "0x3508",
+            "mnemonic": "add",
+            "operands": [
+              "w9",
+              "w9",
+              "#0x10"
+            ]
+          },
+          {
+            "pc": "0x350c",
+            "mnemonic": "cmp",
+            "operands": [
+              "w9",
+              "w24"
+            ]
+          },
+          {
+            "pc": "0x3510",
+            "mnemonic": "mov",
+            "operands": [
+              "w9",
+              "w8"
+            ]
+          },
+          {
+            "pc": "0x3514",
+            "mnemonic": "b.ls",
+            "operands": [
+              "34fc <generic_retkprobe_event+0x34fc>"
+            ]
+          },
+          {
+            "pc": "0x3518",
+            "mnemonic": "tbnz",
+            "operands": [
+              "w24",
+              "#2",
+              "356c <generic_retkprobe_event+0x356c>"
+            ]
+          },
+          {
+            "pc": "0x351c",
+            "mnemonic": "tbnz",
+            "operands": [
+              "w24",
+              "#1",
+              "357c <generic_retkprobe_event+0x357c>"
+            ]
+          },
+          {
+            "pc": "0x3520",
+            "mnemonic": "tbz",
+            "operands": [
+              "w24",
+              "#0",
+              "352c <generic_retkprobe_event+0x352c>"
+            ]
+          }
+        ]
+      },
+      {
+        "pc": "0x363c",
+        "source": "ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X9, (__u32)__a64_word_qword_iter * 8U, ARM64_WIDTH_32);",
+        "window": [
+          {
+            "pc": "0x363c",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x2, w9, uxtw]"
+            ]
+          },
+          {
+            "pc": "0x3640",
+            "mnemonic": "str",
+            "operands": [
+              "x8",
+              "[x0, w9, uxtw]"
+            ]
+          },
+          {
+            "pc": "0x3644",
+            "mnemonic": "add",
+            "operands": [
+              "w8",
+              "w9",
+              "#0x8"
+            ]
+          },
+          {
+            "pc": "0x3648",
+            "mnemonic": "add",
+            "operands": [
+              "w9",
+              "w9",
+              "#0x10"
+            ]
+          },
+          {
+            "pc": "0x364c",
+            "mnemonic": "cmp",
+            "operands": [
+              "w9",
+              "w25"
+            ]
+          },
+          {
+            "pc": "0x3650",
+            "mnemonic": "mov",
+            "operands": [
+              "w9",
+              "w8"
+            ]
+          },
+          {
+            "pc": "0x3654",
+            "mnemonic": "b.ls",
+            "operands": [
+              "363c <generic_retkprobe_event+0x363c>"
+            ]
+          },
+          {
+            "pc": "0x3658",
+            "mnemonic": "tbnz",
+            "operands": [
+              "w25",
+              "#2",
+              "36ac <generic_retkprobe_event+0x36ac>"
+            ]
+          },
+          {
+            "pc": "0x365c",
+            "mnemonic": "tbnz",
+            "operands": [
+              "w25",
+              "#1",
+              "36bc <generic_retkprobe_event+0x36bc>"
+            ]
+          },
+          {
+            "pc": "0x3660",
+            "mnemonic": "tbz",
+            "operands": [
+              "w25",
+              "#0",
+              "366c <generic_retkprobe_event+0x366c>"
+            ]
+          }
+        ]
+      },
+      {
+        "pc": "0x375c",
+        "source": "ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X9, (__u32)__a64_word_qword_iter * 8U, ARM64_WIDTH_32);",
+        "window": [
+          {
+            "pc": "0x375c",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x2, w9, uxtw]"
+            ]
+          },
+          {
+            "pc": "0x3760",
+            "mnemonic": "str",
+            "operands": [
+              "x8",
+              "[x0, w9, uxtw]"
+            ]
+          },
+          {
+            "pc": "0x3764",
+            "mnemonic": "add",
+            "operands": [
+              "w8",
+              "w9",
+              "#0x8"
+            ]
+          },
+          {
+            "pc": "0x3768",
+            "mnemonic": "add",
+            "operands": [
+              "w9",
+              "w9",
+              "#0x10"
+            ]
+          },
+          {
+            "pc": "0x376c",
+            "mnemonic": "cmp",
+            "operands": [
+              "w9",
+              "w24"
+            ]
+          },
+          {
+            "pc": "0x3770",
+            "mnemonic": "mov",
+            "operands": [
+              "w9",
+              "w8"
+            ]
+          },
+          {
+            "pc": "0x3774",
+            "mnemonic": "b.ls",
+            "operands": [
+              "375c <generic_retkprobe_event+0x375c>"
+            ]
+          },
+          {
+            "pc": "0x3778",
+            "mnemonic": "tbnz",
+            "operands": [
+              "w24",
+              "#2",
+              "37d4 <generic_retkprobe_event+0x37d4>"
+            ]
+          },
+          {
+            "pc": "0x377c",
+            "mnemonic": "tbnz",
+            "operands": [
+              "w24",
+              "#1",
+              "37e4 <generic_retkprobe_event+0x37e4>"
+            ]
+          },
+          {
+            "pc": "0x3780",
+            "mnemonic": "tbz",
+            "operands": [
+              "w24",
+              "#0",
+              "378c <generic_retkprobe_event+0x378c>"
+            ]
+          }
+        ]
+      },
+      {
+        "pc": "0x3870",
+        "source": "ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X9, (__u32)__a64_word_qword_iter * 8U, ARM64_WIDTH_32);",
+        "window": [
+          {
+            "pc": "0x3870",
+            "mnemonic": "ldr",
+            "operands": [
+              "x8",
+              "[x2, w9, uxtw]"
+            ]
+          },
+          {
+            "pc": "0x3874",
+            "mnemonic": "str",
+            "operands": [
+              "x8",
+              "[x0, w9, uxtw]"
+            ]
+          },
+          {
+            "pc": "0x3878",
+            "mnemonic": "add",
+            "operands": [
+              "w8",
+              "w9",
+              "#0x8"
+            ]
+          },
+          {
+            "pc": "0x387c",
+            "mnemonic": "add",
+            "operands": [
+              "w9",
+              "w9",
+              "#0x10"
+            ]
+          },
+          {
+            "pc": "0x3880",
+            "mnemonic": "cmp",
+            "operands": [
+              "w9",
+              "w25"
+            ]
+          },
+          {
+            "pc": "0x3884",
+            "mnemonic": "mov",
+            "operands": [
+              "w9",
+              "w8"
+            ]
+          },
+          {
+            "pc": "0x3888",
+            "mnemonic": "b.ls",
+            "operands": [
+              "3870 <generic_retkprobe_event+0x3870>"
+            ]
+          },
+          {
+            "pc": "0x388c",
+            "mnemonic": "tbnz",
+            "operands": [
+              "w25",
+              "#2",
+              "38a8 <generic_retkprobe_event+0x38a8>"
+            ]
+          },
+          {
+            "pc": "0x3890",
+            "mnemonic": "tbnz",
+            "operands": [
+              "w25",
+              "#1",
+              "38b8 <generic_retkprobe_event+0x38b8>"
+            ]
+          },
+          {
+            "pc": "0x3894",
+            "mnemonic": "tbz",
+            "operands": [
+              "w25",
+              "#0",
+              "38a0 <generic_retkprobe_event+0x38a0>"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
