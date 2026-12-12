@@ -1,0 +1,15 @@
+# ARM64 spill-snapshot interference
+
+2026-12-12. Checked the five latest master commits, active worktrees and shared verdict index. AArch64 retains 277 accepted request associations: 277/326 verifiable, 277/349 total. The only feature worktree is cxa-arg57. No new acceptance, production landing or twin association occurred in this continuation.
+
+Candidate 9f1af90001 measures 568 bytes, rounded to 576. Narrow constant rematerialization replaces two zero reloads and leaves this frame unchanged. Its captured interference graph contains 336 value webs with a 536-byte placement extent. A 67-member pairwise-interfering clique also requires 536 bytes under the present granule reservations. Legal placement search checks alignments and every interference edge and reaches that lower bound. Reordering this graph therefore cannot reduce its storage requirement.
+
+Forward candidate 904b35b231 retains complete spill snapshots before discriminator allocation, removing the initial byte-lifetime split that creates separately reserved snapshots. It preserves native values, access widths and control flow under kprog/docs/design.md, Safety Transfer, without runtime checks or refusals. All 147 verification unit tests pass. The production change adds three comment lines and removes three early-pass lines; the earlier narrow-constant candidate and all source ancestry remain retained.
+
+Complete-snapshot MIR measurement PID 241038 writes /workspaces/kprog-raw/cxa-arg57/mir-trial-whole.json and mir-trial-whole.log. Continuation PID 241088 consumes that report. A fitting frame starts the two named argument generations with workers=1, explicit ARCH=arm64 and KERNEL_BTF, followed by final combined-frame measurements and one claimed stock-checker load per new B/context, with workers=1 and closed stdin. Actual named acceptances land through wt.sh and exact native-byte/load-input twins are harvested into vindex. Existing accepted controls keep their recorded observations. Worktree TTL cleanup PID 233875 remains scheduled for 10:31:55Z.
+
+Removed 121034916 bytes of completed frame-measurement compiler products; scratch-cleanup.json lists the exact paths. The active before/ordered MIR and every raw log remain. Cleanup is committed in fd358aa79d. The available ARM64 kernel is 7.0.0-rc2+; Linux 6.19.6 verification remains unperformed. The paper, benchmark definitions, native loader and kernel have no changes.
+
+The 14-twin process-filter refusal remains at the separate map-read interval. The recorded native base is process_call_heap, a mutable per-CPU array with map_flags=0. An earlier read's sign guard supplies no established stability invariant for its later read across a helper. No nonnegative constraint was substituted and no genuine semantic defect is claimed.
+
+Next read mir-trial-whole.json and continuation.json. If it fits, consume gen/*/gen.json, frames.json, verification.json, land.log and harvest.json. Otherwise use the new graph's clique and snapshot structure for further rematerialization, retaining each observation with its exact source.
