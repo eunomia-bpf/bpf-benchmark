@@ -1,61 +1,42 @@
 {
-  "time": "2026-12-12T13:34:38.843616+00:00",
+  "time": "2026-12-12T13:57:36.616277+00:00",
   "counts": {
     "accepted": 277,
     "verifiable": 326,
     "total": 349
   },
-  "controller_pid": 296245,
-  "controller_source_commit": "49f8bce6e2",
+  "controller_pid": 299100,
+  "controller_source_commit": "ea51f23dcb",
   "progress": "/workspaces/kprog-raw/cxa-serial69/progress.jsonl",
   "priority": [
     {
-      "task": "cxa-arg64",
-      "multiplier": 16,
-      "driver": 283628,
-      "early_driver": 283625,
-      "guest": 283633,
-      "rounded_depths": [
-        512,
-        512
-      ]
+      "task": "cxa-arg72",
+      "multiplier": 16
     },
     {
       "task": "cxa-count15",
-      "multiplier": 14,
-      "driver": 282610
+      "multiplier": 14
     },
     {
       "task": "cxa-event65",
-      "multiplier": 14,
-      "driver": 286346,
-      "rounded_depths": [
-        384,
-        384
-      ]
+      "multiplier": 14
     },
     {
       "task": "cxa-ret66",
-      "multiplier": 2,
-      "rounded_depth": 352
+      "multiplier": 2
     },
     {
       "task": "cxa-count15",
       "request": "post-Z9ztjU",
-      "multiplier": 1,
-      "rounded_depth": 320
+      "multiplier": 1
     },
     {
       "task": "cxa-exec68",
-      "request": "post-vSeBHs",
-      "multiplier": 1,
-      "rounded_depth": 352
+      "multiplier": 1
     },
     {
       "task": "cxa-tail70",
-      "request": "post-xKDiTz",
-      "multiplier": 1,
-      "generation_pid": 296039
+      "multiplier": 1
     }
   ],
   "exec_event": {
@@ -85,11 +66,36 @@
     "producer_commit": "554d5ffe71",
     "generation_pid": 296039,
     "source_tests": 171,
-    "status": "generation and frame measurement running",
+    "status": "generated; first candidate observation pending",
     "expires_no_later_than_utc": "2026-12-12T16:31:08.255056+00:00",
     "reaper_eligible_utc": "2026-12-12T16:16:08.255056+00:00",
     "raw": "/workspaces/kprog-raw/cxa-tail70",
     "gen_log": "/workspaces/kprog-raw/cxa-tail70/gen.log",
-    "frame_result": "/workspaces/kprog-raw/cxa-tail70/frame-result.json"
+    "frame_result": "/workspaces/kprog-raw/cxa-tail70/frame-result.json",
+    "head": "cf96d21c2d",
+    "generation_seconds": 176.5,
+    "frame_bytes": 256,
+    "rounded_depth": 256,
+    "retained_match": false
+  },
+  "controller_recipe": "/workspaces/kprog-raw/cxa-serial69/finish-priority72.py",
+  "active_first_driver": 283625,
+  "active_guest": 283633,
+  "retired_pending_drivers": [
+    283628,
+    282610,
+    286346,
+    296245
+  ],
+  "argument_variant": {
+    "task": "cxa-arg72",
+    "producer_commit": "dbb18c7710",
+    "head": "ea51f23dcb",
+    "generation_pid": 298361,
+    "source_tests": 171,
+    "old_qword_regions_per_representative": 0,
+    "new_qword_regions_per_representative": 2,
+    "status": "serial generation and frame measurement running",
+    "raw": "/workspaces/kprog-raw/cxa-arg72"
   }
 }

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspaces/kprog-raw/cxa-arg64/render-loop-probe.py", line 14, in <module>
+    source=g.render_program('trusted_arm64',row[3],functions,specializer.context_kind(metadata['prog_type']),rodata16=rodata,linked_exit=True,program_section=metadata['section'],trusted_map_bindings=[dict(native_symbol=m['name'],value_offset=m.get('value_offset'),map_type=m['map_type'],value_size=m['value_size'])for m in metadata['maps']])
+                                                                                                                                                              ~~~~~~~~^^^^^^^^^^^
+KeyError: 'section'
