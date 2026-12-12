@@ -1,0 +1,48 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+___ test_qword_induction_does_not_cross_an_unresolved_indirect_branch[False] ___
+
+branch_after_initializer = False
+
+    @pytest.mark.parametrize('branch_after_initializer', [False, True])
+    def test_qword_induction_does_not_cross_an_unresolved_indirect_branch(
+            branch_after_initializer):
+        insns = example()
+        if branch_after_initializer:
+            insns[3] = replace(insns[3], mnemonic='br', operands=('x14',))
+        else:
+            insns[1] = replace(insns[1], mnemonic='br', operands=('x14',))
+            insns[2] = replace(insns[2], mnemonic='mov', operands=('x11', 'xzr'))
+>       assert plan(insns) == list(range(len(insns)))
+E       AssertionError: assert [0, 1, 2, 3, ..._)', '{', ...] == [0, 1, 2, 3, 4, 5, ...]
+E         
+E         At index 4 diff: '#if defined(__bpf__) || defined(__BPF__)' != 4
+E         Left contains 16 more items, first extra item: 6
+E         Use -v to get more diff
+
+kprog/verify/test_arm64_counted_copy.py:70: AssertionError
+___ test_qword_induction_does_not_cross_an_unresolved_indirect_branch[True] ____
+
+branch_after_initializer = True
+
+    @pytest.mark.parametrize('branch_after_initializer', [False, True])
+    def test_qword_induction_does_not_cross_an_unresolved_indirect_branch(
+            branch_after_initializer):
+        insns = example()
+        if branch_after_initializer:
+            insns[3] = replace(insns[3], mnemonic='br', operands=('x14',))
+        else:
+            insns[1] = replace(insns[1], mnemonic='br', operands=('x14',))
+            insns[2] = replace(insns[2], mnemonic='mov', operands=('x11', 'xzr'))
+>       assert plan(insns) == list(range(len(insns)))
+E       AssertionError: assert [0, 1, 2, 3, ..._)', '{', ...] == [0, 1, 2, 3, 4, 5, ...]
+E         
+E         At index 4 diff: '#if defined(__bpf__) || defined(__BPF__)' != 4
+E         Left contains 16 more items, first extra item: 6
+E         Use -v to get more diff
+
+kprog/verify/test_arm64_counted_copy.py:70: AssertionError
+=========================== short test summary info ============================
+FAILED kprog/verify/test_arm64_counted_copy.py::test_qword_induction_does_not_cross_an_unresolved_indirect_branch[False]
+FAILED kprog/verify/test_arm64_counted_copy.py::test_qword_induction_does_not_cross_an_unresolved_indirect_branch[True]
+2 failed, 10 deselected in 0.06s

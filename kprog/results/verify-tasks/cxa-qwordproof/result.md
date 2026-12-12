@@ -1,0 +1,11 @@
+# AArch64 qword-loop induction correction
+
+2026-12-12. Candidate commit 3ee7e3cf8b extends 6d56b741b2 in the existing cxa-counted15 task worktree. Following kprog/docs/design.md, loop representation requires the original initialization and source interval facts. An unresolved indirect branch interrupts either backward proof, so the original native instruction representation is retained. The correction changes four production lines and adds twelve regression-test lines plus two freeze records. It adds no runtime check or refusal.
+
+Both new regressions fail before the correction. All 41 verification unit tests pass. For post-5sOQk2 and post-Z9ztjU, the qword-loop plans before and after this correction are identical, with four and two represented regions respectively. target-plans.json records the inputs and comparison. This is a plan comparison, without a fresh B generation or verdict claim.
+
+The scheduled serial observation is still in progress. Controller 299100 owns the current observation; continuation 338572/338575 owns the subsequent cxa-countfollow observations, landing and twin association. Its source worktree now includes this correction. No additional guest, worker, claim or verdict was started here. The previous reported acceptance remains 277/326 verifiable, 277/349 total; this turn adds no acceptance or twin association.
+
+The retained kernel release is 7.0.0-rc2+. Linux 6.19.6 AArch64 validation and the pending accepted-control observation remain unperformed. The sole retained kernel was left in place. The argument-family candidates already have recorded 512-byte frames; the process-event generation is running in cxa-pathloop with one worker. Those existing serial continuations retain their next steps.
+
+The persistent candidate-commits.patch and forward-source.patch under /workspaces/kprog-raw/cxa-qwordproof preserve the candidate through worktree expiry. The existing cxa-counted15 worktree was created at 15:46Z and reaches its three-hour limit at 18:46Z. Collect the pending observations and land through the existing continuation when the named requests gain; if expiry occurs first, use the saved candidate in a fresh task worktree. Test scratch was removed after completion. Raw logs, inputs, objects, associations and patches remain persistent.
