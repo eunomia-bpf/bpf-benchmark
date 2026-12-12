@@ -1,0 +1,31 @@
+{
+  "time": "2026-12-12T03:08:03.370236+00:00",
+  "source": "/workspaces/kprog-raw/cxa-amaploops/gen/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2/trusted_arm64.proof.o",
+  "sha256": "dd7a8c102fd80a7d01e2d995157b294f4048ac7af616bf75469bc212f0e41f36",
+  "native_instructions": [
+    "30:\t94000000 \tbl\t0 <bpf_map_lookup_elem>",
+    "30: R_AARCH64_CALL26\tbpf_map_lookup_elem",
+    "38:\t528bd808 \tmov\tw8, #0x5ec0                \t// #24256",
+    "3c:\taa0003f4 \tmov\tx20, x0",
+    "40:\t8b08001d \tadd\tx29, x0, x8",
+    "bf4:\t910143b5 \tadd\tx21, x29, #0x50",
+    "ecc:\tb9406aa9 \tldr\tw9, [x21, #104]",
+    "ed0:\t37f89e69 \ttbnz\tw9, #31, 229c <generic_kprobe_process_filter+0x229c>",
+    "f20:\t94000000 \tbl\t0 <bpf_map_lookup_elem>",
+    "f20: R_AARCH64_CALL26\tbpf_map_lookup_elem",
+    "f2c:\tb9406ab3 \tldr\tw19, [x21, #104]",
+    "f40:\t7101fe7f \tcmp\tw19, #0x7f",
+    "f44:\t1a88b27c \tcsel\tw28, w19, w8, lt\t// lt = tstop",
+    "1358:\tb9400369 \tldr\tw9, [x27]",
+    "135c:\t37f87a09 \ttbnz\tw9, #31, 229c <generic_kprobe_process_filter+0x229c>",
+    "13ac:\t94000000 \tbl\t0 <bpf_map_lookup_elem>",
+    "13ac: R_AARCH64_CALL26\tbpf_map_lookup_elem",
+    "13b8:\tb9400373 \tldr\tw19, [x27]",
+    "13cc:\t7101fe7f \tcmp\tw19, #0x7f",
+    "13d0:\t1a88b27c \tcsel\tw28, w19, w8, lt\t// lt = tstop"
+  ],
+  "retained_observation": "/workspaces/kprog-raw/cxa-amaploops/trip-bound/filter-width-observation.json",
+  "interpretation": "The signed select preserves negative reloaded words. Equality between separately loaded map words requires its own memory-stability argument; none is established here.",
+  "new_B_generated": false,
+  "new_loads": 0
+}
