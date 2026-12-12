@@ -1,0 +1,22 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________ test_countdown_initializer_does_not_cross_an_unresolved_branch ________
+
+    def test_countdown_initializer_does_not_cross_an_unresolved_branch():
+        insns = countdown(3)
+        insns.insert(1, G.NativeInsn(4, 'br', ('x14',), ''))
+        insns = [replace(i, addr=n * 4) for n, i in enumerate(insns)]
+        insns[-2] = replace(insns[-2], operands=('w19', '8'))
+        original = list(range(len(insns)))
+>       assert lower_countdown_regions(original.copy(), insns, isa=G,
+                                       incoming={8}, predecessors={8: {24}}) == original
+E       AssertionError: assert [0, 1, '#if d...H_32);'), ...] == [0, 1, 2, 3, 4, 5, ...]
+E         
+E         At index 2 diff: '#if defined(__bpf__) || defined(__BPF__)' != 2
+E         Left contains 13 more items, first extra item: 5
+E         Use -v to get more diff
+
+kprog/verify/test_arm64_counted_copy.py:165: AssertionError
+=========================== short test summary info ============================
+FAILED kprog/verify/test_arm64_counted_copy.py::test_countdown_initializer_does_not_cross_an_unresolved_branch
+1 failed, 12 deselected in 0.05s

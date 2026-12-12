@@ -1,0 +1,41 @@
+--- /workspaces/kprog-raw/cxa-loop76/finish.py
++++ /workspaces/kprog-raw/cxa-loop76/finish.py
+@@ -196,7 +196,11 @@
+     while active(299100) or guest_running():
+         time.sleep(10)
+     landed = None
++    larger_families_observed = False
+     for row in ready:
++        if row[2] == 'post-Z9ztjU' and not larger_families_observed:
++            observe_larger_families()
++            larger_families_observed = True
+         accepted = {r['request'] for r in csv.DictReader(vindex.INDEX.open(), delimiter='\t') if r['verdict'] == 'accepted'}
+         if row[0] + '-' + row[2] in accepted:
+             record('retained acceptance', request=row[0] + '-' + row[2])
+@@ -216,18 +220,21 @@
+                 record('acceptance retained; source landing required', producer_commit='e419b73982b7c272116858ce21c88fb761515e22')
+         if verdict == 'refused' or verdict == 'accepted' and landed is not None:
+             associate(row, obj, artifact, ctx, log, verdict)
++    if not larger_families_observed:
++        observe_larger_families()
+     record('prepared continuation complete', landed_commit=landed)
++
++
++def observe_larger_families():
++    import runpy
++    runpy.run_path('/workspaces/kprog-raw/cxa-ucmp-observe/observe.py', run_name='__main__')
++    runpy.run_path('/workspaces/kprog-raw/cxa-pathframe/observe.py', run_name='__main__')
+ 
+ 
+ if __name__ == '__main__':
+     try:
+-        import runpy
+-        runpy.run_path('/workspaces/kprog-raw/cxa-ucmp-observe/observe.py', run_name='__main__')
+         main()
+     except Exception as error:
+         record('continuation error', exception=repr(error))
+         raise
+ 
+-if __name__ == '__main__':
+-    import runpy
+-    runpy.run_path('/workspaces/kprog-raw/cxa-pathframe/observe.py', run_name='__main__')

@@ -24,7 +24,7 @@ index 868de23b75..2b81855742 100644
  			__u64 __a64_l_result = 0;                         \
 diff --git a/kprog/arm64_counted_copy.py b/kprog/arm64_counted_copy.py
 new file mode 100644
-index 0000000000..d02a5a1992
+index 0000000000..1d9db815d5
 --- /dev/null
 +++ b/kprog/arm64_counted_copy.py
 @@ -0,0 +1,261 @@
@@ -266,7 +266,7 @@ index 0000000000..d02a5a1992
 +                if i.mnemonic == 'mov' and i.operands[0] == source and i.operands[1].startswith('#'):
 +                    initial = (isa.parse_imm(i.operands[1]) & ~covered) | bits
 +                break
-+            if i.addr in incoming or i.mnemonic in {'b', 'bl', 'blr', 'ret'} or i.mnemonic.startswith('b.') or i.mnemonic in {'cbz', 'cbnz', 'tbz', 'tbnz'}:
++            if i.addr in incoming or i.mnemonic in {'b', 'br', 'bl', 'blr', 'ret'} or i.mnemonic.startswith('b.') or i.mnemonic in {'cbz', 'cbnz', 'tbz', 'tbnz'}:
 +                break
 +        if initial is None or not 0 <= initial < (1 << 23):
 +            continue
@@ -290,10 +290,10 @@ index 0000000000..d02a5a1992
 +        plan[k:k + len(original)] = replacement
 +    return plan
 diff --git a/kprog/docs/freeze-open.tsv b/kprog/docs/freeze-open.tsv
-index e56dcf9757..f1fff3509b 100644
+index e56dcf9757..4254ea3d66 100644
 --- a/kprog/docs/freeze-open.tsv
 +++ b/kprog/docs/freeze-open.tsv
-@@ -407,3 +407,18 @@ kprog/verifier_shaping.py	2026-12-12	/workspaces/kprog-raw/clx-xcmp1/verdicts-fg
+@@ -407,3 +407,20 @@ kprog/verifier_shaping.py	2026-12-12	/workspaces/kprog-raw/clx-xcmp1/verdicts-fg
  kprog/verifier_shaping.py	2026-12-13	/workspaces/kprog-raw/clx-rot/verdicts: accepted post-6o79DM (Tracee uprobe_syscall_table_check, 336+0 B, 1,856,635 insns; was refused as an infinite loop); the rotated stride loop occurs in no other x86 request (clx-rot/scan-v2.out, 388 requests)	clx-rot
  kprog/verify/test_x86_rotated_loop.py	2026-12-13	/workspaces/kprog-raw/clx-rot/verdicts: unit test for the rotated stride loop lowering that accepted post-6o79DM (336+0 B, 1,856,635 insns)	clx-rot
  kprog/verify/test_arm64_signed_select.py	2026-12-13	/workspaces/kprog-raw/cxa-signed40/unit-all.log: 29 tests pass; retained filter-width-observation.json records distinct map reads and signed LT selection	cxa-signed40
@@ -312,6 +312,8 @@ index e56dcf9757..f1fff3509b 100644
 +kprog/verify/test_arm64_counted_copy.py	2026-12-13	/workspaces/kprog-raw/cxa-qwordproof/regression-before.log: two qword induction regressions cross an unresolved indirect branch; unit.log records 41 passing tests	cxa-qwordproof
 +kprog/verifier_shaping.py	2026-12-13	/workspaces/kprog-raw/cxa-ucmp14/regression-before.log: joined unsigned W guards lose six branch conditions; post-5sOQk2 refusal at B6940 loses the native <=127 length bound	cxa-ucmp14
 +kprog/verify/test_arm64_joined_unsigned.py	2026-12-13	/workspaces/kprog-raw/cxa-ucmp14/regression-before.log: joined unsigned W guards lose six branch conditions; post-5sOQk2 refusal at B6940 loses the native <=127 length bound	cxa-ucmp14
++kprog/arm64_counted_copy.py	2026-12-13	/workspaces/kprog-raw/cxa-countinit/regression-before.txt: countdown initialization crosses unresolved BR; retain the original instruction plan when its source initializer is unknown	cxa-countinit
++kprog/verify/test_arm64_counted_copy.py	2026-12-13	/workspaces/kprog-raw/cxa-countinit/regression-before.txt: countdown initialization crosses unresolved BR; retain the original instruction plan when its source initializer is unknown	cxa-countinit
 diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
 index e9c51d196b..35ec7705b9 100644
 --- a/kprog/verifier_shaping.py
@@ -394,10 +396,10 @@ index e9c51d196b..35ec7705b9 100644
      return [entries.get(item, item) if isinstance(item, int) else item for item in plan]
 diff --git a/kprog/verify/test_arm64_counted_copy.py b/kprog/verify/test_arm64_counted_copy.py
 new file mode 100644
-index 0000000000..d116076ec3
+index 0000000000..bb145178ad
 --- /dev/null
 +++ b/kprog/verify/test_arm64_counted_copy.py
-@@ -0,0 +1,265 @@
+@@ -0,0 +1,275 @@
 +"""Detect copy-count, overlap-order, final-register and bound-proof errors."""
 +import ctypes
 +from dataclasses import replace
@@ -554,6 +556,16 @@ index 0000000000..d116076ec3
 +        insns = countdown(3)
 +        insns[2] = replace(insns[2], mnemonic=op, operands=(operand,))
 +        assert countdown_plan(insns) == list(range(len(insns)))
++
++
++def test_countdown_initializer_does_not_cross_an_unresolved_branch():
++    insns = countdown(3)
++    insns.insert(1, G.NativeInsn(4, 'br', ('x14',), ''))
++    insns = [replace(i, addr=n * 4) for n, i in enumerate(insns)]
++    insns[-2] = replace(insns[-2], operands=('w19', '8'))
++    original = list(range(len(insns)))
++    assert lower_countdown_regions(original.copy(), insns, isa=G,
++                                   incoming={8}, predecessors={8: {24}}) == original
 +
 +
 +def test_countdown_keeps_calls_with_a_known_preserved_register_contract():

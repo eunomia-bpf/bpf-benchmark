@@ -55,7 +55,8 @@ def main():
     rows = list(csv.reader((RAW / 'generate.tsv').open(), delimiter='\t'))
     for row in rows:
         key = row[0] + '-' + row[2]
-        directory = RAW / 'gen' / key
+        generated = Path('/workspaces/kprog-raw/cxa-countinit/gen') if row[2] == 'post-5sOQk2' else RAW / 'gen'
+        directory = generated / key
         context = json.loads((RAW / (key + '.context.json')).read_text())
         obj = directory / 'trusted_arm64.bpf.o'
         claim = vindex.claim(obj, context, TASK)
@@ -75,7 +76,7 @@ def main():
                    verification_source_commit=subprocess.check_output(['git', '-C', str(ROOT), 'rev-parse', 'HEAD'], text=True).strip(),
                    kernel_release=Path('/workspaces/.agent-state/kprog-ck/build-arm64/include/config/kernel.release').read_text().strip())
             with (OUT / (row[2] + '.guest.log')).open('w') as stream:
-                subprocess.run([str(ROOT / 'kprog/verify/run_guest_arm64.sh'), '1', str(RAW / 'gen'), str(output)],
+                subprocess.run([str(ROOT / 'kprog/verify/run_guest_arm64.sh'), '1', str(generated), str(output)],
                                env=env, stdin=subprocess.DEVNULL, stdout=stream, stderr=subprocess.STDOUT, check=True)
             result = json.loads((output / (key + '.json')).read_text())
             status, log = result['status'], str(output / (key + '.log.gz'))

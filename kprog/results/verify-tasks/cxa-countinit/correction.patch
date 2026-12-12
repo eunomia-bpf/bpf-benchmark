@@ -1,0 +1,56 @@
+commit 181bfc59a022a6ee2f3385b9a2bd23a49f96979d
+Author:     Yunwei 123 <yunwei356@gmail.com>
+AuthorDate: Sat Dec 12 18:18:56 2026 +0000
+Commit:     Yunwei 123 <yunwei356@gmail.com>
+CommitDate: Sat Dec 12 18:18:56 2026 +0000
+
+    arm64: preserve countdown initialization across indirect transfers
+    
+    Per kprog/docs/design.md, Safety Transfer requires the faithful interpreter to preserve P's values and control flow without sanitization. An unresolved BR ends the straight-line initializer proof for the countdown representation. Keep the original native instruction plan when that proof is unavailable. No runtime check or refusal is added.
+    
+    The initializer regression fails before this correction. All 55 verification unit tests pass after it.
+
+diff --git a/kprog/arm64_counted_copy.py b/kprog/arm64_counted_copy.py
+index d02a5a1992..1d9db815d5 100644
+--- a/kprog/arm64_counted_copy.py
++++ b/kprog/arm64_counted_copy.py
+@@ -236,7 +236,7 @@ def lower_countdown_regions(plan, insns, *, isa, incoming, predecessors):
+                 if i.mnemonic == 'mov' and i.operands[0] == source and i.operands[1].startswith('#'):
+                     initial = (isa.parse_imm(i.operands[1]) & ~covered) | bits
+                 break
+-            if i.addr in incoming or i.mnemonic in {'b', 'bl', 'blr', 'ret'} or i.mnemonic.startswith('b.') or i.mnemonic in {'cbz', 'cbnz', 'tbz', 'tbnz'}:
++            if i.addr in incoming or i.mnemonic in {'b', 'br', 'bl', 'blr', 'ret'} or i.mnemonic.startswith('b.') or i.mnemonic in {'cbz', 'cbnz', 'tbz', 'tbnz'}:
+                 break
+         if initial is None or not 0 <= initial < (1 << 23):
+             continue
+diff --git a/kprog/docs/freeze-open.tsv b/kprog/docs/freeze-open.tsv
+index f1fff3509b..4254ea3d66 100644
+--- a/kprog/docs/freeze-open.tsv
++++ b/kprog/docs/freeze-open.tsv
+@@ -422,3 +422,5 @@ kprog/arm64_counted_copy.py	2026-12-13	/workspaces/kprog-raw/cxa-qwordproof/regr
+ kprog/verify/test_arm64_counted_copy.py	2026-12-13	/workspaces/kprog-raw/cxa-qwordproof/regression-before.log: two qword induction regressions cross an unresolved indirect branch; unit.log records 41 passing tests	cxa-qwordproof
+ kprog/verifier_shaping.py	2026-12-13	/workspaces/kprog-raw/cxa-ucmp14/regression-before.log: joined unsigned W guards lose six branch conditions; post-5sOQk2 refusal at B6940 loses the native <=127 length bound	cxa-ucmp14
+ kprog/verify/test_arm64_joined_unsigned.py	2026-12-13	/workspaces/kprog-raw/cxa-ucmp14/regression-before.log: joined unsigned W guards lose six branch conditions; post-5sOQk2 refusal at B6940 loses the native <=127 length bound	cxa-ucmp14
++kprog/arm64_counted_copy.py	2026-12-13	/workspaces/kprog-raw/cxa-countinit/regression-before.txt: countdown initialization crosses unresolved BR; retain the original instruction plan when its source initializer is unknown	cxa-countinit
++kprog/verify/test_arm64_counted_copy.py	2026-12-13	/workspaces/kprog-raw/cxa-countinit/regression-before.txt: countdown initialization crosses unresolved BR; retain the original instruction plan when its source initializer is unknown	cxa-countinit
+diff --git a/kprog/verify/test_arm64_counted_copy.py b/kprog/verify/test_arm64_counted_copy.py
+index d116076ec3..bb145178ad 100644
+--- a/kprog/verify/test_arm64_counted_copy.py
++++ b/kprog/verify/test_arm64_counted_copy.py
+@@ -156,6 +156,16 @@ def test_countdown_keeps_unresolved_indirect_control_flow():
+         assert countdown_plan(insns) == list(range(len(insns)))
+ 
+ 
++def test_countdown_initializer_does_not_cross_an_unresolved_branch():
++    insns = countdown(3)
++    insns.insert(1, G.NativeInsn(4, 'br', ('x14',), ''))
++    insns = [replace(i, addr=n * 4) for n, i in enumerate(insns)]
++    insns[-2] = replace(insns[-2], operands=('w19', '8'))
++    original = list(range(len(insns)))
++    assert lower_countdown_regions(original.copy(), insns, isa=G,
++                                   incoming={8}, predecessors={8: {24}}) == original
++
++
+ def test_countdown_keeps_calls_with_a_known_preserved_register_contract():
+     insns = countdown(3)
+     insns[2] = replace(insns[2], mnemonic='bl', operands=('100',),
