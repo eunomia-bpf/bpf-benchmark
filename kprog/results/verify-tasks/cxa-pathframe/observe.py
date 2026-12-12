@@ -33,17 +33,17 @@ def main():
    record(stage='claim deferred',request=key);continue
   record(stage='observation',request=key,status=status,log=log)
   if status!='accepted':continue
-  work=Path('/var/tmp/kprog-worktrees/kprog-cxa-pathloop')
-  if landed is None and work.exists():
+  if landed is None:
    with (OUT/'land.log').open('w') as f:
-    p=subprocess.run(['bash','/workspaces/.agent-state/kprog-lanes/coordinator/wt.sh','land','cxa-pathloop'],stdin=subprocess.DEVNULL,stdout=f,stderr=subprocess.STDOUT)
-   if p.returncode==0:landed=subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip()
+    p=subprocess.run([sys.executable,'/workspaces/kprog-raw/cxa-eventrecover/land.py'],stdin=subprocess.DEVNULL,stdout=f,stderr=subprocess.STDOUT)
+   if p.returncode==0:landed=json.loads(Path('/workspaces/kprog-raw/cxa-eventrecover/landing.json').read_text())['landed_commit']
   if landed is None:
    record(stage='accepted representation retained; source landing pending',request=key);continue
   cohort=list(csv.reader(Path('/workspaces/kprog-raw/verify-arm64-20261202/requests.tsv').open(),delimiter='\t'))
   indexed=list(csv.DictReader(vindex.INDEX.open(),delimiter='\t'));art=json.loads((directory/'artifacts.json').read_text());associations=[]
   for twin in cohort:
-   if twin[3]!=row[3] or Path(twin[4]).read_bytes()!=Path(row[4]).read_bytes():continue
+   if (twin[3]!=row[3] or Path(twin[4]).read_bytes()!=Path(row[4]).read_bytes()
+       or Path(twin[5]).read_bytes()!=Path(row[5]).read_bytes()):continue
    twin_key=twin[0]+'-'+twin[2];prior=[r for r in indexed if r['request']==twin_key]
    if not prior:continue
    ref=json.loads(prior[-1]['context']);candidate=vindex.request_context(twin,art,context['verify_b_sha256'],ref['inner_shapes'],ref['globals'])

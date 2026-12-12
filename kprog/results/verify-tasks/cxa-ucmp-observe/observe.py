@@ -87,18 +87,13 @@ def main():
         record(stage='observation', request=key, status=status, log=log)
         if status != 'accepted' or row[2] != 'post-5sOQk2':
             continue
-        worktree = Path('/var/tmp/kprog-worktrees/kprog-' + TASK)
-        if not worktree.exists():
-            record(stage='acceptance retained; source landing pending', request=key,
-                   saved_source=str(OUT / 'candidate-source.patch'))
-            continue
         with (OUT / 'land.log').open('w') as stream:
-            landing = subprocess.run(['bash', '/workspaces/.agent-state/kprog-lanes/coordinator/wt.sh', 'land', TASK],
+            landing = subprocess.run([sys.executable, '/workspaces/kprog-raw/cxa-filterrecover/land.py'],
                                      stdin=subprocess.DEVNULL, stdout=stream, stderr=subprocess.STDOUT)
         if landing.returncode:
             record(stage='acceptance retained; landing continuation required', request=key)
             continue
-        landed = subprocess.check_output(['git', '-C', str(ROOT), 'rev-parse', 'HEAD'], text=True).strip()
+        landed = json.loads(Path('/workspaces/kprog-raw/cxa-filterrecover/landing.json').read_text())['landed_commit']
         associate(row, directory, context, log, landed)
     record(stage='prepared observations complete')
 
