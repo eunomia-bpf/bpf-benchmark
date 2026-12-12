@@ -1,0 +1,31 @@
+{
+  "line": 18262,
+  "window": [
+    "#define ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT(INDEX) (0)",
+    "#undef ARM64_SIM_STACK_POINTER_READ_BINDINGS",
+    "#define ARM64_SIM_STACK_POINTER_READ_BINDINGS(M) ",
+    "#undef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS",
+    "#define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ",
+    "arm64_l_1524:",
+    "\t/* 0x1524: bl 0 <memset> */",
+    "\tARM64_SIM_A64_LINK(0x1528ULL);",
+    "#if defined(__bpf__) || defined(__BPF__)",
+    "\t{",
+    "\t\t__u64 __fill_length = ARM64_SIM_L_READ_REG(ARM64_X2);",
+    "\t\tint __fill_contract = ARM64_SIM_L_REG_TAG(ARM64_X0) == ARM64_SIM_TAG_MAP_VALUE &&",
+    "\t\t\t(__u8)ARM64_SIM_L_READ_REG(ARM64_X1) == 0 && __fill_length <= 4096ULL;",
+    "\t\tif (__builtin_constant_p(__fill_contract) && __fill_contract) {",
+    "\t\t\tstatic const __u8 __fill_zero[4096] = {0};",
+    "\t\t\tif (__fill_length)",
+    "\t\t\t\tbpf_probe_read_kernel(ARM64_SIM_L_READ_REG_PTR(ARM64_X0), __fill_length, __fill_zero);",
+    "\t\t\tARM64_SIM_L_MEMORY_TAG_TRANSFER((__s64)(long)ARM64_SIM_L_READ_REG_PTR(ARM64_X0), ARM64_SIM_TAG_MAP_VALUE, 0, ARM64_SIM_TAG_SCALAR, __fill_length, 0);",
+    "\t\t\tARM64_SIM_L_HELPER_CLOBBERS();",
+    "\t\t} else { ARM64_SIM_LIBC_MEMSET(); }",
+    "\t}",
+    "#else"
+  ],
+  "preceding_instruction": [
+    18249,
+    "\t/* 0x1524: bl 0 <memset> */"
+  ]
+}

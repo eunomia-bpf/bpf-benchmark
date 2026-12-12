@@ -1,0 +1,58 @@
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+____________ test_atomic_result_overwrites_the_masked_length[ldadd] ____________
+
+op = 'ldadd'
+
+    @pytest.mark.parametrize('op', ['ldadd', 'ldclral', 'ldset'])
+    def test_atomic_result_overwrites_the_masked_length(op):
+        insns = example()
+        insns.insert(5, G.NativeInsn(20, op, ('x9', 'x23', '[x1]'), ''))
+        insns = [replace(i, addr=n * 4) for n, i in enumerate(insns)]
+>       assert bounds(insns) == {}
+E       assert {28: 4095} == {}
+E         
+E         Left contains 1 more item:
+E         {28: 4095}
+E         Use -v to get more diff
+
+kprog/verify/test_arm64_fill_bounds.py:70: AssertionError
+___________ test_atomic_result_overwrites_the_masked_length[ldclral] ___________
+
+op = 'ldclral'
+
+    @pytest.mark.parametrize('op', ['ldadd', 'ldclral', 'ldset'])
+    def test_atomic_result_overwrites_the_masked_length(op):
+        insns = example()
+        insns.insert(5, G.NativeInsn(20, op, ('x9', 'x23', '[x1]'), ''))
+        insns = [replace(i, addr=n * 4) for n, i in enumerate(insns)]
+>       assert bounds(insns) == {}
+E       assert {28: 4095} == {}
+E         
+E         Left contains 1 more item:
+E         {28: 4095}
+E         Use -v to get more diff
+
+kprog/verify/test_arm64_fill_bounds.py:70: AssertionError
+____________ test_atomic_result_overwrites_the_masked_length[ldset] ____________
+
+op = 'ldset'
+
+    @pytest.mark.parametrize('op', ['ldadd', 'ldclral', 'ldset'])
+    def test_atomic_result_overwrites_the_masked_length(op):
+        insns = example()
+        insns.insert(5, G.NativeInsn(20, op, ('x9', 'x23', '[x1]'), ''))
+        insns = [replace(i, addr=n * 4) for n, i in enumerate(insns)]
+>       assert bounds(insns) == {}
+E       assert {28: 4095} == {}
+E         
+E         Left contains 1 more item:
+E         {28: 4095}
+E         Use -v to get more diff
+
+kprog/verify/test_arm64_fill_bounds.py:70: AssertionError
+=========================== short test summary info ============================
+FAILED kprog/verify/test_arm64_fill_bounds.py::test_atomic_result_overwrites_the_masked_length[ldadd]
+FAILED kprog/verify/test_arm64_fill_bounds.py::test_atomic_result_overwrites_the_masked_length[ldclral]
+FAILED kprog/verify/test_arm64_fill_bounds.py::test_atomic_result_overwrites_the_masked_length[ldset]
+3 failed, 8 deselected in 0.05s

@@ -1,0 +1,111 @@
+[
+  {
+    "verdict": {
+      "key": "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz",
+      "app": "tracee",
+      "entry": "trace_ret_vfs_writev_tail",
+      "rc": 2,
+      "status": "refused"
+    },
+    "log": "/workspaces/kprog-raw/cxa-tail70/verdicts-priority72-post-xKDiTz/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.log.gz",
+    "index": {
+      "key": "644127ebb99985e52a67128beabdced4cbb96ae1fa1f14db28e5113d0e16a0a2",
+      "B_digest": "863fe2fee4b5377f7fb7d11be46478f375c4ccd5e2ce9125e19c765b3d1457a6",
+      "context_digest": "f67dc21c0638451c4503687f044ba02dda1ac28d72df5543c9f2fcf537696f24",
+      "verdict": "refused",
+      "log": "/workspaces/kprog-raw/cxa-tail70/verdicts-priority72-post-xKDiTz/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz.log.gz",
+      "request": "arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz",
+      "task": "cxa-tail70",
+      "time": "2026-12-12T20:10:36.042584+00:00",
+      "object": "/workspaces/kprog-raw/cxa-tail70/gen/arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz/trusted_arm64.bpf.o",
+      "context": "{\"app\":\"tracee\",\"attach_btf_id\":0,\"expected_attach_type\":0,\"globals\":{\"TRACE_EVENT_FL_TRACEPOINT\":\"10000000\",\"TRACE_EVENT_FL_TRACEPOINT_BIT\":\"04000000\",\"type_size_table\":\"00000000040000000400000008000000080000000200000001000000080000000000000008000000000000000000000000000000020000005800000000000000\"},\"inner_shapes\":{\"binary_filter_version\":{\"key_size\":260,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"cgroup_id_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"comm_filter_version\":{\"key_size\":16,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"mnt_ns_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"pid_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"pid_ns_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"process_tree_map_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":10240,\"value_size\":16},\"uid_filter_version\":{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16},\"uts_ns_filter_version\":{\"key_size\":16,\"map_flags\":0,\"map_type\":1,\"max_entries\":256,\"value_size\":16}},\"maps\":[{\"key_size\":8,\"map_flags\":0,\"map_type\":1,\"max_entries\":10240,\"name\":\"args_map\",\"value_offset\":null,\"value_size\":48},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"binary_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":2,\"name\":\"bufs\",\"value_offset\":null,\"value_size\":32768},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"cgroup_id_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"comm_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"config_map\",\"value_offset\":null,\"value_size\":272},{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":10240,\"name\":\"containers_map\",\"value_offset\":null,\"value_size\":1},{\"key_size\":24,\"map_flags\":0,\"map_type\":9,\"max_entries\":64,\"name\":\"elf_files_map\",\"value_offset\":null,\"value_size\":1},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"event_data_map\",\"value_offset\":null,\"value_size\":32536},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":2,\"name\":\"file_type_filter\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":3,\"name\":\"file_write_path_filter\",\"value_offset\":null,\"value_size\":64},{\"key_size\":24,\"map_flags\":0,\"map_type\":9,\"max_entries\":5,\"name\":\"io_file_path_cache_map\",\"value_offset\":null,\"value_size\":4096},{\"key_size\":64,\"map_flags\":0,\"map_type\":1,\"max_entries\":1024,\"name\":\"ksymbols_map\",\"value_offset\":null,\"value_size\":8},{\"key_size\":4,\"map_flags\":0,\"map_type\":4,\"max_entries\":1024,\"name\":\"logs\",\"value_offset\":null,\"value_size\":4},{\"key_size\":88,\"map_flags\":0,\"map_type\":1,\"max_entries\":4096,\"name\":\"logs_count\",\"value_offset\":null,\"value_size\":16},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"mnt_ns_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"pid_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"pid_ns_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":9,\"max_entries\":30720,\"name\":\"proc_info_map\",\"value_offset\":null,\"value_size\":368},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"process_tree_map_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":3,\"max_entries\":15,\"name\":\"prog_array\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":2,\"name\":\"scratch_map\",\"value_offset\":null,\"value_size\":368},{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":1024,\"name\":\"sys_32_to_64_map\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":9,\"max_entries\":10240,\"name\":\"task_info_map\",\"value_offset\":null,\"value_size\":200},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"uid_filter_version\",\"value_offset\":null,\"value_size\":4},{\"key_size\":2,\"map_flags\":0,\"map_type\":13,\"max_entries\":64,\"name\":\"uts_ns_filter_version\",\"value_offset\":null,\"value_size\":4}],\"prog_type\":2,\"request\":\"arm64_qemu_corpus_19700101_000002_713901-post-xKDiTz\",\"simulator_program\":\"trusted_arm64_arm64_sim_xdp\",\"verify_b_sha256\":\"3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c\"}"
+    },
+    "summary": [
+      "BPF program is too large. Processed 16777217 insn",
+      "verification time 5030708013 usec",
+      "stack depth 248",
+      "processed 16777217 insns (limit 16777216) max_states_per_insn 76 total_states 1375251 peak_states 22247 mark_read 0"
+    ]
+  },
+  {
+    "verdict": {
+      "key": "arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2",
+      "app": "tetragon",
+      "entry": "generic_kprobe_process_filter",
+      "rc": 2,
+      "status": "refused"
+    },
+    "log": "/workspaces/kprog-raw/cxa-countfollow/verdicts-linux-7.0-rc2/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2.log.gz",
+    "index": {
+      "key": "017618631d1d382feb6720c899eefdc10046d39c9363519c145326eed227353c",
+      "B_digest": "4df4f5151c0d397719267340ee9db3bdf0cec78ea7f25d60de68df4a022e2ec6",
+      "context_digest": "cb274758b14208b5caace72e84c07c2bf7d0b751acb1882acb41969eb3896024",
+      "verdict": "refused",
+      "log": "/workspaces/kprog-raw/cxa-countfollow/verdicts-linux-7.0-rc2/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2.log.gz",
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2",
+      "task": "cxa-countfollow",
+      "time": "2026-12-12T20:13:12.673166+00:00",
+      "object": "/workspaces/kprog-raw/cxa-countfollow/gen/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2/trusted_arm64.bpf.o",
+      "context": "{\"app\":\"tetragon\",\"attach_btf_id\":0,\"expected_attach_type\":0,\"globals\":{\"CONFIG_ITER_NUM\":\"01\",\"PARENTS_MAP_ENABLED\":\"00\"},\"inner_shapes\":{\"string_postfix_maps\":{\"key_size\":132,\"map_flags\":1,\"map_type\":11,\"max_entries\":1,\"value_size\":1},\"string_prefix_maps\":{\"key_size\":260,\"map_flags\":1,\"map_type\":11,\"max_entries\":1,\"value_size\":1},\"tg_mb_paths\":{\"key_size\":256,\"map_flags\":0,\"map_type\":1,\"max_entries\":1,\"value_size\":1}},\"kernel_release\":\"7.0.0-rc2+\",\"maps\":[{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"CONFIG_ITER_NUM\",\"value_offset\":0,\"value_size\":2},{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"PARENTS_MAP_ENABLED\",\"value_offset\":1,\"value_size\":2},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"buffer_heap_map\",\"value_offset\":null,\"value_size\":4352},{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":32768,\"name\":\"execve_map\",\"value_offset\":null,\"value_size\":896},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"filter_map\",\"value_offset\":null,\"value_size\":4096},{\"key_size\":4,\"map_flags\":0,\"map_type\":3,\"max_entries\":13,\"name\":\"kprobe_calls\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"process_call_heap\",\"value_offset\":null,\"value_size\":25632},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"string_maps_heap\",\"value_offset\":null,\"value_size\":16384},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_postfix_maps\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"string_postfix_maps_heap\",\"value_offset\":null,\"value_size\":132},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":8,\"name\":\"string_prefix_maps\",\"value_offset\":null,\"value_size\":4},{\"key_size\":12,\"map_flags\":0,\"map_type\":10,\"max_entries\":1024,\"name\":\"tg_errmetrics_map\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":12,\"max_entries\":10,\"name\":\"tg_mb_paths\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":10,\"name\":\"tg_mb_sel_opts\",\"value_offset\":null,\"value_size\":12},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"tg_mbset_gen\",\"value_offset\":null,\"value_size\":8},{\"key_size\":256,\"map_flags\":0,\"map_type\":1,\"max_entries\":1024,\"name\":\"tg_mbset_map\",\"value_offset\":null,\"value_size\":8},{\"key_size\":4,\"map_flags\":0,\"map_type\":9,\"max_entries\":1,\"name\":\"tg_parents_bin\",\"value_offset\":null,\"value_size\":792}],\"prog_type\":2,\"request\":\"arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2\",\"simulator_program\":\"trusted_arm64_arm64_sim_xdp\",\"verify_b_sha256\":\"3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c\"}"
+    },
+    "summary": [
+      "verification time 132475854 usec",
+      "stack depth 320",
+      "processed 597946 insns (limit 16777216) max_states_per_insn 50 total_states 24663 peak_states 2745 mark_read 0"
+    ]
+  },
+  {
+    "verdict": {
+      "key": "arm64_qemu_corpus_19700101_000002_938509-post-3O0HKS",
+      "app": "bcc",
+      "entry": "sched_wakeup",
+      "rc": 0,
+      "status": "accepted"
+    },
+    "log": "/workspaces/kprog-raw/cxa-countfollow/verdicts-linux-7.0-rc2/arm64_qemu_corpus_19700101_000002_938509-post-3O0HKS.log.gz",
+    "index": {
+      "key": "2ec299f92729e6b1167527b86a19d029c43e1a134275cc834a3b42474f384ab3",
+      "B_digest": "91943bf9f2c2add1c719306be485b6d6d4b19734f33448680813facb0bcefdb3",
+      "context_digest": "fb31b45e2f7e77f8175daffdc9568d23f00826521bdd77fcbf841ffb762d5b23",
+      "verdict": "accepted",
+      "log": "/workspaces/kprog-raw/cxa-countfollow/verdicts-linux-7.0-rc2/arm64_qemu_corpus_19700101_000002_938509-post-3O0HKS.log.gz",
+      "request": "arm64_qemu_corpus_19700101_000002_938509-post-3O0HKS",
+      "task": "cxa-countfollow",
+      "time": "2026-12-12T20:20:57.474759+00:00",
+      "object": "/workspaces/kprog-raw/cxa-countfollow/gen/arm64_qemu_corpus_19700101_000002_938509-post-3O0HKS/trusted_arm64.bpf.o",
+      "context": "{\"app\":\"bcc\",\"attach_btf_id\":72433,\"expected_attach_type\":23,\"globals\":{\"filter_cg\":\"00\",\"targ_ms\":\"00\",\"targ_per_pidns\":\"00\",\"targ_per_process\":\"00\",\"targ_per_thread\":\"00\",\"targ_tgid\":\"00000000\"},\"inner_shapes\":{},\"kernel_release\":\"7.0.0-rc2+\",\"maps\":[{\"key_size\":4,\"map_flags\":0,\"map_type\":8,\"max_entries\":1,\"name\":\"cgroup_map\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"filter_cg\",\"value_offset\":0,\"value_size\":12},{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":10240,\"name\":\"start\",\"value_offset\":null,\"value_size\":8},{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"targ_tgid\",\"value_offset\":8,\"value_size\":12}],\"prog_type\":26,\"request\":\"arm64_qemu_corpus_19700101_000002_938509-post-3O0HKS\",\"simulator_program\":\"trusted_arm64_arm64_sim_xdp\",\"verify_b_sha256\":\"3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c\"}"
+    },
+    "summary": [
+      "verification time 51192 usec",
+      "stack depth 32",
+      "processed 303 insns (limit 16777216) max_states_per_insn 1 total_states 15 peak_states 15 mark_read 0"
+    ]
+  },
+  {
+    "verdict": {
+      "key": "arm64_qemu_corpus_19700101_000003_665543-post-Z9ztjU",
+      "app": "tetragon",
+      "entry": "execve_send",
+      "rc": 2,
+      "status": "refused"
+    },
+    "log": "/workspaces/kprog-raw/cxa-countfollow/verdicts-linux-7.0-rc2/arm64_qemu_corpus_19700101_000003_665543-post-Z9ztjU.log.gz",
+    "index": {
+      "key": "3fc8e3c6bd7d3f09a9085069178b42540cfb9608466c83af19e48531c4f48009",
+      "B_digest": "e779155945c669ce3f3fd7eeb92d887fbafa1dcae0f91beb44f178ae0517af26",
+      "context_digest": "8bc42b657f97ab6bcda0d94ce3fe0d3cad11764adbb3ef9883b411d4e51f95e1",
+      "verdict": "refused",
+      "log": "/workspaces/kprog-raw/cxa-countfollow/verdicts-linux-7.0-rc2/arm64_qemu_corpus_19700101_000003_665543-post-Z9ztjU.log.gz",
+      "request": "arm64_qemu_corpus_19700101_000003_665543-post-Z9ztjU",
+      "task": "cxa-countfollow",
+      "time": "2026-12-12T20:20:46.683513+00:00",
+      "object": "/workspaces/kprog-raw/cxa-countfollow/gen/arm64_qemu_corpus_19700101_000003_665543-post-Z9ztjU/trusted_arm64.bpf.o",
+      "context": "{\"app\":\"tetragon\",\"attach_btf_id\":0,\"expected_attach_type\":0,\"globals\":{\"CONFIG_ITER_NUM\":\"01\",\"ENV_VARS_ENABLED\":\"00\",\"PARENTS_MAP_ENABLED\":\"00\"},\"inner_shapes\":{},\"kernel_release\":\"7.0.0-rc2+\",\"maps\":[{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"CONFIG_ITER_NUM\",\"value_offset\":0,\"value_size\":3},{\"key_size\":4,\"map_flags\":1152,\"map_type\":2,\"max_entries\":1,\"name\":\"PARENTS_MAP_ENABLED\",\"value_offset\":1,\"value_size\":3},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"buffer_heap_map\",\"value_offset\":null,\"value_size\":4352},{\"key_size\":4,\"map_flags\":0,\"map_type\":1,\"max_entries\":32768,\"name\":\"execve_map\",\"value_offset\":null,\"value_size\":896},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"execve_msg_heap_map\",\"value_offset\":null,\"value_size\":6224},{\"key_size\":4,\"map_flags\":0,\"map_type\":4,\"max_entries\":4,\"name\":\"tcpmon_map\",\"value_offset\":null,\"value_size\":4},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"tg_binary_heap\",\"value_offset\":null,\"value_size\":792},{\"key_size\":4,\"map_flags\":0,\"map_type\":2,\"max_entries\":1,\"name\":\"tg_conf_map\",\"value_offset\":null,\"value_size\":48},{\"key_size\":12,\"map_flags\":0,\"map_type\":10,\"max_entries\":1024,\"name\":\"tg_errmetrics_map\",\"value_offset\":null,\"value_size\":4},{\"key_size\":256,\"map_flags\":0,\"map_type\":1,\"max_entries\":1024,\"name\":\"tg_mbset_map\",\"value_offset\":null,\"value_size\":8},{\"key_size\":4,\"map_flags\":0,\"map_type\":9,\"max_entries\":1,\"name\":\"tg_parents_bin\",\"value_offset\":null,\"value_size\":792},{\"key_size\":0,\"map_flags\":0,\"map_type\":27,\"max_entries\":262144,\"name\":\"tg_rb_events\",\"value_offset\":null,\"value_size\":0},{\"key_size\":4,\"map_flags\":0,\"map_type\":6,\"max_entries\":1,\"name\":\"tg_stats_map\",\"value_offset\":null,\"value_size\":14336}],\"prog_type\":5,\"request\":\"arm64_qemu_corpus_19700101_000003_665543-post-Z9ztjU\",\"simulator_program\":\"trusted_arm64_arm64_sim_xdp\",\"verify_b_sha256\":\"3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c\"}"
+    },
+    "summary": [
+      "verification time 434321599 usec",
+      "stack depth 320",
+      "processed 1921966 insns (limit 16777216) max_states_per_insn 25 total_states 65611 peak_states 69929 mark_read 0"
+    ]
+  }
+]

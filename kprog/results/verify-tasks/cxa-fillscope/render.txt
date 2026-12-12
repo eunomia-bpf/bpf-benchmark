@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/workspaces/kprog-raw/cxa-exec-next/render.py", line 10, in <module>
+    text=gen.render_program('trusted_arm64',row[3],functions,context_kind(metadata['prog_type']),rodata16=rodata,linked_exit=True,program_section=metadata['section'],trusted_map_bindings=[dict(native_symbol=m['name'],value_offset=m.get('value_offset'),map_type=m['map_type'],value_size=m['value_size']) for m in metadata['maps']])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/kprog-worktrees/kprog-cxa-fillscope/kprog/arm64/micro-prog/generate_micro_sim_proofs.py", line 847, in render_program
+    calls.append_insn(lines, insn, all_addrs, next_by_addr.get(insn.addr),
+  File "/var/tmp/kprog-worktrees/kprog-cxa-fillscope/kprog/verifier_shaping.py", line 10781, in append_insn
+    if insn.reloc_symbol == "memset" and insn.addr in self.memset_bounds:
+                                                      ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Arm64CallReturnShaping' object has no attribute 'memset_bounds'

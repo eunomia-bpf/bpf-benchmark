@@ -14,6 +14,9 @@ ROOT = Path('/workspaces/repository')
 RAW = Path('/workspaces/kprog-raw/cxa-ucmp14')
 OUT = Path('/workspaces/kprog-raw/cxa-ucmp-observe')
 TASK = 'cxa-ucmp14'
+TARGET_POST = 'post-5sOQk2'
+TARGET_GEN = Path('/workspaces/kprog-raw/cxa-countinit/gen')
+LAND_RECOVERY = '/workspaces/kprog-raw/cxa-filterrecover/land.py'
 
 
 def record(**item):
@@ -55,7 +58,7 @@ def main():
     rows = list(csv.reader((RAW / 'generate.tsv').open(), delimiter='\t'))
     for row in rows:
         key = row[0] + '-' + row[2]
-        generated = Path('/workspaces/kprog-raw/cxa-countinit/gen') if row[2] == 'post-5sOQk2' else RAW / 'gen'
+        generated = TARGET_GEN if row[2] == TARGET_POST else RAW / 'gen'
         directory = generated / key
         context = json.loads((RAW / (key + '.context.json')).read_text())
         obj = directory / 'trusted_arm64.bpf.o'
@@ -85,15 +88,15 @@ def main():
             record(stage='claim deferred', request=key)
             continue
         record(stage='observation', request=key, status=status, log=log)
-        if status != 'accepted' or row[2] != 'post-5sOQk2':
+        if status != 'accepted' or row[2] != TARGET_POST:
             continue
         with (OUT / 'land.log').open('w') as stream:
-            landing = subprocess.run([sys.executable, '/workspaces/kprog-raw/cxa-filterrecover/land.py'],
+            landing = subprocess.run([sys.executable, LAND_RECOVERY],
                                      stdin=subprocess.DEVNULL, stdout=stream, stderr=subprocess.STDOUT)
         if landing.returncode:
             record(stage='acceptance retained; landing continuation required', request=key)
             continue
-        landed = json.loads(Path('/workspaces/kprog-raw/cxa-filterrecover/landing.json').read_text())['landed_commit']
+        landed = json.loads((Path(LAND_RECOVERY).parent / 'landing.json').read_text())['landed_commit']
         associate(row, directory, context, log, landed)
     record(stage='prepared observations complete')
 

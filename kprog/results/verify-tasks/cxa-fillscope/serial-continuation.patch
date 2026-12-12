@@ -1,0 +1,11 @@
+--- /workspaces/kprog-raw/cxa-loop76/finish.py
++++ /workspaces/kprog-raw/cxa-loop76/finish.py
+@@ -234,6 +234,8 @@
+ if __name__ == '__main__':
+     try:
+         main()
++        import runpy
++        runpy.run_path('/workspaces/kprog-raw/cxa-exec-next/observe.py', run_name='__main__')
+     except Exception as error:
+         record('continuation error', exception=repr(error))
+         raise

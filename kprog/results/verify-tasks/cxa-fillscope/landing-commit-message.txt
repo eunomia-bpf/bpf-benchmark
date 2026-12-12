@@ -1,0 +1,5 @@
+arm64: preserve native bounded byte fills in numeric iterators
+
+Recover the original length interval from every native predecessor definition. Represent byte fills with the numeric iterator when those native facts already fit its signed end, preserving byte values, memory tag transfer, destination return value and ABI clobbers. Unknown definitions retain the original loop. Include the analysis in the existing root-module package and cache manifests.
+
+Per kprog/docs/design.md, Safety Transfer, the faithful interpreter preserves P values, memory operations and control flow without new runtime checks or refusals. All 183 unit tests pass, including incoming paths, atomic result definitions, byte/guard and ABI equivalence.

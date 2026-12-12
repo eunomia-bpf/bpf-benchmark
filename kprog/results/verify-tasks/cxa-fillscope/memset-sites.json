@@ -1,0 +1,227 @@
+[
+  {
+    "relocation": "00000000000001cc:  R_AARCH64_CALL26\tmemset",
+    "window": [
+      "     1ac: 3869684b     \tldrb\tw11, [x2, x9]",
+      "     1b0: 72001d7f     \ttst\tw11, #0xff",
+      "     1b4: 3829680b     \tstrb\tw11, [x0, x9]",
+      "     1b8: aa0803e9     \tmov\tx9, x8",
+      "     1bc: 54ffff21     \tb.ne\t0x1a0 <__do_str+0x80>",
+      "     1c0: 17ffffe6     \tb\t0x158 <__do_str+0x38>",
+      "     1c4: 2a1f03e1     \tmov\tw1, wzr",
+      "     1c8: 528ffbe2     \tmov\tw2, #0x7fdf             // =32735",
+      "     1cc: 94000000     \tbl\t0x1cc <__do_str+0xac>",
+      "\t\t00000000000001cc:  R_AARCH64_CALL26\tmemset"
+    ]
+  },
+  {
+    "relocation": "00000000000006d8:  R_AARCH64_CALL26\tmemset",
+    "window": [
+      "     6b8: b6f800c2     \ttbz\tx2, #0x3f, 0x6d0 <__do_bytes+0x50>",
+      "     6bc: 7100227f     \tcmp\tw19, #0x8",
+      "     6c0: 54000122     \tb.hs\t0x6e4 <__do_bytes+0x64>",
+      "     6c4: 2a1f03e8     \tmov\tw8, wzr",
+      "     6c8: 37100213     \ttbnz\tw19, #0x2, 0x708 <__do_bytes+0x88>",
+      "     6cc: 14000012     \tb\t0x714 <__do_bytes+0x94>",
+      "     6d0: 2a1f03e1     \tmov\tw1, wzr",
+      "     6d4: aa1303e2     \tmov\tx2, x19",
+      "     6d8: 94000000     \tbl\t0x6d8 <__do_bytes+0x58>",
+      "\t\t00000000000006d8:  R_AARCH64_CALL26\tmemset"
+    ]
+  },
+  {
+    "relocation": "0000000000000a80:  R_AARCH64_CALL26\tmemset",
+    "window": [
+      "     a64: 94000000     \tbl\t0xa64 <cwd_read_v61+0x2a4>",
+      "\t\t0000000000000a64:  R_AARCH64_CALL26\tbpf_probe_read_user",
+      "     a68: 6b1502df     \tcmp\tw22, w21",
+      "     a6c: f9001a77     \tstr\tx23, [x19, #0x30]",
+      "     a70: 54000308     \tb.hi\t0xad0 <cwd_read_v61+0x310>",
+      "     a74: 1400002c     \tb\t0xb24 <cwd_read_v61+0x364>",
+      "     a78: 2a1f03e1     \tmov\tw1, wzr",
+      "     a7c: aa0803e2     \tmov\tx2, x8",
+      "     a80: 94000000     \tbl\t0xa80 <cwd_read_v61+0x2c0>",
+      "\t\t0000000000000a80:  R_AARCH64_CALL26\tmemset"
+    ]
+  },
+  {
+    "relocation": "00000000000013c0:  R_AARCH64_CALL26\tmemset",
+    "window": [
+      "    13a4: 94000000     \tbl\t0x13a4 <execve_send+0x574>",
+      "\t\t00000000000013a4:  R_AARCH64_CALL26\tbpf_probe_read_user",
+      "    13a8: 6b16039f     \tcmp\tw28, w22",
+      "    13ac: f9002bfd     \tstr\tx29, [sp, #0x50]",
+      "    13b0: 54000308     \tb.hi\t0x1410 <execve_send+0x5e0>",
+      "    13b4: 1400002d     \tb\t0x1468 <execve_send+0x638>",
+      "    13b8: 2a1f03e1     \tmov\tw1, wzr",
+      "    13bc: aa0803e2     \tmov\tx2, x8",
+      "    13c0: 94000000     \tbl\t0x13c0 <execve_send+0x590>",
+      "\t\t00000000000013c0:  R_AARCH64_CALL26\tmemset"
+    ]
+  },
+  {
+    "relocation": "0000000000001554:  R_AARCH64_CALL26\tmemset",
+    "window": [
+      "    1538: 2a0203e1     \tmov\tw1, w2",
+      "    153c: aa1703e2     \tmov\tx2, x23",
+      "    1540: 94000000     \tbl\t0x1540 <execve_send+0x710>",
+      "\t\t0000000000001540:  R_AARCH64_CALL26\tbpf_probe_read_user",
+      "    1544: b50000c0     \tcbnz\tx0, 0x155c <execve_send+0x72c>",
+      "    1548: 1400002b     \tb\t0x15f4 <execve_send+0x7c4>",
+      "    154c: aa1503e0     \tmov\tx0, x21",
+      "    1550: 2a1f03e1     \tmov\tw1, wzr",
+      "    1554: 94000000     \tbl\t0x1554 <execve_send+0x724>",
+      "\t\t0000000000001554:  R_AARCH64_CALL26\tmemset"
+    ]
+  },
+  {
+    "relocation": "0000000000001630:  R_AARCH64_CALL26\tmemset",
+    "window": [
+      "    1614: 14000032     \tb\t0x16dc <execve_send+0x8ac>",
+      "    1618: 2a1603e1     \tmov\tw1, w22",
+      "    161c: 94000000     \tbl\t0x161c <execve_send+0x7ec>",
+      "\t\t000000000000161c:  R_AARCH64_CALL26\tbpf_probe_read_user",
+      "    1620: b50000c0     \tcbnz\tx0, 0x1638 <execve_send+0x808>",
+      "    1624: 14000033     \tb\t0x16f0 <execve_send+0x8c0>",
+      "    1628: 2a1f03e1     \tmov\tw1, wzr",
+      "    162c: aa1603e2     \tmov\tx2, x22",
+      "    1630: 94000000     \tbl\t0x1630 <execve_send+0x800>",
+      "\t\t0000000000001630:  R_AARCH64_CALL26\tmemset"
+    ]
+  },
+  {
+    "relocation": "000000000000198c:  R_AARCH64_CALL26\tmemset",
+    "window": [
+      "\t\t000000000000196c:  R_AARCH64_CALL26\tbpf_map_lookup_elem",
+      "    1970: b4000060     \tcbz\tx0, 0x197c <execve_send+0xb4c>",
+      "    1974: f9400408     \tldr\tx8, [x0, #0x8]",
+      "    1978: b5fff988     \tcbnz\tx8, 0x18a8 <execve_send+0xa78>",
+      "    197c: 9101a2c0     \tadd\tx0, x22, #0x68",
+      "    1980: 2a1f03e1     \tmov\tw1, wzr",
+      "    1984: 52806102     \tmov\tw2, #0x308              // =776",
+      "    1988: 91050299     \tadd\tx25, x20, #0x140",
+      "    198c: 94000000     \tbl\t0x198c <execve_send+0xb5c>",
+      "\t\t000000000000198c:  R_AARCH64_CALL26\tmemset"
+    ]
+  },
+  {
+    "relocation": "00000000000019ec:  R_AARCH64_CALL26\tmemset",
+    "window": [
+      "    19d0: aa1503e2     \tmov\tx2, x21",
+      "    19d4: 94000000     \tbl\t0x19d4 <execve_send+0xba4>",
+      "\t\t00000000000019d4:  R_AARCH64_CALL26\tbpf_probe_read_user",
+      "    19d8: aa0003f8     \tmov\tx24, x0",
+      "    19dc: b50000c0     \tcbnz\tx0, 0x19f4 <execve_send+0xbc4>",
+      "    19e0: 1400002c     \tb\t0x1a90 <execve_send+0xc60>",
+      "    19e4: 2a1703e2     \tmov\tw2, w23",
+      "    19e8: 2a1f03e1     \tmov\tw1, wzr",
+      "    19ec: 94000000     \tbl\t0x19ec <execve_send+0xbbc>",
+      "\t\t00000000000019ec:  R_AARCH64_CALL26\tmemset"
+    ]
+  },
+  {
+    "relocation": "0000000000001ae4:  R_AARCH64_CALL26\tmemset",
+    "window": [
+      "    1ac8: 14000034     \tb\t0x1b98 <execve_send+0xd68>",
+      "    1acc: 2a0803e1     \tmov\tw1, w8",
+      "    1ad0: 94000000     \tbl\t0x1ad0 <execve_send+0xca0>",
+      "\t\t0000000000001ad0:  R_AARCH64_CALL26\tbpf_probe_read_user",
+      "    1ad4: b50000c0     \tcbnz\tx0, 0x1aec <execve_send+0xcbc>",
+      "    1ad8: 14000035     \tb\t0x1bac <execve_send+0xd7c>",
+      "    1adc: 2a1f03e1     \tmov\tw1, wzr",
+      "    1ae0: aa0803e2     \tmov\tx2, x8",
+      "    1ae4: 94000000     \tbl\t0x1ae4 <execve_send+0xcb4>",
+      "\t\t0000000000001ae4:  R_AARCH64_CALL26\tmemset"
+    ]
+  },
+  {
+    "relocation": "0000000000001bf8:  R_AARCH64_CALL26\tmemset",
+    "window": [
+      "    1bdc: 14000029     \tb\t0x1c80 <execve_send+0xe50>",
+      "    1be0: 2a1503e1     \tmov\tw1, w21",
+      "    1be4: 94000000     \tbl\t0x1be4 <execve_send+0xdb4>",
+      "\t\t0000000000001be4:  R_AARCH64_CALL26\tbpf_probe_read_user",
+      "    1be8: b50000c0     \tcbnz\tx0, 0x1c00 <execve_send+0xdd0>",
+      "    1bec: 1400002a     \tb\t0x1c94 <execve_send+0xe64>",
+      "    1bf0: 2a1f03e1     \tmov\tw1, wzr",
+      "    1bf4: aa1503e2     \tmov\tx2, x21",
+      "    1bf8: 94000000     \tbl\t0x1bf8 <execve_send+0xdc8>",
+      "\t\t0000000000001bf8:  R_AARCH64_CALL26\tmemset"
+    ]
+  },
+  {
+    "relocation": "0000000000002888:  R_AARCH64_CALL26\tmemset",
+    "window": [
+      "\t\t0000000000002868:  R_AARCH64_CALL26\t.text+0x380",
+      "    286c: 2a0003f6     \tmov\tw22, w0",
+      "    2870: 34000d20     \tcbz\tw0, 0x2a14 <event_execve+0xa54>",
+      "    2874: b9415e88     \tldr\tw8, [x20, #0x15c]",
+      "    2878: 32080108     \torr\tw8, w8, #0x1000000",
+      "    287c: 14000065     \tb\t0x2a10 <event_execve+0xa50>",
+      "    2880: 2a1f03e1     \tmov\tw1, wzr",
+      "    2884: 52820002     \tmov\tw2, #0x1000             // =4096",
+      "    2888: 94000000     \tbl\t0x2888 <event_execve+0x8c8>",
+      "\t\t0000000000002888:  R_AARCH64_CALL26\tmemset"
+    ]
+  },
+  {
+    "relocation": "0000000000002998:  R_AARCH64_CALL26\tmemset",
+    "window": [
+      "    2978: 54000ee0     \tb.eq\t0x2b54 <event_execve+0xb94>",
+      "    297c: 91238009     \tadd\tx9, x0, #0x8e0",
+      "    2980: b6f805a9     \ttbz\tx9, #0x3f, 0x2a34 <event_execve+0xa74>",
+      "    2984: f9400120     \tldr\tx0, [x9]",
+      "    2988: 1400002c     \tb\t0x2a38 <event_execve+0xa78>",
+      "    298c: aa0103e0     \tmov\tx0, x1",
+      "    2990: 2a1f03e1     \tmov\tw1, wzr",
+      "    2994: aa1603e2     \tmov\tx2, x22",
+      "    2998: 94000000     \tbl\t0x2998 <event_execve+0x9d8>",
+      "\t\t0000000000002998:  R_AARCH64_CALL26\tmemset"
+    ]
+  },
+  {
+    "relocation": "0000000000003358:  R_AARCH64_CALL26\tmemset",
+    "window": [
+      "    333c: 94000000     \tbl\t0x333c <event_execve+0x137c>",
+      "\t\t000000000000333c:  R_AARCH64_CALL26\tbpf_probe_read_user",
+      "    3340: 6b17037f     \tcmp\tw27, w23",
+      "    3344: f90037fc     \tstr\tx28, [sp, #0x68]",
+      "    3348: 54000348     \tb.hi\t0x33b0 <event_execve+0x13f0>",
+      "    334c: 1400003d     \tb\t0x3440 <event_execve+0x1480>",
+      "    3350: 2a1f03e1     \tmov\tw1, wzr",
+      "    3354: aa0803e2     \tmov\tx2, x8",
+      "    3358: 94000000     \tbl\t0x3358 <event_execve+0x1398>",
+      "\t\t0000000000003358:  R_AARCH64_CALL26\tmemset"
+    ]
+  },
+  {
+    "relocation": "00000000000034e4:  R_AARCH64_CALL26\tmemset",
+    "window": [
+      "    34c8: b7fffe56     \ttbnz\tx22, #0x3f, 0x3490 <event_execve+0x14d0>",
+      "    34cc: 2a1703e1     \tmov\tw1, w23",
+      "    34d0: aa1603e2     \tmov\tx2, x22",
+      "    34d4: 94000000     \tbl\t0x34d4 <event_execve+0x1514>",
+      "\t\t00000000000034d4:  R_AARCH64_CALL26\tbpf_probe_read_user",
+      "    34d8: 14000013     \tb\t0x3524 <event_execve+0x1564>",
+      "    34dc: 2a1f03e1     \tmov\tw1, wzr",
+      "    34e0: aa1703e2     \tmov\tx2, x23",
+      "    34e4: 94000000     \tbl\t0x34e4 <event_execve+0x1524>",
+      "\t\t00000000000034e4:  R_AARCH64_CALL26\tmemset"
+    ]
+  },
+  {
+    "relocation": "0000000000003da8:  R_AARCH64_CALL26\tmemset",
+    "window": [
+      "    3d88: 3829680a     \tstrb\tw10, [x0, x9]",
+      "    3d8c: 91000529     \tadd\tx9, x9, #0x1",
+      "    3d90: 72001d5f     \ttst\tw10, #0xff",
+      "    3d94: 54ffff21     \tb.ne\t0x3d78 <event_execve+0x1db8>",
+      "    3d98: 17ffffad     \tb\t0x3c4c <event_execve+0x1c8c>",
+      "    3d9c: aa0103e0     \tmov\tx0, x1",
+      "    3da0: 2a1f03e1     \tmov\tw1, wzr",
+      "    3da4: aa1603e2     \tmov\tx2, x22",
+      "    3da8: 94000000     \tbl\t0x3da8 <event_execve+0x1de8>",
+      "\t\t0000000000003da8:  R_AARCH64_CALL26\tmemset"
+    ]
+  }
+]
