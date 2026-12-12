@@ -1,0 +1,11 @@
+# ARM64 serial verification continuation
+
+2026-12-12. Retained acceptance remains 277/326 verifiable requests, 277/349 total. No new corpus acceptance or production landing was recorded in this continuation.
+
+The cxa-arg64 native inputs generated with actual frames 512 and 504 bytes, each with rounded call-chain depth 512. Its post-7Jk1zZ first load continues in the single 16 GiB ARM64 guest. The corrected process-filter candidate at ace6169998 is generated. Both process-event map contexts generated at c0a9a09e7e/c8d48e932a with actual frames 376 bytes and rounded depth 384. Their existing drivers serialize loads after the argument family, then land named gains and associate equal native and recorded load inputs.
+
+Committed the return-event candidate 35426fc3df in cxa-ret66. Its production and verification source matches the tested representation at c0a9a09e7e; the commit cites kprog/docs/design.md, Safety Transfer. It preserves native operations, widths, captured words, flags and control-flow exits. The two return-event requests have byte-identical native inputs, metadata and entries. All 171 unit tests pass. Started generation PID 291566 with ARCH=arm64, the recorded kernel BTF, workers=1, closed stdin, a 6 GiB per-generation limit, raw output under /workspaces/kprog-raw/cxa-ret66 and compiler scratch under /var/tmp/kprog-tmp/cxa-ret66. Frame measurement follows generation without a second compiler worker. Completed unit-test scratch was removed; raw evidence remains.
+
+The available ARM64 kernel is 7.0.0-rc2+. Requested Linux 6.19.6 verification remains unperformed. No paper, workload, native P or checker implementation changed. The earlier BCC accepted control remains retained.
+
+Next consume the existing family drivers and cxa-ret66/frame-result.json. Claim the return-event B before its first load after the earlier guests finish, using workers=1 and closed stdin. Land named gains through wt.sh, record source identities, and associate only exact native and recorded load-input twins. The three single-request remainder entries are execve_send, event_execve and trace_ret_vfs_writev_tail. state.json records PIDs, source identities, output paths and worktree deadlines. The reaper preserves expired candidates under /workspaces/kprog-raw/worktrees-saved; retain every completed observation if a candidate outlives its worktree.
