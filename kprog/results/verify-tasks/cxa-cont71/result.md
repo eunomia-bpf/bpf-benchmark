@@ -1,0 +1,11 @@
+# ARM64 remaining Tracee family and serial continuation
+
+2026-12-12. Checked the latest five master commits, active worktrees and shared verdict index. Acceptance remains 277/326 verifiable requests, 277/349 total. The argument/filter/process-event first observations remain in their existing serial order. The argument guest PID 283633 continues; this continuation starts no additional guest.
+
+Committed Tracee tail candidate 554d5ffe71 in cxa-tail70 for the remaining post-xKDiTz request. Its production and verification representation is byte-identical to c0a9a09e7e/35426fc3df with 171 passing unit tests. The commit cites kprog/docs/design.md, Safety Transfer, and preserves native operations, captured words, widths, flags and loop exits. Its prior agenerr194 B and processing-limit refusal remain retained.
+
+Started generation/frame pipeline PID 296039 with ARCH=arm64, the recorded ARM64 kernel BTF, workers=1, closed stdin and a 6 GiB generation limit. Raw output and compiler captures stay under /workspaces/kprog-raw/cxa-tail70; compiler products live under /var/tmp/kprog-tmp/cxa-tail70. The final B and call-chain frame remain pending. The next step is canonical comparison/index lookup against the retained request context, then its first candidate observation when the earlier families finish.
+
+Extended the serial continuation at 49f8bce6e2 to include this final family after the return-event, copy and exec-event requests. Replaced the pending controller before any claim; PID 296245 now runs the persistent recipe. The previous recipe and progress remain retained. It preserves each actual verdict, lands named gains through wt.sh and associates exact native/metadata/load-input twins, including the earlier argument-family producer-to-landed source mapping. state.json records PIDs, source identities, order and output paths.
+
+No new completed checker verdict or production landing was available in this continuation. No paper, workload, native P, kernel or checker implementation changed. The retained ARM64 kernel remains 7.0.0-rc2+; Linux 6.19.6 validation remains unperformed. Earlier completed measurement scratch is already removed; active generation scratch and every raw observation remain persistent.

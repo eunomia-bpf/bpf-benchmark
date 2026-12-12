@@ -176,4 +176,7 @@ observe('cxa-count15', 'copy-next.tsv', 'gen-copy-next', 'copy-frame-result.json
 while active(293715, 'cxa-exec68/generate.sh') or guests():
     time.sleep(10)
 observe('cxa-exec68', 'requests.tsv', 'gen', 'frame-result.json')
+while active(296039, 'cxa-tail70/generate.sh') or guests():
+    time.sleep(10)
+observe('cxa-tail70', 'requests.tsv', 'gen', 'frame-result.json')
 record(stage='prepared observations complete')
