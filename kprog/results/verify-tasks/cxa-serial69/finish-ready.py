@@ -59,8 +59,38 @@ def harvest(row, obj, artifact, context, log, task, producer, landed):
         observation = vindex.add(obj, candidate, 'accepted', log, task)
         associated.append(dict(request=key, status='accepted', observation=observation))
     result = dict(task=task, producer_commit=producer, landed_commit=landed, records=associated)
-    (STATE / (task + '.harvest.json')).write_text(json.dumps(result, indent=2) + '\n')
+    (STATE / (task + '.' + row[2] + '.harvest.json')).write_text(json.dumps(result, indent=2) + '\n')
     record(stage='harvested', **result)
+
+
+def harvest_landed_argument_family():
+    """Keep the original B identity when the recorded landing rebases its source."""
+    raw = RAW / 'cxa-arg64'
+    progress = raw / 'progress.jsonl'
+    if not progress.exists():
+        return
+    landings = [json.loads(line) for line in progress.read_text().splitlines()
+                if json.loads(line).get('stage') == 'landed']
+    if not landings:
+        return
+    landed = landings[-1]['commit']
+    observations = json.loads((raw / 'observations.json').read_text())
+    rows = list(csv.reader((raw / 'requests.tsv').open(), delimiter='\t'))
+    index = list(csv.DictReader(vindex.INDEX.open(), delimiter='\t'))
+    for observed in observations:
+        if observed['status'] != 'accepted':
+            continue
+        row = next(row for row in rows if row[0] + '-' + row[2] == observed['request'])
+        directory = raw / 'gen' / observed['request']
+        obj = directory / 'trusted_arm64.bpf.o'
+        retained = next(item for item in reversed(index)
+                        if item['request'] == observed['request']
+                        and item['task'] == 'cxa-arg64' and item['verdict'] == 'accepted'
+                        and item['object'] == str(obj) and item['log'] == observed['log'])
+        context = json.loads(retained['context'])
+        artifact = json.loads((directory / 'artifacts.json').read_text())
+        producer = json.loads((directory / 'gen.json').read_text())['source_commit']
+        harvest(row, obj, artifact, context, observed['log'], 'cxa-arg64', producer, landed)
 
 
 def observe(task, request_file, gen_dir, frame_file):
@@ -140,6 +170,7 @@ blockers = [(283625, 'cxa-arg64/verify-first.py'), (283628, 'cxa-arg64/verify.py
 record(stage='serial continuation scheduled', blockers=[pid for pid, _ in blockers])
 while any(active(pid, marker) for pid, marker in blockers) or guests():
     time.sleep(10)
+harvest_landed_argument_family()
 observe('cxa-ret66', 'requests.tsv', 'gen', 'frame-result.json')
 observe('cxa-count15', 'copy-next.tsv', 'gen-copy-next', 'copy-frame-result.json')
 while active(293715, 'cxa-exec68/generate.sh') or guests():
