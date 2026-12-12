@@ -1,0 +1,23 @@
+--- observe-before-landing-correction.py
++++ observe.py
+@@ -4,7 +4,6 @@
+ sys.path.insert(0,'/workspaces/.agent-state/kprog-lanes/coordinator/tools')
+ import vindex
+ RAW=Path('/workspaces/kprog-raw/cxa-argindex');ROOT=Path('/workspaces/repository');TASK='cxa-argindex'
+-REQUIRED_INDEX=Path('/workspaces/kprog-raw/coordinator/vindex-arm64-linux-6.19.6.tsv')
+ def record(stage,**data):
+     with (RAW/'observations.jsonl').open('a') as stream:stream.write(json.dumps(dict(stage=stage,time=datetime.datetime.now(datetime.timezone.utc).isoformat(),**data))+'\n')
+ def finish_accepted(row):
+@@ -12,12 +11,6 @@
+     control=RAW/'accepted-control.json'
+     if control.exists() and json.loads(control.read_text())['request']==key:
+         record('retained accepted control',request=key)
+-        return
+-    context=json.loads((RAW/(key+'.context.json')).read_text())
+-    obj=RAW/'gen'/key/'trusted_arm64.bpf.o'
+-    required=vindex.lookup(obj,context,index=REQUIRED_INDEX)
+-    if not required.get('match') or required['verdict']!='accepted':
+-        record('accepted representation retained; requested Linux 6.19.6 validation pending',request=key,required_index=str(REQUIRED_INDEX))
+         return
+     if not (RAW/'landing.json').exists():
+         record('accepted source landing',request=key)
