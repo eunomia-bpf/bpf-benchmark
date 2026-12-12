@@ -1,0 +1,13 @@
+# ARM64 process-event first observation
+
+2026-12-12. Checked the latest five master commits, active worktrees and shared verdict index. Retained acceptance remains 277/326 verifiable, 277/349 total. cxa-arg57 remains the single feature worktree. No production source was changed in this continuation.
+
+The generated post-7d0EC6 B at bcbc38b008 had a retained 448-byte frame diagnostic but no first-load verdict: the earlier driver ended before claim because its inner-shape file was absent. The latest indexed context for this exact request records an empty inner-shape map. Restored that recorded input explicitly; context-origin.json retains its original index key and load inputs. The original B was not regenerated. Claim reserved key 59c26863404d16af978bd3085328e97d78466d67e72de2b933524725192d367a before one load, using a 16 GiB guest, workers=1 and closed stdin.
+
+The stock checker refused this B after 8141 instructions, stack depth 432 bytes, at instruction 778845: map-value pointer addition has an unbounded scalar minimum. The verdict and compressed full log were added durably to vindex. BTF line association maps the operation to ARM64_OP_ALU_REG, SUB, X12 = X9 - X10. Immediately before it, a 32-bit discriminator load from fp-108 has interval 0..0xffffffff, admitting the tag-4 stack arm. instruction-association.json preserves the exact object hash, source identity and line associations. This is a new recorded refusal; it establishes no semantic verdict about P. No nonnegative constraint, runtime check or refusal was added to the translation.
+
+The higher-priority post-7Jk1zZ fresh generation continues under controller PID 254711 with ARCH=arm64, the retained KERNEL_BTF, workers=1 and the per-generation 6 GiB limit. Candidate 8b8e48a59a has the recorded 512-byte cached frame and 165 passing verification unit tests. Its final B and first-load result remain pending. The event observation finished before a later argument guest can start, so guest loading stays serial.
+
+The available ARM64 kernel is 7.0.0-rc2+; requested Linux 6.19.6 validation remains unperformed. Existing controls retain their recorded observations. No scratch directory or compiler product was created for this first observation. All raw data remain persistent. No new acceptance was available to land or harvest.
+
+Next consume /workspaces/kprog-raw/cxa-arg57/continuation.json and the final generation/first-load outputs. Land verified named gains through wt.sh and associate exact twins. Continue the two return-filter twins, then the process-event family, preserving complete discriminator values through compaction and keeping all real source reads distinct.
