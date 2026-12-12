@@ -1,0 +1,16 @@
+{
+  "status": "draft patch; not applied or tested",
+  "base": "d35c14d854",
+  "paths": [
+    "kprog/scalar_payload_layout.py",
+    "kprog/frame_webs.py",
+    "kprog/verify/test_arm64_frame_web_liveness.py"
+  ],
+  "evidence": [
+    "31843: byte at fp-16 stores 0",
+    "32507: adjacent byte at fp-15 stores 0; checker loses the earlier byte constant",
+    "41706: earlier byte reload becomes interval 0..255",
+    "41710: unsupported call is explored"
+  ],
+  "next": "After the current second-program generation and observation, apply the patch in an authorized task worktree, run unit tests and cached MIR layout measurement, then generate and load only newly changed refused B. No runtime bound or assumed value is added."
+}
