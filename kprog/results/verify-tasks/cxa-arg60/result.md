@@ -1,0 +1,15 @@
+# ARM64 selector lifetimes through byte compaction
+
+2026-12-12. Checked the five latest master commits, active worktrees and current AArch64 verdict associations. Retained acceptance is 277/326 verifiable and 277/349 total. cxa-arg57 remains the single feature worktree; no new production gain has landed or been harvested.
+
+The complete-snapshot experiment 904b35b231 also measures 568 bytes, rounded to 576, and recreates the same 336-web, 536-byte placement. The later automatic pass can narrow word selector reloads again. The prior graph's 536-byte interference clique remains evidence about that representation; a placement reorder cannot remove its required storage.
+
+Production a5bc51f22f preserves complete reaching store components for selector reloads throughout byte-lifetime compaction. ARM64 enables this option in its initial and final byte passes and in automatic compaction when independent discriminator granules are requested. Ordinary independent byte lifetimes remain eligible, including earlier lifetimes of the same cell. Joined stores and reloads that share those reaching definitions remain together. This follows kprog/docs/design.md, Safety Transfer: native values, accesses and control flow retain their semantics without sanitization or runtime checks. Other callers keep the prior default.
+
+All 151 verification unit tests pass. The four new regressions cover direct and masked selectors at both 32-bit and 64-bit reload widths, a separate ordinary lifetime in the same cell, joined definitions and an intervening caller clobber. Test commit e0201b36c7 extends the two-width coverage. The production commit adds 30 lines and removes 8; its tests initially add 98 lines and freeze-open adds three four-column rows.
+
+Serial MIR measurement PID 242368 writes /workspaces/kprog-raw/cxa-arg57/mir-trial-selectors.json and mir-trial-selectors.log. Continuation PID 242469 reads the result; a fitting diagnostic starts fresh generation of both named argument representatives with workers=1, explicit ARCH=arm64 and KERNEL_BTF. It measures final combined frames, claims each new B/context before one stock-checker load, uses workers=1 with closed stdin, lands actual named gains through wt.sh, and associates exact twins in vindex. Existing accepted controls retain their observations. TTL cleanup PID 233875 saves/removes the source worktree at 10:31:55Z. No extra generation or guest worker was started.
+
+The previous continuation removed 121034916 bytes of completed measurement products with an exact cleanup record; this active measurement still needs its compiler inputs. Every raw observation remains persistent. The available kernel is 7.0.0-rc2+; Linux 6.19.6 verification remains unperformed. Paper, kernel, native loader and benchmark definitions have no changes.
+
+Next consume mir-trial-selectors.json and continuation.json. If the frame fits, consume gen/*/gen.json, frames.json, verification.json, land.log and harvest.json. Otherwise inspect selector-placement-graph-1.json and its remaining snapshot components. Keep every B and observation with its source; preserve the 14-twin filter's unresolved separate map-read interval.
