@@ -1,0 +1,74 @@
+[
+  {
+    "task": "cxa-count15",
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2",
+    "verdict": {
+      "key": "arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2",
+      "app": "tetragon",
+      "entry": "generic_kprobe_process_filter",
+      "rc": 2,
+      "status": "refused"
+    },
+    "log": "/workspaces/kprog-raw/cxa-count15/verdicts-priority72-post-5sOQk2/arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2.log.gz",
+    "summary": [
+      "R2 unbounded memory access, use 'var &= const' or 'if (var < const)'",
+      "verification time 133969132 usec",
+      "stack depth 320",
+      "processed 597793 insns (limit 16777216) max_states_per_insn 50 total_states 24648 peak_states 2730 mark_read 0"
+    ]
+  },
+  {
+    "task": "cxa-count15",
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-Z9ztjU",
+    "verdict": {
+      "key": "arm64_qemu_corpus_19700101_000003_665543-post-Z9ztjU",
+      "app": "tetragon",
+      "entry": "execve_send",
+      "rc": 2,
+      "status": "refused"
+    },
+    "log": "/workspaces/kprog-raw/cxa-count15/verdicts-priority72-post-Z9ztjU/arm64_qemu_corpus_19700101_000003_665543-post-Z9ztjU.log.gz",
+    "summary": [
+      "BPF program is too large. Processed 16777217 insn",
+      "verification time 4125293321 usec",
+      "stack depth 312",
+      "processed 16777217 insns (limit 16777216) max_states_per_insn 24 total_states 969063 peak_states 1167009 mark_read 0"
+    ]
+  },
+  {
+    "task": "cxa-event65",
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR",
+    "verdict": {
+      "key": "arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR",
+      "app": "tetragon",
+      "entry": "generic_kprobe_process_event",
+      "rc": 2,
+      "status": "refused"
+    },
+    "log": "/workspaces/kprog-raw/cxa-event65/verdicts-priority72-post-3JT6pR/arm64_qemu_corpus_19700101_000003_665543-post-3JT6pR.log.gz",
+    "summary": [
+      "infinite loop detected at insn 140858",
+      "verification time 6350888 usec",
+      "stack depth 376",
+      "processed 16902 insns (limit 16777216) max_states_per_insn 4 total_states 354 peak_states 348 mark_read 0"
+    ]
+  },
+  {
+    "task": "cxa-event65",
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6",
+    "verdict": {
+      "key": "arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6",
+      "app": "tetragon",
+      "entry": "generic_kprobe_process_event",
+      "rc": 2,
+      "status": "refused"
+    },
+    "log": "/workspaces/kprog-raw/cxa-event65/verdicts-priority72-post-7d0EC6/arm64_qemu_corpus_19700101_000003_665543-post-7d0EC6.log.gz",
+    "summary": [
+      "infinite loop detected at insn 140858",
+      "verification time 6338634 usec",
+      "stack depth 376",
+      "processed 16902 insns (limit 16777216) max_states_per_insn 4 total_states 354 peak_states 348 mark_read 0"
+    ]
+  }
+]

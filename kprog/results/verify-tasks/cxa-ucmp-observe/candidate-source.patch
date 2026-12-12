@@ -1,0 +1,768 @@
+diff --git a/kprog/arm64/arm64_sim_direct.h b/kprog/arm64/arm64_sim_direct.h
+index 5aa83da57a..ccc61dc48d 100644
+--- a/kprog/arm64/arm64_sim_direct.h
++++ b/kprog/arm64/arm64_sim_direct.h
+@@ -112,6 +112,7 @@ do { \
+ const __u8 __a64_l_width = ARM64_SIM_L_EFFECTIVE_WIDTH(FLAGS); \
+ (void)__a64_l_width; \
+ __u64 __a64_l_lhs = ARM64_SIM_L_READ_REG(SRC); \
++if (ARM64_SIM_L_REG_TAG(SRC) == ARM64_SIM_TAG_MAP_VALUE) __a64_l_lhs = ARM64_SIM_L_XDP_NUMERIC(__a64_l_lhs); \
+ 			ARM64_SIM_L_VALUE(__u64, __a64_l_rhs, KPROG_ARM64_FLAG_RHS, (OP), (IMM), \
+ 				ARM64_SIM_L_MOD_VALUE((SRC2), ARM64_SIM_L_MOD(AUX), ARM64_SIM_L_SHIFT(AUX), __a64_l_width)); \
+ 			__u64 __a64_l_result = 0; \
+diff --git a/kprog/arm64/arm64_sim_local_bpf.h b/kprog/arm64/arm64_sim_local_bpf.h
+index 868de23b75..2b81855742 100644
+--- a/kprog/arm64/arm64_sim_local_bpf.h
++++ b/kprog/arm64/arm64_sim_local_bpf.h
+@@ -2178,6 +2178,7 @@ do { \
+ 			ARM64_SIM_L_WRITE_REG_WIDTH((DST), __a64_l_result, __a64_l_width);\
+ 		} else if (KPROG_ARM64_ADDS_HANDLED(OP)) {                          \
+ 			__u64 __a64_l_lhs = ARM64_SIM_L_READ_REG(SRC);      \
++			if (ARM64_SIM_L_REG_TAG(SRC) == ARM64_SIM_TAG_MAP_VALUE) __a64_l_lhs = ARM64_SIM_L_XDP_NUMERIC(__a64_l_lhs); \
+ 			ARM64_SIM_L_VALUE(__u64, __a64_l_rhs, KPROG_ARM64_FLAG_RHS, (OP), (IMM),\
+ 				ARM64_SIM_L_MOD_VALUE((SRC2), ARM64_SIM_L_MOD(AUX), ARM64_SIM_L_SHIFT(AUX), __a64_l_width));\
+ 			__u64 __a64_l_result = 0;                         \
+diff --git a/kprog/arm64_counted_copy.py b/kprog/arm64_counted_copy.py
+new file mode 100644
+index 0000000000..d02a5a1992
+--- /dev/null
++++ b/kprog/arm64_counted_copy.py
+@@ -0,0 +1,261 @@
++"""Represent bounded native X-register word copies with numeric iterators."""
++import re
++
++
++def lower_qword_regions(plan, insns, *, isa, incoming, predecessors):
++    """Keep the native loads, stores, final counters and CMP flags unchanged.
++
++    A dominating immediate mask supplies the bound. No bound is imposed on
++    native inputs: loops without that source fact retain their original form.
++    """
++    positions = {i.addr: n for n, i in enumerate(insns)}
++    successors = {i.addr: set() for i in insns}
++    for n, i in enumerate(insns):
++        if i.mnemonic not in {'b', 'ret'} and n + 1 < len(insns):
++            successors[i.addr].add(insns[n + 1].addr)
++        if (i.mnemonic == 'b' or i.mnemonic.startswith('b.') or
++                i.mnemonic in {'cbz', 'cbnz', 'tbz', 'tbnz'}):
++            if not i.reloc_symbol:
++                successors[i.addr].add(isa.branch_target(i.operands[-1]))
++    reverse = {pc: set() for pc in positions}
++    for pc, edges in successors.items():
++        for edge in edges:
++            if edge in reverse:
++                reverse[edge].add(pc)
++    live, pending = set(), [insns[0].addr] if insns else []
++    while pending:
++        pc = pending.pop()
++        if pc in live or pc not in positions:
++            continue
++        live.add(pc)
++        pending.extend(successors[pc])
++
++    def writes(i, register):
++        if i.mnemonic in {'bl', 'blr'}:
++            return True
++        destinations = i.operands[:2 if i.mnemonic == 'ldp' else 1]
++        if i.mnemonic in isa.GPR_WRITE_OPS and any(
++                isa.reg_const(r) == register for r in destinations):
++            return True
++        return any('!' in operand or
++                   operand.startswith('[') and not operand.endswith(']')
++                   for operand in i.operands)
++
++    for n in range(len(insns) - 5):
++        load, store, ahead, step, compare, back = insns[n:n + 6]
++        if [i.mnemonic for i in insns[n:n + 6]] != [
++                'ldr', 'str', 'add', 'add', 'cmp', 'b.ls']:
++            continue
++        if (len(step.operands) != 3 or len(ahead.operands) != 3 or
++                len(compare.operands) != 2 or len(load.operands) != 2 or
++                len(store.operands) != 2):
++            continue
++        counter, temporary, bound = step.operands[0], ahead.operands[0], compare.operands[1]
++        if (not all(re.fullmatch(r'x(?:[12]?[0-9]|30)', r)
++                    for r in (counter, temporary, bound, load.operands[0])) or
++                step.operands != (counter, counter, '#0x8') or
++                ahead.operands != (temporary, counter, '#0x10') or
++                compare.operands[0] != temporary or
++                temporary != load.operands[0] or store.operands[0] != temporary or
++                len({counter, temporary, bound}) != 3 or
++                isa.branch_target(back.operands[0]) != load.addr or
++                any(b.addr != a.addr + 4 for a, b in zip(insns[n:n + 5], insns[n + 1:n + 6]))):
++            continue
++        bases = [re.fullmatch(r'\[(x[0-9]+), ' + re.escape(counter) + r'\]', i.operands[1])
++                 for i in (load, store)]
++        if (not all(bases) or any(m[1] in {counter, temporary} for m in bases)):
++            continue
++        nodes = {i.addr for i in insns[n:n + 6]}
++        if (any((reverse[i.addr] & live) - nodes for i in insns[n + 1:n + 6]) or
++                any((predecessors.get(i.addr, set()) & live) - nodes
++                    for i in insns[n + 1:n + 6])):
++            continue
++        # The sole straight-line entry initializes X to zero. NOP/alignment
++        # and independent register definitions between MOV and LDR are kept.
++        initialized = False
++        for j in range(n - 1, -1, -1):
++            i = insns[j]
++            if i.mnemonic == 'mov' and i.operands == (counter, 'xzr'):
++                initialized = True
++                break
++            if (i.addr in incoming or writes(i, isa.reg_const(counter)) or
++                    i.mnemonic == 'b' or i.mnemonic.startswith('b.') or
++                    i.mnemonic in {'bl', 'blr', 'br', 'ret', 'cbz', 'cbnz', 'tbz', 'tbnz'}):
++                break
++        if not initialized or reverse[load.addr] & live != {back.addr, insns[n - 1].addr}:
++            continue
++        # Walk every predecessor until a mask definition is reached. A call,
++        # entry without a definition, or any other write prevents lowering.
++        seen, pending, masks, valid = set(), list((reverse[load.addr] & live) - nodes), [], True
++        while pending and valid:
++            pc = pending.pop()
++            if pc in seen:
++                continue
++            seen.add(pc)
++            i = insns[positions[pc]]
++            if i.mnemonic == 'br':
++                valid = False
++                break
++            if writes(i, isa.reg_const(bound)):
++                if (i.mnemonic == 'and' and len(i.operands) == 3 and
++                        isa.reg_const(i.operands[0]) == isa.reg_const(bound) and
++                        i.operands[2].startswith('#') and
++                        0 <= isa.parse_imm(i.operands[2]) < (1 << 23)):
++                    masks.append(isa.parse_imm(i.operands[2]))
++                    continue
++                valid = False
++                break
++            preds = reverse[pc] & live
++            if not preds or pc == insns[0].addr or pc in nodes:
++                valid = False
++                break
++            pending.extend(preds)
++        if not valid or not masks:
++            continue
++        original = list(range(n, n + 6))
++        matches = [k for k in range(len(plan) - 5) if plan[k:k + 6] == original]
++        if len(matches) != 1:
++            continue
++        # Native iteration k copies offset 8*k, then compares 8*k+16.
++        # It therefore executes max(1, floor(length/8)) iterations, including
++        # the native do-while case length < 8. Both ADDs and CMP stay intact.
++        suffix = f'{load.addr:x}'
++        enc = isa.encode(compare, {}, {})
++        replacement = [
++            '#if defined(__bpf__) || defined(__BPF__)', '{',
++            f'__u32 __a64_words_{suffix} = (__u32)(ARM64_SIM_L_READ_REG({isa.reg_const(bound)}) >> 3);',
++            f'int __a64_word_iter_{suffix};',
++            f'bpf_for(__a64_word_iter_{suffix}, 0, __a64_words_{suffix} ? __a64_words_{suffix} : 1) {{',
++            ('header', n,
++             f'ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(counter)}, (__u64)__a64_word_iter_{suffix} * 8ULL, ARM64_WIDTH_64);'),
++            *range(n + 1, n + 4),
++            ('branch', n + 4,
++             f'ARM64_SIM_RUN_KNOWN_OP3({enc.op}, {enc.dst}, {enc.src}, {enc.src2}, {enc.src3}, {enc.width}, {enc.aux}, {enc.imm});'),
++            ('branch', n + 5,
++             f'if (!ARM64_SIM_L_EVAL_COND(ARM64_COND_LS)) goto {isa.label(back.addr + 4)};'),
++            '}', f'goto {isa.label(back.addr + 4)};', '}', '#else',
++            *original, '#endif',
++        ]
++        k = matches[0]
++        plan[k:k + 6] = replacement
++    return plan
++
++
++def lower_countdown_regions(plan, insns, *, isa, incoming, predecessors):
++    """Keep a fixed W-register do-while countdown and every early exit."""
++    positions = {i.addr: n for n, i in enumerate(insns)}
++    for end, back in enumerate(insns):
++        if back.mnemonic != 'cbnz' or not back.operands[0].startswith('w'):
++            continue
++        begin = positions.get(isa.branch_target(back.operands[1]))
++        if begin is None or begin >= end - 3 or begin == 0:
++            continue
++        head = insns[begin]
++        counter = back.operands[0]
++        if (head.mnemonic != 'mov' or len(head.operands) != 2 or
++                head.operands[0] != counter or
++                not re.fullmatch(r'w(?:19|2[0-8])', counter) or
++                not re.fullmatch(r'w[0-9]+', head.operands[1])):
++            continue
++        source = head.operands[1]
++        if source == counter:
++            continue
++        decrements = [n for n in range(begin + 1, end)
++                      if insns[n].mnemonic == 'sub' and
++                      insns[n].operands == (source, counter, '#0x1')]
++        if len(decrements) != 1 or decrements[0] != end - 2:
++            continue
++        decrement = insns[decrements[0]].addr
++        # The carried source must reach the next MOV unchanged after SUB.
++        carry = insns[end - 1]
++        if (carry.mnemonic != 'mov' or len(carry.operands) != 2 or
++                isa.reg_const(carry.operands[0]) in
++                {isa.reg_const(source), isa.reg_const(counter)}):
++            continue
++        nodes = {i.addr for i in insns[begin:end + 1]}
++        valid = True
++        for n in range(begin + 1, end + 1):
++            i = insns[n]
++            # An indirect branch or native call can change the carried
++            # counter or reach the latch without SUB. Direct helper/kfunc
++            # calls have the defined AArch64 callee-preserved ABI.
++            if (i.mnemonic in {'br', 'blr'} or
++                    i.mnemonic == 'bl' and not (
++                        isa.is_helper_symbol(i.reloc_symbol) or
++                        isa.is_kfunc_symbol(i.reloc_symbol))):
++                valid = False
++                break
++            outside = predecessors.get(i.addr, set()) - nodes
++            previous = insns[n - 1]
++            if (previous.addr + 4 == i.addr and previous.mnemonic == 'bl' and
++                    (isa.is_helper_symbol(previous.reloc_symbol) or
++                     isa.is_kfunc_symbol(previous.reloc_symbol))):
++                # The renderer marks call continuations with None. A known
++                # helper returns to this same native fallthrough edge.
++                outside = outside - {None}
++            if (outside or
++                    i.mnemonic in isa.GPR_WRITE_OPS and any(
++                        isa.reg_const(r) == isa.reg_const(counter)
++                        for r in i.operands[:2 if i.mnemonic == 'ldp' else 1]) or
++                    any('!' in x or x.startswith('[') and not x.endswith(']') for x in i.operands)):
++                valid = False
++                break
++            if ((i.mnemonic == 'b' or i.mnemonic.startswith('b.') or
++                 i.mnemonic in {'cbz', 'cbnz', 'tbz', 'tbnz'}) and not i.reloc_symbol):
++                target = isa.branch_target(i.operands[-1])
++                if target in nodes and target <= i.addr and n != end:
++                    valid = False
++                    break
++                # Every path back to the latch must execute SUB. A forward
++                # edge over it leaves the carried source unchanged in P.
++                if target in nodes and i.addr < decrement < target:
++                    valid = False
++                    break
++        if not valid or predecessors.get(head.addr, set()) - {back.addr}:
++            continue
++        # Resolve the straight-line MOV/MOVK initializer, including 99999.
++        bits, covered, initial = 0, 0, None
++        for i in reversed(insns[:begin]):
++            if any('!' in x or x.startswith('[') and not x.endswith(']') for x in i.operands):
++                break
++            if i.mnemonic in isa.GPR_WRITE_OPS and any(
++                    isa.reg_const(r) == isa.reg_const(source)
++                    for r in i.operands[:2 if i.mnemonic == 'ldp' else 1]):
++                if i.mnemonic == 'movk' and i.operands[0] == source and len(i.operands) in {2, 3}:
++                    # An entry at a partial write need not have executed the
++                    # earlier full-width initializer.
++                    if i.addr in incoming:
++                        break
++                    shift = isa.parse_imm(i.operands[2].split()[-1]) if len(i.operands) == 3 else 0
++                    if shift not in {0, 16} or not i.operands[1].startswith('#'):
++                        break
++                    field = 0xffff << shift
++                    bits |= (isa.parse_imm(i.operands[1]) << shift) & ~covered
++                    covered |= field
++                    continue
++                if i.mnemonic == 'mov' and i.operands[0] == source and i.operands[1].startswith('#'):
++                    initial = (isa.parse_imm(i.operands[1]) & ~covered) | bits
++                break
++            if i.addr in incoming or i.mnemonic in {'b', 'bl', 'blr', 'ret'} or i.mnemonic.startswith('b.') or i.mnemonic in {'cbz', 'cbnz', 'tbz', 'tbnz'}:
++                break
++        if initial is None or not 0 <= initial < (1 << 23):
++            continue
++        original = list(range(begin, end + 1))
++        matches = [k for k in range(len(plan) - len(original) + 1)
++                   if plan[k:k + len(original)] == original]
++        if len(matches) != 1:
++            continue
++        suffix = f'{head.addr:x}'
++        replacement = ['#if defined(__bpf__) || defined(__BPF__)',
++                       f'{{ int __a64_countdown_{suffix};',
++                       f'bpf_for(__a64_countdown_{suffix}, 0, {initial + 1}) {{',
++                       ('header', begin,
++                        f'ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(source)}, {initial}U - (__u32)__a64_countdown_{suffix}, ARM64_WIDTH_32);'),
++                       *range(begin + 1, end),
++                       ('branch', end,
++                        f'if (!(__u32)ARM64_SIM_L_READ_REG({isa.reg_const(counter)})) goto {isa.label(back.addr + 4)};'),
++                       '}', f'goto {isa.label(back.addr + 4)};', '}', '#else',
++                       *original, '#endif']
++        k = matches[0]
++        plan[k:k + len(original)] = replacement
++    return plan
+diff --git a/kprog/docs/freeze-open.tsv b/kprog/docs/freeze-open.tsv
+index e56dcf9757..f1fff3509b 100644
+--- a/kprog/docs/freeze-open.tsv
++++ b/kprog/docs/freeze-open.tsv
+@@ -407,3 +407,18 @@ kprog/verifier_shaping.py	2026-12-12	/workspaces/kprog-raw/clx-xcmp1/verdicts-fg
+ kprog/verifier_shaping.py	2026-12-13	/workspaces/kprog-raw/clx-rot/verdicts: accepted post-6o79DM (Tracee uprobe_syscall_table_check, 336+0 B, 1,856,635 insns; was refused as an infinite loop); the rotated stride loop occurs in no other x86 request (clx-rot/scan-v2.out, 388 requests)	clx-rot
+ kprog/verify/test_x86_rotated_loop.py	2026-12-13	/workspaces/kprog-raw/clx-rot/verdicts: unit test for the rotated stride loop lowering that accepted post-6o79DM (336+0 B, 1,856,635 insns)	clx-rot
+ kprog/verify/test_arm64_signed_select.py	2026-12-13	/workspaces/kprog-raw/cxa-signed40/unit-all.log: 29 tests pass; retained filter-width-observation.json records distinct map reads and signed LT selection	cxa-signed40
++kprog/arm64_counted_copy.py	2026-12-13	/workspaces/kprog-raw/amapadds2/verdicts: post-Z9ztjU reaches 16777217 instructions in qword copy; post-5sOQk2 reaches 65537 jumps in counted traversal	cxa-counted15
++kprog/arm64/arm64_sim_direct.h	2026-12-13	/workspaces/kprog-raw/amapadds2/verdicts: post-Z9ztjU reaches 16777217 instructions in qword copy; post-5sOQk2 reaches 65537 jumps in counted traversal	cxa-counted15
++kprog/arm64/arm64_sim_local_bpf.h	2026-12-13	/workspaces/kprog-raw/amapadds2/verdicts: post-Z9ztjU reaches 16777217 instructions in qword copy; post-5sOQk2 reaches 65537 jumps in counted traversal	cxa-counted15
++kprog/verifier_shaping.py	2026-12-13	/workspaces/kprog-raw/amapadds2/verdicts: post-Z9ztjU reaches 16777217 instructions in qword copy; post-5sOQk2 reaches 65537 jumps in counted traversal	cxa-counted15
++kprog/verify/test_arm64_counted_copy.py	2026-12-13	/workspaces/kprog-raw/amapadds2/verdicts: post-Z9ztjU reaches 16777217 instructions in qword copy; post-5sOQk2 reaches 65537 jumps in counted traversal	cxa-counted15
++kprog/arm64_counted_copy.py	2026-12-13	/workspaces/kprog-raw/cxa-countproof/regression-before.log: native countdown can skip SUB or enter MOVK without full initialization; unit-integrated-rerun.log retains 36 passing tests	cxa-countproof
++kprog/verify/test_arm64_counted_copy.py	2026-12-13	/workspaces/kprog-raw/cxa-countproof/regression-before.log: native countdown can skip SUB or enter MOVK without full initialization; unit-integrated-rerun.log retains 36 passing tests	cxa-countproof
++kprog/arm64_counted_copy.py	2026-12-13	/workspaces/kprog-raw/cxa-countproof/indirect-before.log: unresolved BR loses the countdown induction fact; unit-final.log retains 38 passing tests including direct helper ABI coverage	cxa-countproof
++kprog/verify/test_arm64_counted_copy.py	2026-12-13	/workspaces/kprog-raw/cxa-countproof/indirect-before.log: unresolved BR loses the countdown induction fact; unit-final.log retains 38 passing tests including direct helper ABI coverage	cxa-countproof
++kprog/arm64_counted_copy.py	2026-12-13	/workspaces/kprog-raw/cxa-returns/regression-before.log: the modeled helper-return marker prevents countdown induction; unit.log retains 39 passing tests with genuine outside entries preserved	cxa-returns
++kprog/verify/test_arm64_counted_copy.py	2026-12-13	/workspaces/kprog-raw/cxa-returns/regression-before.log: the modeled helper-return marker prevents countdown induction; unit.log retains 39 passing tests with genuine outside entries preserved	cxa-returns
++kprog/arm64_counted_copy.py	2026-12-13	/workspaces/kprog-raw/cxa-qwordproof/regression-before.log: two qword induction regressions cross an unresolved indirect branch; unit.log records 41 passing tests	cxa-qwordproof
++kprog/verify/test_arm64_counted_copy.py	2026-12-13	/workspaces/kprog-raw/cxa-qwordproof/regression-before.log: two qword induction regressions cross an unresolved indirect branch; unit.log records 41 passing tests	cxa-qwordproof
++kprog/verifier_shaping.py	2026-12-13	/workspaces/kprog-raw/cxa-ucmp14/regression-before.log: joined unsigned W guards lose six branch conditions; post-5sOQk2 refusal at B6940 loses the native <=127 length bound	cxa-ucmp14
++kprog/verify/test_arm64_joined_unsigned.py	2026-12-13	/workspaces/kprog-raw/cxa-ucmp14/regression-before.log: joined unsigned W guards lose six branch conditions; post-5sOQk2 refusal at B6940 loses the native <=127 length bound	cxa-ucmp14
+diff --git a/kprog/verifier_shaping.py b/kprog/verifier_shaping.py
+index e9c51d196b..35ec7705b9 100644
+--- a/kprog/verifier_shaping.py
++++ b/kprog/verifier_shaping.py
+@@ -8237,19 +8237,23 @@ class Arm64RangeProvenance:
+                 shift = re.fullmatch(r'lsl #([0-9]+)', insn.operands[2])
+                 capacity = capacity << int(shift[1]) if shift else 0
+             signed_ops = {'b.lt': '<', 'b.ge': '>=', 'b.le': '<=', 'b.gt': '>'}
+-            signed_branch = (
++            unsigned_ops = {'b.hi': '>', 'b.ls': '<=', 'b.lo': '<',
++                            'b.cc': '<', 'b.hs': '>=', 'b.cs': '>='}
++            branch_ops = {**signed_ops, **unsigned_ops}
++            direct_branch = (
+                 self.insns[index + 1]
+                 if (index + 1 < len(self.insns) and len(insn.operands) == 2
+-                    and self.insns[index + 1].mnemonic in signed_ops
++                    and self.insns[index + 1].mnemonic in branch_ops
+                     and self.insns[index + 1].addr not in self.incoming
+                     and self.insns[index + 1].addr not in self.branches
+-                    and 0 <= self.isa.parse_imm(insn.operands[1]) < (1 << 31))
++                    and 0 <= self.isa.parse_imm(insn.operands[1]) <
++                        (1 << (31 if self.insns[index + 1].mnemonic in signed_ops else 32)))
+                 else None
+             )
+             recurrent = any(i.mnemonic == 'sub' and len(i.operands) == 3
+                             and i.operands[:2] == (insn.operands[0], insn.operands[0])
+                             and i.operands[2].startswith('w') for i in self.insns)
+-            numeric = recurrent and 0 < capacity <= 65536 and signed_branch is None
++            numeric = recurrent and 0 < capacity <= 65536 and direct_branch is None
+             lines.extend([
+                 f'	/* 0x{insn.addr:x}: {self.isa.c_comment(insn.raw)} */',
+                 '	{',
+@@ -8294,21 +8298,17 @@ class Arm64RangeProvenance:
+                 '			ARM64_SIM_L_UNSUPPORTED_OPCODE());',
+                 '	}',
+             ])
+-            if index + 1 < len(self.insns) and len(insn.operands) == 2:
+-                branch = self.insns[index + 1]
+-                signed_ops = {'b.lt': '<', 'b.ge': '>=', 'b.le': '<=', 'b.gt': '>'}
+-                if (branch.mnemonic in signed_ops
+-                        and branch.addr not in self.incoming
+-                        and branch.addr not in self.branches):
+-                    imm = self.isa.parse_imm(insn.operands[1])
+-                    if 0 <= imm < (1 << 31):
+-                        target_lbl = self.isa.label(self.isa.branch_target(branch.operands[0]))
+-                        op = signed_ops[branch.mnemonic]
+-                        lines.extend([
+-                            f'{self.isa.label(branch.addr)}:',
+-                            f'\tif ((__s32)(__u32)ARM64_SIM_L_READ_REG({enc.dst}) {op} {imm}) goto {target_lbl};',
+-                        ])
+-                        fused.add(branch.addr)
++            if direct_branch is not None:
++                branch = direct_branch
++                imm = self.isa.parse_imm(insn.operands[1])
++                target_lbl = self.isa.label(self.isa.branch_target(branch.operands[0]))
++                signed = branch.mnemonic in signed_ops
++                cast, suffix = ('(__s32)(__u32)', '') if signed else ('(__u32)', 'U')
++                lines.extend([
++                    f'{self.isa.label(branch.addr)}:',
++                    f'\tif ({cast}ARM64_SIM_L_READ_REG({enc.dst}) {branch_ops[branch.mnemonic]} {imm}{suffix}) goto {target_lbl};',
++                ])
++                fused.add(branch.addr)
+             return True
+         # Express a non-wrapping unsigned affine interval (sub wD, wS, #K;
+         # cmn wD, #M; b.lo/b.cc target) directly on the source W register while
+@@ -11321,9 +11321,14 @@ def arm64_copy_tail_entries(insns, *, isa, incoming, predecessors):
+ 
+ def arm64_counted_region_plan(insns, *, isa, incoming, predecessors,
+                               _skip_reverse=False, _skip_byte=False):
++    from arm64_counted_copy import lower_qword_regions, lower_countdown_regions
+     plan = _arm64_counted_region_plan(
+         insns, isa=isa, incoming=incoming, predecessors=predecessors,
+         _skip_reverse=_skip_reverse, _skip_byte=_skip_byte)
+     entries = arm64_copy_tail_entries(insns, isa=isa, incoming=incoming,
+                                      predecessors=predecessors)
++    plan = lower_qword_regions(plan, insns, isa=isa, incoming=incoming,
++                               predecessors=predecessors)
++    plan = lower_countdown_regions(plan, insns, isa=isa, incoming=incoming,
++                                   predecessors=predecessors)
+     return [entries.get(item, item) if isinstance(item, int) else item for item in plan]
+diff --git a/kprog/verify/test_arm64_counted_copy.py b/kprog/verify/test_arm64_counted_copy.py
+new file mode 100644
+index 0000000000..d116076ec3
+--- /dev/null
++++ b/kprog/verify/test_arm64_counted_copy.py
+@@ -0,0 +1,265 @@
++"""Detect copy-count, overlap-order, final-register and bound-proof errors."""
++import ctypes
++from dataclasses import replace
++import importlib.util
++from pathlib import Path
++import subprocess
++import sys
++
++import pytest
++
++ROOT = Path(__file__).resolve().parents[1]
++sys.path[:0] = [str(ROOT), str(ROOT / 'arm64/micro-prog')]
++spec = importlib.util.spec_from_file_location(
++    'counted_copy_isa', ROOT / 'arm64/micro-prog/generate_micro_sim_proofs.py')
++G = importlib.util.module_from_spec(spec)
++sys.modules[spec.name] = G
++spec.loader.exec_module(G)
++from arm64_counted_copy import lower_qword_regions, lower_countdown_regions
++
++
++def example():
++    rows = [('and', ('w8', 'w9', '#0xff')),
++            ('mov', ('x11', 'xzr')),
++            ('and', ('w10', 'w9', '#0xf8')), ('nop', ()),
++            ('ldr', ('x12', '[x2, x11]')),
++            ('str', ('x12', '[x0, x11]')),
++            ('add', ('x12', 'x11', '#0x10')),
++            ('add', ('x11', 'x11', '#0x8')),
++            ('cmp', ('x12', 'x8')), ('b.ls', ('10',)), ('ret', ())]
++    return [G.NativeInsn(n * 4, op, args, '') for n, (op, args) in enumerate(rows)]
++
++
++def plan(insns, extra_predecessor=False):
++    incoming = {16}
++    predecessors = {16: {36}}
++    if extra_predecessor:
++        predecessors[20] = {0}
++    return lower_qword_regions(list(range(len(insns))), insns, isa=G,
++                              incoming=incoming, predecessors=predecessors)
++
++
++def test_counted_region_requires_source_bound_and_unique_entry():
++    insns = example()
++    assert any(isinstance(x, str) and 'bpf_for(' in x for x in plan(insns))
++    cases = [
++        (0, 'mov', ('w8', 'w9')),
++        (0, 'and', ('x8', 'x9', '#0xffffffff')),
++        (1, 'mov', ('x11', '#0x1')),
++        (2, 'mov', ('x8', 'x9')),
++        (6, 'add', ('x12', 'x11', '#0x18')),
++        (7, 'add', ('x11', 'x11', '#0x10')),
++        (5, 'str', ('x12', '[x11, x11]')),
++    ]
++    for n, op, args in cases:
++        changed = list(insns)
++        changed[n] = replace(changed[n], mnemonic=op, operands=args)
++        assert plan(changed) == list(range(len(changed))), (n, op, args)
++    assert plan(insns, True) == list(range(len(insns)))
++
++
++@pytest.mark.parametrize('branch_after_initializer', [False, True])
++def test_qword_induction_does_not_cross_an_unresolved_indirect_branch(
++        branch_after_initializer):
++    insns = example()
++    if branch_after_initializer:
++        insns[3] = replace(insns[3], mnemonic='br', operands=('x14',))
++    else:
++        insns[1] = replace(insns[1], mnemonic='br', operands=('x14',))
++        insns[2] = replace(insns[2], mnemonic='mov', operands=('x11', 'xzr'))
++    assert plan(insns) == list(range(len(insns)))
++
++
++def render_instruction(i):
++    def read(r):
++        return '0ULL' if r in {'xzr', 'wzr'} else f'r[{r[1:]}]'
++
++    def write(r, expression):
++        cast = 'uint32_t' if r.startswith('w') else 'uint64_t'
++        return f'{read(r)} = ({cast})({expression});'
++
++    op, a = i.mnemonic, i.operands
++    if op == 'and':
++        return write(a[0], f'{read(a[1])} & {a[2][1:]}ULL')
++    if op == 'mov':
++        return write(a[0], a[1][1:] if a[1].startswith('#') else read(a[1]))
++    if op in {'add', 'sub'}:
++        sign = '+' if op == 'add' else '-'
++        return write(a[0], f'{read(a[1])} {sign} {a[2][1:]}ULL')
++    if op in {'ldr', 'str'}:
++        base, index = a[1][1:-1].split(', ')
++        address = f'(void *)(uintptr_t)({read(base)} + {read(index)})'
++        if op == 'ldr':
++            return f'memcpy(&{read(a[0])}, {address}, 8);'
++        return f'memcpy({address}, &{read(a[0])}, 8);'
++    if op == 'cmp':
++        return f'KPROG_ARM64_SET_SUB_FLAGS(n,z,c,v,{read(a[0])},{read(a[1])},ARM64_WIDTH_64);'
++    if op == 'b.ls':
++        return f'if (!c || z) goto {G.label(G.branch_target(a[0]))};'
++    if op in {'cbz', 'cbnz'}:
++        condition = '==' if op == 'cbz' else '!='
++        return f'if ({read(a[0])} {condition} 0) goto {G.label(G.branch_target(a[1]))};'
++    return 'goto done;' if op == 'ret' else ';'
++
++
++def countdown(initial):
++    rows = [('mov', ('w8', hex(initial).replace('0x', '#0x'))),
++            ('mov', ('w19', 'w8')), ('add', ('x25', 'x25', '#0x1')),
++            ('sub', ('w8', 'w19', '#0x1')), ('mov', ('x26', 'x25')),
++            ('cbnz', ('w19', '4')), ('ret', ())]
++    return [G.NativeInsn(n * 4, op, args, '') for n, (op, args) in enumerate(rows)]
++
++
++def countdown_plan(insns, predecessors=None):
++    return lower_countdown_regions(list(range(len(insns))), insns, isa=G,
++                                   incoming={4}, predecessors=predecessors or {4: {20}})
++
++
++def test_countdown_bound_and_carried_register_proofs():
++    for initial in (0, 3, 1023, 99999):
++        result = countdown_plan(countdown(initial))
++        assert f'bpf_for(__a64_countdown_4, 0, {initial + 1}) {{' in result
++    insns = countdown(3)
++    for n, op, args in [(0, 'mov', ('w8', 'w9')),
++                        (0, 'mov', ('w8', '#0xfffffffe')),
++                        (2, 'mov', ('w19', 'w9')),
++                        (4, 'mov', ('w8', 'w9'))]:
++        changed = list(insns)
++        changed[n] = replace(changed[n], mnemonic=op, operands=args)
++        assert countdown_plan(changed) == list(range(len(changed)))
++    assert countdown_plan(insns, {4: {20}, 8: {0}}) == list(range(len(insns)))
++
++
++def test_countdown_keeps_known_helper_return_as_native_fallthrough():
++    insns = countdown(3)
++    insns[2] = replace(insns[2], mnemonic='bl', operands=('100',),
++                       reloc_symbol='bpf_map_lookup_elem')
++    result = countdown_plan(insns, {4: {20}, 12: {None}})
++    assert any(isinstance(x, str) and 'bpf_for(' in x for x in result)
++    for foreign in ({None, 28}, {28}):
++        assert countdown_plan(insns, {4: {20}, 12: foreign}) == list(range(len(insns)))
++    plain = countdown(3)
++    assert countdown_plan(plain, {4: {20}, 12: {None}}) == list(range(len(plain)))
++
++
++def test_countdown_keeps_branches_that_can_skip_the_decrement():
++    for target in ('10', '14'):
++        insns = countdown(3)
++        insns[2] = replace(insns[2], mnemonic='cbz', operands=('w0', target))
++        assert countdown_plan(insns) == list(range(len(insns)))
++
++
++def test_countdown_keeps_unresolved_indirect_control_flow():
++    for op, operand in (('br', 'x0'), ('blr', 'x0'), ('bl', '100')):
++        insns = countdown(3)
++        insns[2] = replace(insns[2], mnemonic=op, operands=(operand,))
++        assert countdown_plan(insns) == list(range(len(insns)))
++
++
++def test_countdown_keeps_calls_with_a_known_preserved_register_contract():
++    insns = countdown(3)
++    insns[2] = replace(insns[2], mnemonic='bl', operands=('100',),
++                       reloc_symbol='bpf_map_lookup_elem')
++    assert any(isinstance(x, str) and 'bpf_for(' in x
++               for x in countdown_plan(insns))
++
++
++def test_countdown_retains_decrement_targets_and_early_exits():
++    for target in ('c', '18'):
++        insns = countdown(3)
++        insns[2] = replace(insns[2], mnemonic='cbz', operands=('w0', target))
++        assert any(isinstance(x, str) and 'bpf_for(' in x
++                   for x in countdown_plan(insns))
++
++
++def test_countdown_requires_full_initialization_before_partial_movk():
++    insns = countdown(3)
++    insns.insert(1, G.NativeInsn(4, 'movk', ('w8', '#0x1', 'lsl #16'), ''))
++    insns = [replace(i, addr=n * 4) for n, i in enumerate(insns)]
++    insns[-2] = replace(insns[-2], operands=('w19', '8'))
++    original = list(range(len(insns)))
++    assert lower_countdown_regions(original.copy(), insns, isa=G,
++                                   incoming={4, 8}, predecessors={8: {24}}) == original
++
++
++@pytest.fixture(scope='module')
++def copies(tmp_path_factory):
++    directory = tmp_path_factory.mktemp('arm64-counted-copy')
++    insns = example()
++    source = '''#include <stdint.h>
++#include <string.h>
++typedef uint8_t __u8; typedef uint32_t __u32; typedef uint64_t __u64;
++#include "arm64/arm64_sim.h"
++#include "formal/generated/arm64_flags.h"
++#define ARM64_SIM_L_READ_REG(REG) r[REG]
++#define ARM64_SIM_L_WRITE_REG_WIDTH(REG,VALUE,WIDTH) (r[REG]=(VALUE))
++#define ARM64_SIM_L_EVAL_COND(COND) (!c || z)
++#define ARM64_SIM_RUN_KNOWN_OP3(OP,DST,SRC,SRC2,SRC3,WIDTH,AUX,IMM) KPROG_ARM64_SET_SUB_FLAGS(n,z,c,v,r[DST],r[SRC],WIDTH)
++#define bpf_for(I,START,END) for ((I)=(START); (I)<(END); ++(I))
++'''
++    function = '''void NAME(uint64_t input, unsigned char *src, unsigned char *dst, uint64_t *out) {
++uint64_t r[32]={0}; int n=0,z=0,c=0,v=0;
++r[9]=input; r[2]=(uintptr_t)src; r[0]=(uintptr_t)dst;
++BODY
++done: out[0]=r[11]; out[1]=r[12]; out[2]=r[10];
++out[3]=(n<<3)|(z<<2)|(c<<1)|v; out[4]=r[8]; out[5]=r[9];
++}
++'''
++    programs = [('native_copy', insns, list(range(len(insns)))),
++                ('counted_copy', insns, plan(insns))]
++    for initial in (0, 3, 1023, 99999):
++        body = countdown(initial)
++        programs.extend([(f'native_count_{initial}', body, list(range(len(body)))),
++                         (f'counted_count_{initial}', body, countdown_plan(body))])
++    for name, insns, order in programs:
++        lines = []
++        for item in order:
++            if isinstance(item, str):
++                lines.append(item)
++                continue
++            index = item[1] if isinstance(item, tuple) else item
++            lines.append(G.label(insns[index].addr) + ':;')
++            if isinstance(item, tuple):
++                lines.append(item[2])
++                if item[0] == 'branch':
++                    continue
++            lines.append(render_instruction(insns[index]))
++        template = function
++        if 'count_' in name:
++            template = template.replace('out[0]=r[11]; out[1]=r[12]; out[2]=r[10];',
++                                        'out[0]=r[19]; out[1]=r[8]; out[2]=r[25];')
++        source += template.replace('NAME', name).replace('BODY', '\n'.join(lines))
++    cfile, library = directory / 'copy.c', directory / 'copy.so'
++    cfile.write_text(source)
++    subprocess.run(['cc', '-O2', '-shared', '-fPIC', '-D__bpf__', '-I', str(ROOT),
++                    str(cfile), '-o', str(library)], check=True, capture_output=True)
++    module = ctypes.CDLL(str(library))
++    functions = {name: getattr(module, name) for name, _, _ in programs}
++    for f in functions.values():
++        f.argtypes = [ctypes.c_uint64, ctypes.c_void_p, ctypes.c_void_p,
++                      ctypes.POINTER(ctypes.c_uint64)]
++    return functions
++
++
++def test_all_byte_lengths_keep_overlap_order_registers_and_flags(copies):
++    for length in range(256):
++        for displacement in (-8, 0, 1, 8, 16, 256):
++            results = []
++            for function in (copies['native_copy'], copies['counted_copy']):
++                memory = (ctypes.c_ubyte * 1024)(*(i % 251 for i in range(1024)))
++                output = (ctypes.c_uint64 * 6)()
++                function(length | 0xabcdef0000000000,
++                         ctypes.byref(memory, 256), ctypes.byref(memory, 256 + displacement), output)
++                results.append((bytes(memory), list(output)))
++            assert results[0] == results[1], (length, displacement)
++
++
++def test_countdown_zero_and_terminal_register_wrap(copies):
++    for initial in (0, 3, 1023, 99999):
++        results = []
++        for name in ('native_count', 'counted_count'):
++            output = (ctypes.c_uint64 * 6)()
++            copies[f'{name}_{initial}'](0, None, None, output)
++            results.append(list(output))
++        assert results[0] == results[1]
++        assert results[0][:3] == [0, 0xffffffff, initial + 1]
+diff --git a/kprog/verify/test_arm64_joined_unsigned.py b/kprog/verify/test_arm64_joined_unsigned.py
+new file mode 100644
+index 0000000000..cd480f1509
+--- /dev/null
++++ b/kprog/verify/test_arm64_joined_unsigned.py
+@@ -0,0 +1,97 @@
++"""Catch unsigned W bounds lost when CMP is a native join destination."""
++import ctypes
++from pathlib import Path
++import random
++import subprocess
++
++import pytest
++
++from test_arm64_signed_select import G, range_for
++
++
++OPS = {'hi': '>', 'ls': '<=', 'lo': '<', 'cc': '<', 'hs': '>=', 'cs': '>='}
++
++
++def representation(condition, immediate=127, incoming=(0,)):
++    insns = [G.NativeInsn(0, 'cmp', ('w28', '#' + str(immediate)), ''),
++             G.NativeInsn(4, 'b.' + condition, ('c',), ''),
++             G.NativeInsn(8, 'ret', (), ''), G.NativeInsn(12, 'ret', (), '')]
++    lines, fused = [], set()
++    assert range_for(insns, incoming).append_compare_range(lines, 0, fused)
++    return '\n'.join(lines), fused
++
++
++@pytest.mark.parametrize('condition', OPS)
++def test_joined_unsigned_branch_exposes_the_original_word_guard(condition):
++    text, fused = representation(condition)
++    assert 4 in fused
++    assert f'(__u32)ARM64_SIM_L_READ_REG(ARM64_X28) {OPS[condition]} 127U' in text
++    assert 'KPROG_ARM64_EXEC_ARITH_COMPARE' in text
++
++
++@pytest.mark.parametrize('condition', OPS)
++def test_independent_branch_entry_keeps_its_own_flags(condition):
++    text, fused = representation(condition, incoming=(0, 4))
++    assert 4 not in fused
++    assert 'goto' not in text
++
++
++@pytest.fixture(scope='module')
++def compare(tmp_path_factory):
++    directory = tmp_path_factory.mktemp('joined-unsigned')
++    root = Path(__file__).resolve().parents[1]
++    source = '''#include <stdint.h>
++#include <stdlib.h>
++typedef uint8_t __u8; typedef uint32_t __u32; typedef uint64_t __u64;
++typedef int32_t __s32;
++#include "arm64/arm64_sim.h"
++#include "formal/generated/arm64_flags.h"
++#include "formal/generated/arm64_flag_handler.h"
++#define ARM64_SIM_L_READ_REG(REG) registers[REG]
++#define ARM64_SIM_L_UNSUPPORTED_OPCODE() abort()
++'''
++    for condition in OPS:
++        for immediate in (0, 127, 0x80000000, 0xffffffff):
++            text, fused = representation(condition, immediate)
++            assert 4 in fused
++            source += f'''void compare_{condition}_{immediate}(uint64_t input, uint64_t *output) {{
++ uint64_t registers[32]={{0}};
++ int __a64_n=0, __a64_z=0, __a64_c=0, __a64_v=0;
++ registers[ARM64_X28]=input;
++ {text}
++ output[0]=0; goto done;
++{G.label(12)}:
++ output[0]=1;
++done:
++ output[1]=(__a64_n<<3)|(__a64_z<<2)|(__a64_c<<1)|__a64_v;
++ output[2]=registers[ARM64_X28];
++}}
++'''
++    cfile, libfile = directory/'compare.c', directory/'compare.so'
++    cfile.write_text(source)
++    subprocess.run(['cc', '-std=gnu11', '-O2', '-shared', '-fPIC',
++                    '-I', str(root), str(cfile), '-o', str(libfile)],
++                   check=True, capture_output=True)
++    return ctypes.CDLL(str(libfile))
++
++
++def test_joined_guard_preserves_branch_flags_and_full_register(compare):
++    rng = random.Random(127)
++    inputs = [0, 1, 126, 127, 128, 0x7fffffff, 0x80000000, 0xffffff80, 0xffffffff]
++    inputs += [rng.getrandbits(64) for _ in range(128)]
++    for immediate in (0, 127, 0x80000000, 0xffffffff):
++        for condition, op in OPS.items():
++            function = getattr(compare, f'compare_{condition}_{immediate}')
++            function.argtypes = [ctypes.c_uint64, ctypes.POINTER(ctypes.c_uint64)]
++            function.restype = None
++            for value in inputs:
++                word = value & 0xffffffff
++                difference = (word - immediate) & 0xffffffff
++                flags = ((difference >> 31) << 3) | ((word == immediate) << 2)
++                flags |= (word >= immediate) << 1
++                flags |= bool((word ^ immediate) & (word ^ difference) & 0x80000000)
++                taken = {'>': word > immediate, '<=': word <= immediate,
++                         '<': word < immediate, '>=': word >= immediate}[op]
++                output = (ctypes.c_uint64*3)()
++                function(value, output)
++                assert list(output) == [taken, flags, value]

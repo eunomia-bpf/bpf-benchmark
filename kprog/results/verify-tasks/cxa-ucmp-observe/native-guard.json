@@ -1,0 +1,34 @@
+[
+  {
+    "pc": "0xfb8",
+    "instruction": "cmp w28, #0x7f",
+    "join": true,
+    "represented": true,
+    "source": [
+      "\t/* 0xfb8: cmp w28, #0x7f */",
+      "\t{",
+      "\t\t__u64 __a64_join_lhs = (__u32)ARM64_SIM_L_READ_REG(ARM64_X28);",
+      "#if defined(__bpf__) || defined(__BPF__)",
+      "\t\tasm volatile(\"%0 ^= 0\" : \"+r\"(__a64_join_lhs));",
+      "#endif",
+      "\t\tKPROG_ARM64_EXEC_ARITH_COMPARE(KPROG_ARM64_ARITH_FAMILY_SUB,",
+      "\t\t\t__a64_n, __a64_z, __a64_c, __a64_v,",
+      "\t\t\t__a64_join_lhs, 127ULL, ARM64_WIDTH_32,",
+      "\t\t\tARM64_SIM_L_UNSUPPORTED_OPCODE());",
+      "\t}",
+      "arm64_l_fbc:",
+      "\tif ((__u32)ARM64_SIM_L_READ_REG(ARM64_X28) > 127U) goto arm64_l_12c4;"
+    ],
+    "fused": [
+      4028
+    ]
+  },
+  {
+    "pc": "0x1654",
+    "instruction": "b 1730 <generic_kprobe_process_filter+0x1730>",
+    "join": false,
+    "represented": false,
+    "source": [],
+    "fused": []
+  }
+]
