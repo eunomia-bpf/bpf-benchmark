@@ -1,0 +1,30 @@
+--- /workspaces/kprog-raw/cxa-loop76/finish.py
++++ /workspaces/kprog-raw/cxa-loop76/finish.py
+@@ -13,7 +13,7 @@
+ ROOT = Path('/workspaces/repository')
+ RAW = Path('/workspaces/kprog-raw/cxa-loop74')
+ OUT = Path('/workspaces/kprog-raw/cxa-loop76')
+-WORK = Path('/var/tmp/kprog-worktrees/kprog-cxa-loop74')
++WORK = Path('/var/tmp/kprog-worktrees/kprog-cxa-argrecover')
+ SCRATCH = Path('/var/tmp/kprog-tmp/cxa-loop74')
+ sys.path.insert(0, '/workspaces/.agent-state/kprog-lanes/coordinator/tools')
+ import vindex
+@@ -210,12 +210,12 @@
+             continue
+         verdict, log, ctx, obj, artifact = observation
+         if verdict == 'accepted' and landed is None:
+-            if WORK.exists():
+-                with (OUT / 'land.log').open('w') as stream:
+-                    result = subprocess.run(['bash', '/workspaces/.agent-state/kprog-lanes/coordinator/wt.sh', 'land', 'cxa-loop74'], stdin=subprocess.DEVNULL, stdout=stream, stderr=subprocess.STDOUT)
+-                if result.returncode == 0:
+-                    landed = subprocess.check_output(['git', '-C', str(ROOT), 'rev-parse', 'HEAD'], text=True).strip()
+-                    record('landed', commit=landed)
++            with (OUT / 'land.log').open('w') as stream:
++                result = subprocess.run([sys.executable, '/workspaces/kprog-raw/cxa-argrecover/land.py'], stdin=subprocess.DEVNULL, stdout=stream, stderr=subprocess.STDOUT)
++            if result.returncode == 0:
++                landing = json.loads(Path('/workspaces/kprog-raw/cxa-argrecover/landing.json').read_text())
++                landed = landing['landed_commit']
++                record('landed', commit=landed, producer_commit=landing['producer_commit'])
+             if landed is None:
+                 record('acceptance retained; source landing required', producer_commit='e419b73982b7c272116858ce21c88fb761515e22')
+         if verdict == 'refused' or verdict == 'accepted' and landed is not None:
