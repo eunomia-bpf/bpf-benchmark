@@ -1,0 +1,15 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________ test_word_copy_materializes_bounded_native_exit_registers ___________
+
+    def test_word_copy_materializes_bounded_native_exit_registers():
+        plan = lower(sequence())
+        end = plan.index('}')
+        postlude = '\n'.join(x for x in plan[end + 1:plan.index('#else')] if isinstance(x, str))
+>       assert 'ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X8,' in postlude
+E       AssertionError: assert 'ARM64_SIM_L_WRITE_REG_WIDTH(ARM64_X8,' in 'goto arm64_l_24;\n}'
+
+kprog/verify/test_arm64_word_index_loops.py:54: AssertionError
+=========================== short test summary info ============================
+FAILED kprog/verify/test_arm64_word_index_loops.py::test_word_copy_materializes_bounded_native_exit_registers
+1 failed, 5 deselected in 0.05s

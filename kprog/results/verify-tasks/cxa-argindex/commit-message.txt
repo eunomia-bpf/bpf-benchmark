@@ -1,0 +1,7 @@
+Preserve AArch64 word-copy exit index ranges
+
+Per kprog/docs/design.md, Safety Transfer and State Model: each observable memory operation, register value and condition flag in B must match native P.
+
+Recover the saved AArch64 frame and counted-loop prerequisites, then materialize the word-copy exit registers from the last completed iterator value. The native CMP and byte-copy tail retain their values and flags, without an added runtime guard or refusal.
+
+Verification: 177 unit tests pass, including byte overlap and exit-register/flag equivalence. New per-program observations are recorded separately.

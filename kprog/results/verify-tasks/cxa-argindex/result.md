@@ -1,0 +1,13 @@
+# AArch64 word-copy exit index continuation
+
+2026-12-12. Continued the preserved cxa-argindex worktree from master 46d7653146. The argument representatives post-7Jk1zZ and post-JJoagQ at e419b73982 have 512-byte frames and are refused at B223644 and B222933 for an unbounded byte-store index. BTF source associations identify the native byte tail after the word-copy loop.
+
+Candidate d5cce029f0 preserves the recovered frame and counted-loop prerequisites and reconstructs the W-register exit values from the last completed iterator value. Native loads, stores, overlap order, CMP flags and MOV results remain represented. Production commit cites kprog/docs/design.md, Safety Transfer and State Model. The regression fails on the earlier plan; all 177 verification unit tests pass with this candidate, including byte overlap, exit registers and condition flags.
+
+The latest process-filter observation at producer 181bfc59a0 is refused at B3343 after 4,633,125 processed instructions, stack 336. Its BTF source uses a variable iterator endpoint for native qword loop P0x8e0. The recovered candidate recognizes this loop and five other qword loops with statically proven iterator bounds; the complete plan also recognizes four literal countdown loops. These are source-plan observations, not checker acceptance results.
+
+Serial generation is active for the two argument representatives with ARCH=arm64, the retained ARM64 KERNEL_BTF, a 6 GiB generation limit and workers=1. The completion recipe then generates post-5sOQk2, post-Z9ztjU and the requested retained accepted control post-1DUesK, one at a time. It preserves before/ordered MIR, measures rounded call-chain frames, and saves and drops the worktree after generation. Full source delta and producer identities are preserved under /workspaces/kprog-raw/cxa-argindex/.
+
+The observation continuation is appended after the existing process-event and fill sequence. It uses workers=1, closed stdin, the shared claim protocol and exact-B comparisons, stopping at a retained match. Required Linux 6.19.6 validation remains unperformed: the single retained ARM64 kernel reports 7.0.0-rc2+. No source landing or accepted-twin harvest has occurred. Acceptance remains 277/326 verifiable requests, 277/349 total.
+
+Removed 115 completed unit compiler products and the rendered source product, 2,709,843 bytes; scratch-cleanup.json records the inventory. Active generation scratch remains in use. Next consume the generated frames and serial observations, correct any remaining source interval loss, complete the requested kernel validation, then land via wt.sh and associate exact twins.
