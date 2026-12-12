@@ -1,0 +1,20 @@
+{
+  "source_commit": "839517b18e5b389eaca962a992493fe3a110e181",
+  "verdict": "refused",
+  "processed_instructions": 597996,
+  "stack_bytes": 320,
+  "native_regions": [
+    {
+      "guard": "0xed0: tbnz w9, #0x1f; w9 loaded from [x21,#0x68]",
+      "reload": "0xf2c: ldr w19,[x21,#0x68]",
+      "select": "0xf40 cmp w19,#0x7f; 0xf44 csel w28,w19,w8,lt"
+    },
+    {
+      "guard": "0x135c: tbnz w9,#0x1f; w9 loaded from [x27]",
+      "reload": "0x13b8: ldr w19,[x27]",
+      "select": "0x13cc cmp w19,#0x7f; 0x13d0 csel w28,w19,w8,lt"
+    }
+  ],
+  "checker_interval": "B6909 R2: smin=0, umax=0xffffffff, smax32=126; B6911 bpf_probe_read_user refuses the interval",
+  "next_step": "Trace the reloaded native value and any native invariant across the map lookup; retain negative values permitted by the signed select."
+}

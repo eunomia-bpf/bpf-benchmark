@@ -1,0 +1,15 @@
+# AArch64 qword-copy exit intervals
+
+2026-12-12. Candidate fff2d0a9a4 retains dominating native AND/MOV bounds on the copy iterator and final cursor. W-register bounds are read at 32 bits before shifting. The high-bit identities follow kprog/docs/design.md and preserve all reachable native values. All 33 verification unit tests pass, including rendered native/countdown execution and overlapping copies. The candidate is committed in cxa-amaploops and remains unlanded pending its first observation; QEMU PID 159026 is loading it serially.
+
+The corrected filter B at 839517b18e is refused after 597996 processed instructions with a 320-byte frame. B6911 receives an unbounded R2 helper length; the earlier B remains refused at the 65537-jump limit. The execve_send B from the earlier round is refused after 1605418 processed instructions, 304-byte frame, at B2288 with an over-wide copy address. Both observations are indexed. Retained acceptance is 277/326 verifiable, 277/349 total; this turn adds no acceptance.
+
+Filter diagnosis records the native sign guard, the later reload after map lookup, and the signed CSEL at 0xf44 and 0x13d0. The next filter step is to establish which invariant holds for the reloaded value. Negative values allowed by the native signed select remain represented.
+
+The copy-bound continuation is PID 158769; generation PID 158774, workers=1, explicit ARCH=arm64 and KERNEL_BTF=/workspaces/.agent-state/kprog-ck/build-arm64/vmlinux. It generated a 304-byte frame with a 320-byte rounded call chain and claimed its first load at 01:12:10Z. Its persistent outputs are /workspaces/kprog-raw/cxa-amaploops/trip-bound/{result.json,gen,verdicts,driver.log}. Scratch is /var/tmp/kprog-tmp/cxa-amaploops/trip-bound was removed after frame measurement with cleanup.json retained. The argument-family generation finished both requests; its verification parent PID 151842 resumed after the copy generation finished. Both argument candidates measure 464-byte frames and 480-byte rounded call chains. Existing argument MIR caches remain for the frame work.
+
+The continuation measures combined frames, claims through the shared index, loads only a new B with run_guest_arm64.sh workers=1 and closed stdin, and records its actual verdict. An accepted candidate lands through wt.sh land cxa-amaploops, then harvests exact native-byte, metadata and load-input twins. A refused candidate remains recorded for the next fix. cxa-amaploops expires at 02:57Z; source-ttl.py saves and removes it by that time. No additional worktree was created this turn.
+
+The accepted ARM64 control post-L40QZp retains its indexed acceptance in /workspaces/kprog-raw/cxa-amaploops/control-lookup.json. The retained kernel is 7.0.0-rc2+; Linux 6.19.6 verification remains unperformed. The loader, native inputs, benchmark settings and paper are unchanged.
+
+Next: read trip-bound/result.json and driver.log, complete landing/harvesting if needed, then continue the filter reload invariant and the 16-twin argument frame family from cxa-arg34/verification.json. Preserve all raw evidence and current compiler caches until their consumers finish.
