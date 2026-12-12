@@ -849,3 +849,5 @@ Removed /var/tmp/kprog-tmp/xframe69/reused.mir (199127732 bytes) and layout.mir 
 - 2026-12-12T14:12:07.259722+00:00 cxa-review73: removed completed cxa-arg72 measurement.mir and frame.mir compiler products (121151539 bytes). MIR iteration caches, compressed captures, B objects, verdict logs and frame records remain; paths and sizes: kprog/results/verify-tasks/cxa-review73/cleanup.json.
 
 - 2026-12-12T14:50:02Z cxa-loop76: saved cxa-arg64 commits and source at /workspaces/kprog-raw/worktrees-saved/kprog-cxa-arg64-20261212T145002Z, then removed its completed worktree before its three-hour TTL. Its refusal log, B artifacts and MIR iteration cache remain.
+
+- 2026-12-12T15:08:03Z cxa-loop78: completed call-chain measurements removed input.mir and frame.mir under /var/tmp/kprog-tmp/cxa-loop74/measurement/<request>/ for post-7Jk1zZ, post-JJoagQ and post-Z9ztjU. Exact paths: kprog/results/verify-tasks/cxa-loop78/cleanup.json. Numeric frame records, retained before/ordered MIR caches, compressed captures and all raw B/log data remain.

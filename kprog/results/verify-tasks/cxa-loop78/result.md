@@ -1,0 +1,9 @@
+ARM64 remains 277/349 total and 277/326 verifiable. Source e419b73982b7c272116858ce21c88fb761515e22 generated all three requested B artifacts successfully, with unchanged source content during each generation.
+
+The measured actual and rounded call-chain frames are: post-7Jk1zZ 512/512 B; post-JJoagQ 512/512 B; post-Z9ztjU 232/256 B. Each B awaits its first checker observation. The unchanged candidate retains its 175 passing verification tests. Continuation PID 313029 has recorded all three frame measurements and retains their inputs in the iteration cache; it proceeds with canonical comparison, claim, first load, landing and accepted exact-twin association after the older serial controller completes its guest work.
+
+The older cxa-arg64 post-7Jk1zZ log retains its refusal after 16,777,217 processed instructions, with a 512 B stack, in the qword-copy recurrence. Its instruction-to-native mapping is in /workspaces/kprog-raw/cxa-loop74/old-copy-line.json and recognized iterator entries are in recognized.json there. The new B keeps its own pending observation and identity.
+
+Completed temporary input.mir and frame.mir products for all three frame measurements were removed after their numeric records were written. cleanup.json lists their paths. Before/ordered MIR iteration caches, compressed captures, raw B artifacts and logs remain. No additional guest, production edit or checker load started this turn, and no production change landed.
+
+Next read /workspaces/kprog-raw/cxa-loop76/progress.jsonl and /workspaces/kprog-raw/cxa-serial69/progress.jsonl. Act on a completed checker observation, land a gain through wt.sh and associate accepted exact twins after landing. Restore saved source into a fresh authorized worktree if an acceptance outlives its original worktree. Source cxa-loop74 expires at 17:26:35 UTC. Installed kernel: 7.0.0-rc2+; Linux 6.19.6 remains outstanding.
