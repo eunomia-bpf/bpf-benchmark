@@ -1,0 +1,22 @@
+5251: (b4) w1 = 0                     ; R1=0
+5252: (15) if r1 == 0x0 goto pc+1     ; R1=0
+5254: (18) r1 = 0xffff0000c08c3330    ; R1=map_value(map=kprog_unspec,ks=4,vs=8)
+5256: (79) r7 = *(u64 *)(r1 +0)       ; R1=map_value(map=kprog_unspec,ks=4,vs=8) R7=scalar()
+5257: (79) r1 = *(u64 *)(r10 -224)    ; R1=map_value(map=process_call_he,ks=4,vs=25632,off=24336) R10=fp0 fp-224=map_value(map=process_call_he,ks=4,vs=25632,off=24336)
+5258: (79) r4 = *(u64 *)(r10 -208)    ; R4=map_value(map=string_postfix_,ks=4,vs=132) R10=fp0 fp-208=map_value(map=string_postfix_,ks=4,vs=132)
+5259: (07) r4 += 4                    ; R4=map_value(map=string_postfix_,ks=4,vs=132,off=4)
+5260: (07) r7 += 496                  ; R7=scalar()
+5261: (bf) r1 = r7                    ; R1=scalar(id=20106) R7=scalar(id=20106)
+5262: (a7) r1 ^= -1                   ; R1=scalar()
+5263: (77) r1 >>= 63                  ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+5264: (15) if r1 == 0x0 goto pc+1     ; R1=1
+5265: (06) gotol pc+1671
+6937: (bf) r1 = r4                    ; R1=map_value(map=string_postfix_,ks=4,vs=132,off=4) R4=map_value(map=string_postfix_,ks=4,vs=132,off=4)
+6938: (79) r2 = *(u64 *)(r10 -200)    ; R2=scalar(id=20100,smin=0,smax=umax=0xffffffff,smax32=126,var_off=(0x0; 0xffffffff)) R10=fp0 fp-200=scalar(id=20100,smin=0,smax=umax=0xffffffff,smax32=126,var_off=(0x0; 0xffffffff))
+6939: (bf) r3 = r7                    ; R3=scalar(id=20107) R7=scalar(id=20107)
+6940: (85) call bpf_probe_read_user#112
+R2 unbounded memory access, use 'var &= const' or 'if (var < const)'
+verification time 133969132 usec
+stack depth 320
+processed 597793 insns (limit 16777216) max_states_per_insn 50 total_states 24648 peak_states 2730 mark_read 0
+

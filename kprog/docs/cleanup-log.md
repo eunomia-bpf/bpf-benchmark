@@ -845,3 +845,5 @@ Removed /var/tmp/kprog-tmp/xframe69/reused.mir (199127732 bytes) and layout.mir 
 2026-12-12 cxa-locations45: removed 217404980 bytes in 137 completed test and MIR serialization products under /var/tmp/kprog-tmp/cxa-locations45. Exact paths and sizes are in /workspaces/kprog-raw/cxa-locations45/completed-scratch-cleanup.json. Raw data and active inputs remain persistent. The feature worktree was saved and removed after integration into the waiting argument candidate.
 
 2026-12-12 cxa-event48: removed 433982 bytes in 58 completed unit compilation products under /var/tmp/kprog-tmp/cxa-event48. Exact paths and sizes are retained in /workspaces/kprog-raw/cxa-event48/completed-scratch-cleanup.json. Raw data and active inputs remain. The event continuation worktree was committed, saved and removed without starting an extra generation worker.
+
+- 2026-12-12T14:12:07.259722+00:00 cxa-review73: removed completed cxa-arg72 measurement.mir and frame.mir compiler products (121151539 bytes). MIR iteration caches, compressed captures, B objects, verdict logs and frame records remain; paths and sizes: kprog/results/verify-tasks/cxa-review73/cleanup.json.

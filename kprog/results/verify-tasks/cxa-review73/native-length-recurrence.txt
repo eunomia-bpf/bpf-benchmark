@@ -1,0 +1,25 @@
+     f44:	1a88b27c 	csel	w28, w19, w8, lt	// lt = tstop
+     f50:	531d7388 	lsl	w8, w28, #3
+     f68:	12001b8d 	and	w13, w28, #0x7f
+     f78:	4b1c018b 	sub	w11, w12, w28
+     f84:	2a3c03ed 	mvn	w13, w28
+     fb8:	7101ff9f 	cmp	w28, #0x7f
+    1098:	7100239f 	cmp	w28, #0x8
+    1154:	2a1c03e1 	mov	w1, w28
+    11e0:	54000100 	b.eq	1200 <generic_kprobe_process_filter+0x1200>  // b.none
+    11e4:	f941baa9 	ldr	x9, [x21, #880]
+    11e8:	9ac82528 	lsr	x8, x9, x8
+    11ec:	360000a8 	tbz	w8, #0, 1200 <generic_kprobe_process_filter+0x1200>
+    11f0:	d29ffdc0 	mov	x0, #0xffee                	// #65518
+    11f4:	f2b5b800 	movk	x0, #0xadc0, lsl #16
+    11f8:	f2c00160 	movk	x0, #0xb, lsl #32
+    11fc:	14000035 	b	12d0 <generic_kprobe_process_filter+0x12d0>
+    1200:	90000000 	adrp	x0, 0 <tg_mb_paths>
+    1204:	910323e1 	add	x1, sp, #0xc8
+    1208:	f9400000 	ldr	x0, [x0]
+    120c:	94000000 	bl	0 <bpf_map_lookup_elem>
+    1210:	b4008460 	cbz	x0, 229c <generic_kprobe_process_filter+0x229c>
+    1214:	9101c2a1 	add	x1, x21, #0x70
+    1218:	1400002d 	b	12cc <generic_kprobe_process_filter+0x12cc>
+    121c:	2a1c03e1 	mov	w1, w28
+    1220:	94000000 	bl	0 <bpf_probe_read_user>
