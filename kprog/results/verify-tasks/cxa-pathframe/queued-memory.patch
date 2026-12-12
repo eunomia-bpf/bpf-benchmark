@@ -1,0 +1,22 @@
+--- /workspaces/kprog-raw/cxa-argindex/observe.py
++++ /workspaces/kprog-raw/cxa-argindex/observe.py
+@@ -40,7 +40,7 @@
+         if not claim.get('claimed'):record('claim deferred',request=key);continue
+         inner=RAW/'inner';inner.mkdir(exist_ok=True);(inner/(key+'.json')).write_text(json.dumps(context['inner_shapes'])+'\n')
+         req=RAW/(row[2]+'.tsv');req.write_text('\t'.join(row)+'\n');out=RAW/('verdicts-'+row[2])
+-        env=dict(os.environ,REQ=str(req),INNER=str(inner),CPUS='8-9',VCPUS='2',MEM='16G')
++        env=dict(os.environ,REQ=str(req),INNER=str(inner),CPUS='8-9',VCPUS='2',MEM='32G')
+         record('first load',request=key,producer_commit=generation['source_commit'],kernel_release=Path('/workspaces/.agent-state/kprog-ck/build-arm64/include/config/kernel.release').read_text().strip())
+         with (RAW/(key+'.guest.log')).open('w') as log:
+             subprocess.run([str(ROOT/'kprog/verify/run_guest_arm64.sh'),'1',str(RAW/'gen'),str(out)],env=env,stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT,check=True)
+--- /workspaces/kprog-raw/cxa-ucmp-observe/observe.py
++++ /workspaces/kprog-raw/cxa-ucmp-observe/observe.py
+@@ -73,7 +73,7 @@
+             request = OUT / (row[2] + '.tsv')
+             request.write_text('\t'.join(row) + '\n')
+             output = OUT / ('verdicts-' + row[2])
+-            env = dict(os.environ, REQ=str(request), INNER=str(inner), CPUS='8-9', VCPUS='2', MEM='16G')
++            env = dict(os.environ, REQ=str(request), INNER=str(inner), CPUS='8-9', VCPUS='2', MEM='32G')
+             record(stage='first load', request=key,
+                    producer_commit=json.loads((directory / 'gen.json').read_text())['source_commit'],
+                    verification_source_commit=subprocess.check_output(['git', '-C', str(ROOT), 'rev-parse', 'HEAD'], text=True).strip(),

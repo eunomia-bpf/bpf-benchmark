@@ -1,0 +1,27 @@
+[ 6433.594198] Out of memory: Killed process 515 (verify-b) total-vm:554196kB, anon-rss:546684kB, file-rss:4kB, shmem-rss:0kB, UID:0 pgtables:1124kB oom_score_adj:0
+1 1
+verify-init job status 0
+[ 6457.115456] sysrq: Power Off
+[ 6457.120589] reboot: Power down
+[ 6457.120875] Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000007
+[ 6457.121195] CPU: 1 UID: 0 PID: 1 Comm: verify-init Tainted: G           OE       7.0.0-rc2+ #5 PREEMPTLAZY 
+[ 6457.121497] Tainted: [O]=OOT_MODULE, [E]=UNSIGNED_MODULE
+[ 6457.121651] Hardware name: linux,dummy-virt (DT)
+[ 6457.121809] Call trace:
+[ 6457.121921]  show_stack+0x20/0x38 (C)
+[ 6457.122115]  dump_stack_lvl+0xc8/0xf8
+[ 6457.122285]  dump_stack+0x18/0x28
+[ 6457.122447]  vpanic+0x48c/0x4f8
+[ 6457.122609]  panic+0x68/0x70
+[ 6457.122765]  do_exit+0x41c/0x428
+[ 6457.122927]  do_group_exit+0x3c/0xa0
+[ 6457.123096]  get_signal+0x9e8/0xa00
+[ 6457.123264]  arch_do_signal_or_restart+0x128/0x3f0
+[ 6457.123448]  exit_to_user_mode_loop+0x158/0x220
+[ 6457.123632]  el0_ia+0x160/0x1c0
+[ 6457.123793]  el0t_64_sync_handler+0xe0/0xe8
+[ 6457.123969]  el0t_64_sync+0x1b0/0x1b8
+[ 6457.124481] Kernel Offset: disabled
+[ 6457.124614] CPU features: 0x0000000,001e3005,1be32780,556676bf
+[ 6457.124885] Memory Limit: none
+[ 6457.125314] Rebooting in 30 seconds..
