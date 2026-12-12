@@ -865,3 +865,5 @@ Removed /var/tmp/kprog-tmp/xframe69/reused.mir (199127732 bytes) and layout.mir 
 - 2026-12-12T21:17:54.743273+00:00 cxa-argindex: removed completed unit compiler products and the rendered source product under /var/tmp/kprog-tmp/cxa-argindex. Exact inventory: kprog/results/verify-tasks/cxa-argindex/scratch-cleanup.json. Verification stdout and source associations remain persistent; active generation scratch remains in use.
 
 - 2026-12-12T21:38:48.916595+00:00 cxa-argindex: removed completed generation and frame-measurement products under /var/tmp/kprog-tmp/cxa-argindex after preserving before/ordered MIR in /workspaces/kprog-raw/cxa-argindex/compiler-captures. Exact inventory: kprog/results/verify-tasks/cxa-argindex/scratch-cleanup-final.json. Compiler and verification logs remain persistent.
+
+- 2026-12-12T22:13:09.579457+00:00 cxa-tailinterval: removed 68 completed compiler products (77,854,438 bytes) under /var/tmp/kprog-tmp/cxa-tailinterval after preserving compressed compiler captures and logs in /workspaces/kprog-raw/cxa-tailinterval/. Inventory: kprog/results/verify-tasks/cxa-tailinterval/scratch-cleanup.json. Saved and removed the task worktree.
