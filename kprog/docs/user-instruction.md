@@ -544,3 +544,7 @@ Performance stays frozen; the x86 performance version stays d29537538491.
 ## 2026-12-11 — AArch64 continuation (recorded during restart recovery)
 
 > Continue fixing the remaining AArch64 BPF static-verification rejections in priority order (highest twin multiplier first). Check `git -C /workspaces/repository log -n 5 --oneline`, active worktrees (`git -C /workspaces/repository worktree list`), and current AArch64 counts in `/workspaces/kprog-raw/coordinator/vindex.tsv`. Land verified gains cleanly via `wt.sh land`, harvest twins into `vindex.tsv`, clean `/var/tmp/kprog-tmp/` scratch, keep `workers=1`, and keep pushing toward 100% of verifiable AArch64 programs.
+
+### 2026-12-12 — AArch64 verification continuation
+
+> Continue fixing the remaining AArch64 BPF static-verification rejections in priority order (highest twin multiplier first). Check `git -C /workspaces/repository log -n 5 --oneline`, active worktrees (`git -C /workspaces/repository worktree list`), and current AArch64 counts in `/workspaces/kprog-raw/coordinator/vindex.tsv`. Land verified gains cleanly via `wt.sh land`, harvest twins into `vindex.tsv`, clean `/var/tmp/kprog-tmp/` scratch, keep `workers=1`, and keep pushing toward 100% of verifiable AArch64 programs.

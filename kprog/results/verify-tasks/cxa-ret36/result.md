@@ -1,0 +1,13 @@
+# AArch64 two-latch return-event loop
+
+2026-12-12. The latest retained generic_retkprobe_event B is refused as an apparent infinite loop at B28920 after 14249212 processed instructions, stack 448. BTF source lines map that point to P0xbac, a native load of the path-copy cursor. The enclosing native loop increments W29 through two latches, P0xa34 and P0xc98, with a bound of 2048. Its known helper calls and memset preserve this AAPCS64 callee-saved register.
+
+Candidate ca1701127d extends the existing counted-region lowering. It finds every return to the header, proves exactly one native increment along each returning route and keeps each original ADD/CMP and early exit. Known calls remain in the iterator scope. Other entries, unknown calls, clobbered counters and paths with zero or multiple increments retain the native loop. Nested copy regions are selected only in the BPF preprocessor arm; the complete native alternative is preserved. This follows kprog/docs/design.md without a new runtime check or refusal.
+
+All 38 verification unit tests pass. Rendered C execution matches native instruction execution for both latch paths and early exits at bounds 1, 4 and 2048, comparing complete final register state, traces, helper-call ordering and comparison operands. The actual native plan now contains the 2048-round outer iterator and the two qword-copy iterators at P0xc54 and P0xe48. These are static plan observations, with stock acceptance pending.
+
+The named representative post-fSeJSO has two exact twins. Driver PID 167446 queues one generation worker after the higher-multiplier argument and process-event generations. It uses ARCH=arm64, the required ARM64 KERNEL_BTF and /workspaces/kprog-raw/cxa-ret36 for guest-visible artifacts. Scratch is /var/tmp/kprog-tmp/cxa-ret36. The continuation measures frames, claims new B/context keys, records one stock load, lands accepted gains through wt.sh and harvests twins. The worktree TTL is recorded in ttl-state.json; a saved source requires a fresh continuation if generation cannot start before expiry.
+
+Removed 3139176 bytes of temporary decompressed B and native proof objects after analysis; exact paths are in completed-analysis-cleanup.json and kprog/docs/cleanup-log.md. Original compressed objects, logs, BTF source observations and native disassembly remain persistent. The completed preceding loop worktree was saved and removed after its copy load-error; its source is retained in the saved commits and patches.
+
+Counts remain 277/326 verifiable, 277/349 total. The retained kernel is 7.0.0-rc2+; Linux 6.19.6 verification remains unperformed. No paper, loader or benchmark setting changed.

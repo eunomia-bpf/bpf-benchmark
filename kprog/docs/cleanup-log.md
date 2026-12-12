@@ -831,3 +831,7 @@ Removed /var/tmp/kprog-tmp/xframe69/reused.mir (199127732 bytes) and layout.mir 
 2026-12-11T23:50:28.605543+00:00 — cxa-retevent32: removed 40208220 bytes of completed cxa-copy23 cached MIR after checking persistent gzip captures against input SHA-256. The current guest reads B under /workspaces; the empty scratch root remains for its controller. Exact files and captures: kprog/results/verify-tasks/cxa-retevent32/copy-cleanup.json. Raw B, source patches and checker logs remain.
 
 2026-12-12 cxa-event35: removed 550912926 bytes of completed compiler intermediates and installed test dependencies under /var/tmp/kprog-tmp/cxa-cpp26 after its 632-byte frame / 640-byte rounded-chain measurement finished. Exact paths are retained in /workspaces/kprog-raw/cxa-event35/completed-cpp26-cleanup.json; B, logs, measurements and compressed MIR evidence remain on persistent storage.
+
+2026-12-12 cxa-arg37: the preceding cxa-arg34 finish record removed 531065830 bytes of completed compiler scratch under /var/tmp/kprog-tmp/cxa-arg34. Exact paths are retained in /workspaces/kprog-raw/cxa-arg34/completed-scratch-cleanup.json; compressed MIR, B, counters, accepted-control output and refusal logs remain persistent.
+
+2026-12-12 cxa-ret36: removed 3139176 bytes of temporary decompressed B and native proof objects after source-line and loop-plan analysis. Exact paths are in /workspaces/kprog-raw/cxa-ret36/completed-analysis-cleanup.json. Original compressed objects and logs remain in /workspaces/kprog-raw/amemset2/gen and its verdict directory.
