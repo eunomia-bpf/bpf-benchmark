@@ -1,0 +1,13 @@
+# ARM64 shared-capture frame fit
+
+2026-12-12. Retained acceptance remains 277/349 total, or 277/326 verifiable. No new checker observation completed in this continuation, and no production gain was landed or harvested.
+
+Candidate 91a87087ab shares a saved word only among scalar fields derived from that exact source-read site. Candidate 90ae0860a5 keeps distinct read sites independent. Candidate 8b8e48a59a includes inserted capture stores and reconstructed reloads in private-frame lifetime allocation. These follow kprog/docs/design.md, Safety Transfer, preserving the exact captured values and instruction order without new runtime checks or refusals. All 165 verification unit tests pass. Cached-input diagnostics move from 568 bytes to 520 bytes with shared captures, then to 512 bytes with capture lifetime coloring; the final rounded frame is 512 bytes. Frame sizes are compiler diagnostics, not acceptance results.
+
+Serial fresh generation started for post-7Jk1zZ with ARCH=arm64, KERNEL_BTF=/workspaces/.agent-state/kprog-ck/build-arm64/vmlinux, workers=1 and the per-generation 6 GiB limit. Controller PID 254711 runs /workspaces/kprog-raw/cxa-arg57/continue-coloring.py. It records generation.log, gen/*/gen.json, frames.json, verification.json and loads-complete.json under that raw directory. Before a first load it uses the verdict-index claim protocol; guest loading has one worker, closed stdin and a separate memory limit. A named acceptance proceeds to wt.sh landing and exact-twin association. The worktree TTL process preserves and removes source at 10:31:55Z if it has not landed.
+
+The available ARM64 kernel is 7.0.0-rc2+. Linux 6.19.6 verification remains unperformed. Existing accepted controls keep their retained observations; changed-source control generation and loading have not completed. The paper, native loader, kernel, frozen workload and x86-only paths have no edits in this continuation.
+
+Removed 363151905 bytes of completed MIR measurement products, with paths and sizes in scratch-cleanup.json and the persistent raw cleanup record. Warm allocation inputs and every raw observation remain. Cleanup record commit: f41678bdc0.
+
+Next consume continuation.json and the fresh generation/first-load outputs. Land and harvest any named acceptance, then generate post-JJoagQ for the two return-filter twins and check the requested controls. The earlier process-filter family still lacks a stability invariant between separate mutable-map reads across a helper; no interval assumption was substituted. Keep progressing through remaining named rejections and retain every genuine semantic refusal.
