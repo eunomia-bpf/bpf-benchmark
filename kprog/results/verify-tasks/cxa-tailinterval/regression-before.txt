@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "<stdin>", line 8, in <module>
+  File "/var/tmp/kprog-worktrees/kprog-cxa-tailinterval/kprog/verify/test_arm64_pair_scan.py", line 47, in test_equality_uses_the_same_bounded_iterator_and_keeps_native_cmp
+    assert ('branch', 7, 'if (__a64_path_iter == 31) goto arm64_l_54;') in plan
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+The interval-link regression detects the preceding lowering at d5cce029f0.

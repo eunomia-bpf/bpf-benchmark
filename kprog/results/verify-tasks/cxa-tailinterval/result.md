@@ -1,0 +1,11 @@
+# AArch64 pair-scan interval continuation
+
+The preserved candidate b8ca86492726a2002ba42f900b88e0ddedd925c3 expresses the pair-scan equality exit through its even iterator induction while preserving native CMP flags, byte-read order and exit registers. Its production commit cites kprog/docs/design.md, Safety Transfer. All 183 verification unit tests pass; the interval-link regression fails on the preceding representation.
+
+The first B for trace_ret_vfs_writev_tail post-xKDiTz is generating serially from that committed worktree with ARCH=arm64, the retained ARM64 KERNEL_BTF and workers=1. The completion procedure generates the requested accepted control post-1DUesK serially afterward, compares it with the retained accepted B, measures the candidate frame, preserves compressed compiler evidence, saves and removes the worktree, and cleans completed scratch. Persistent output is /workspaces/kprog-raw/cxa-tailinterval/. Process identities are in progress.json; completion is recorded in completion.json under that raw directory.
+
+The existing serial guest continues process-event post-3JT6pR. The prepared first observations now prioritize process-filter and execve_send before the argument family; pair-scan follows through the same continuation. Zero additional guests were started. The five ready cxa-argindex candidates retain their recorded frames and await first observations. The shared index still contains 277 accepted requests among the supplied 349 requests. The supplied baseline is 326 verifiable requests; the current request manifest has 325 nonempty entry fields, recorded separately without changing its rows.
+
+Linux 6.19.6 validation remains unperformed. The local ARM64 kernel reports 7.0.0-rc2+. The read-only relay inspection remains pending, and direct spark1 resolution returned “Name or service not known”. No remote generation, guest or B load was started.
+
+Next consume completion.json, the candidate frame, accepted-control.json and the serial observations. Commit completed generation metadata, observe each new B once through the shared claim protocol, land named gains through wt.sh, and associate exact twins after landing. The compiler source remains preserved with its producer commit while checker results are pending.
