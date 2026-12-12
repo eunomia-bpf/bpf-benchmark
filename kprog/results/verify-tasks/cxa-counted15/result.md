@@ -1,0 +1,11 @@
+Candidate b3ff0c9d6a adds faithful AArch64 numeric-iterator representations for source-masked qword copies and fixed W-register countdowns, plus the existing numeric projection for map-value ADDS. Production changes follow kprog/docs/design.md. Its two target B artifacts were generated with ARCH=arm64 and the retained ARM64 KERNEL_BTF, one worker. Two controls were generated separately with one worker. All 33 verification unit tests pass, including exhaustive byte lengths, overlapping copies, final registers/flags, and countdown terminal states.
+
+The candidate matches two qword loops in post-Z9ztjU and four qword loops plus four countdowns in post-5sOQk2. Countdown bounds include 100000 and 1024 iterations. Every native load, store, early exit, arithmetic operation and final comparison is retained.
+
+Serial observation is queued behind the existing controller 299100. The new controller is 325296, script /workspaces/kprog-raw/cxa-counted15/load.py, log /workspaces/kprog-raw/cxa-counted15/load-serial.log. It uses the recorded amapadds2 inner-map shapes, checks retained verdicts before loading, and runs run_guest_arm64.sh with one worker and closed stdin. Outputs are /workspaces/kprog-raw/cxa-counted15/verdicts-linux-7.0-rc2/. No new accepted verdict is claimed in this receipt.
+
+The retained ARM64 Image and kernel.release both identify 7.0.0-rc2+. The requested Linux 6.19.6 observation remains unperformed. The shared index currently records 277 accepted of 326 verifiable requests, 349 total. The original request table has 24 empty entries, one of which (Cilium post-m1Ugyx) has a retained acceptance and belongs in the verifiable count.
+
+The preceding argument-family candidates in cxa-arg72 already have 512-byte frames. Both serial observations ended with exit status -9; their guest logs record an out-of-memory kill of verify-b. These are load-error observations, with no new checker verdict. Preserve their objects and logs for a continuation.
+
+Next: collect the serial observations, land named gains through wt.sh land, and associate exact native-object, metadata and load-context twins in vindex.tsv. If the candidate worktree has been saved and dropped, its production commit and saved patch remain available; recreate through wt.sh before landing. No paper, benchmark configuration, checker implementation or x86-only source changed.
