@@ -1,0 +1,134 @@
+{
+  "request": "arm64_qemu_corpus_19700101_000003_665543-post-Z9ztjU",
+  "app": "tetragon",
+  "prog_type": 5,
+  "maps": [
+    {
+      "name": "CONFIG_ITER_NUM",
+      "map_type": 2,
+      "key_size": 4,
+      "value_size": 3,
+      "max_entries": 1,
+      "map_flags": 1152,
+      "value_offset": 0
+    },
+    {
+      "name": "PARENTS_MAP_ENABLED",
+      "map_type": 2,
+      "key_size": 4,
+      "value_size": 3,
+      "max_entries": 1,
+      "map_flags": 1152,
+      "value_offset": 1
+    },
+    {
+      "name": "buffer_heap_map",
+      "map_type": 6,
+      "key_size": 4,
+      "value_size": 4352,
+      "max_entries": 1,
+      "map_flags": 0,
+      "value_offset": null
+    },
+    {
+      "name": "execve_map",
+      "map_type": 1,
+      "key_size": 4,
+      "value_size": 896,
+      "max_entries": 32768,
+      "map_flags": 0,
+      "value_offset": null
+    },
+    {
+      "name": "execve_msg_heap_map",
+      "map_type": 6,
+      "key_size": 4,
+      "value_size": 6224,
+      "max_entries": 1,
+      "map_flags": 0,
+      "value_offset": null
+    },
+    {
+      "name": "tcpmon_map",
+      "map_type": 4,
+      "key_size": 4,
+      "value_size": 4,
+      "max_entries": 4,
+      "map_flags": 0,
+      "value_offset": null
+    },
+    {
+      "name": "tg_binary_heap",
+      "map_type": 6,
+      "key_size": 4,
+      "value_size": 792,
+      "max_entries": 1,
+      "map_flags": 0,
+      "value_offset": null
+    },
+    {
+      "name": "tg_conf_map",
+      "map_type": 2,
+      "key_size": 4,
+      "value_size": 48,
+      "max_entries": 1,
+      "map_flags": 0,
+      "value_offset": null
+    },
+    {
+      "name": "tg_errmetrics_map",
+      "map_type": 10,
+      "key_size": 12,
+      "value_size": 4,
+      "max_entries": 1024,
+      "map_flags": 0,
+      "value_offset": null
+    },
+    {
+      "name": "tg_mbset_map",
+      "map_type": 1,
+      "key_size": 256,
+      "value_size": 8,
+      "max_entries": 1024,
+      "map_flags": 0,
+      "value_offset": null
+    },
+    {
+      "name": "tg_parents_bin",
+      "map_type": 9,
+      "key_size": 4,
+      "value_size": 792,
+      "max_entries": 1,
+      "map_flags": 0,
+      "value_offset": null
+    },
+    {
+      "name": "tg_rb_events",
+      "map_type": 27,
+      "key_size": 0,
+      "value_size": 0,
+      "max_entries": 262144,
+      "map_flags": 0,
+      "value_offset": null
+    },
+    {
+      "name": "tg_stats_map",
+      "map_type": 6,
+      "key_size": 4,
+      "value_size": 14336,
+      "max_entries": 1,
+      "map_flags": 0,
+      "value_offset": null
+    }
+  ],
+  "globals": {
+    "CONFIG_ITER_NUM": "01",
+    "ENV_VARS_ENABLED": "00",
+    "PARENTS_MAP_ENABLED": "00"
+  },
+  "inner_shapes": {},
+  "expected_attach_type": 0,
+  "attach_btf_id": 0,
+  "simulator_program": "trusted_arm64_arm64_sim_xdp",
+  "verify_b_sha256": "3f6f5697d60044a7aeefc7112d588ad3683fb0194050c7e54616c12ef18c7b8c"
+}
