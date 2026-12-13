@@ -10179,6 +10179,47 @@ class X86CallReturnShaping:
                 lines.append(indent + f'    X86_SIM_L_SET_LOGIC_FLAGS(__kf_value, X86_WIDTH_{width});')
             lines.append(indent + '} while (0);')
             return
+        if (insn.kernel_function is None and insn.mnemonic == "mov"
+                and insn.reloc_type == "R_X86_64_PC32" and insn.reloc_symbol
+                and not self.isa.is_helper_symbol(insn.reloc_symbol)
+                and len(insn.operands) == 2 and self.isa.is_mem(insn.operands[0])
+                and (self.isa.is_int(insn.operands[1]) or
+                     (self.isa.reg_info(insn.operands[1]) and not self.isa.reg_info(insn.operands[1])[2]))):
+            # A RIP-relative store writes the relocated native data object.
+            # Native-link embeds that object in P's image, so the store targets
+            # the same read-only bytes that the PC32 loads read.
+            rhs = self.isa.reg_info(insn.operands[1])
+            width = self.isa.operand_width(insn.operands[0], rhs[1] if rhs else 64)
+            address = self.isa.relocated_data_address(insn, rodata_idents or {})
+            value = f'X86_SIM_L_READ_REG({rhs[0]})' if rhs else self.isa.c_u64(self.isa.parse_int(insn.operands[1]))
+            size = {8: 'u8', 16: 'u16', 32: 'u32', 64: 'u64'}[width]
+            lines.extend([f"{indent}/* 0x{insn.addr:x}: {self.isa.c_comment(insn.raw)} */",
+                indent + f'asm volatile("*({size} *)(%0 + 0) = %1" :: "r"((__u64)({address})), "r"((__u64)({value})) : "memory");'])
+            return
+        if (insn.kernel_function is None and insn.mnemonic in {"cmp", "test"}
+                and insn.reloc_type == "R_X86_64_PC32" and insn.reloc_symbol
+                and not self.isa.is_helper_symbol(insn.reloc_symbol)
+                and len(insn.operands) == 2 and self.isa.is_mem(insn.operands[0])
+                and (self.isa.is_int(insn.operands[1]) or self.isa.reg_info(insn.operands[1]))):
+            # A RIP-relative data operand reads the relocated address, as the
+            # PC32 MOV_LOAD form does; flags follow the memory CMP/TEST step.
+            rhs = self.isa.reg_info(insn.operands[1])
+            width = self.isa.operand_width(insn.operands[0], rhs[1] if rhs else 64)
+            address = self.isa.relocated_data_address(insn, rodata_idents or {})
+            right = f'X86_SIM_L_READ_REG({rhs[0]})' if rhs else self.isa.c_u64(self.isa.parse_int(insn.operands[1]))
+            operator = '-' if insn.mnemonic == 'cmp' else '&'
+            lines.extend([f"{indent}/* 0x{insn.addr:x}: {self.isa.c_comment(insn.raw)} */",
+                indent + 'do {',
+                indent + f'    __u64 __rip_left = X86_SIM_L_READ_MEM_VALUE(X86_REG_NONE, {self.isa.mem_aux(insn.operands[0])}, {address}, X86_WIDTH_{width}, 0);',
+                indent + f'    __u64 __rip_right = x86_apply_width({right}, X86_WIDTH_{width});',
+                indent + f'    __u64 __rip_value = x86_apply_width(__rip_left {operator} __rip_right, X86_WIDTH_{width});'])
+            if insn.mnemonic == 'cmp':
+                lines.extend([indent + f'    X86_SIM_L_SET_SUB_FLAGS(__rip_left, __rip_right, __rip_value, X86_WIDTH_{width});',
+                    indent + f'    __x86_of = __x86_sf ^ ((__s64)x86_sign_extend(__rip_left, X86_WIDTH_{width}) < (__s64)x86_sign_extend(__rip_right, X86_WIDTH_{width}));'])
+            else:
+                lines.append(indent + f'    X86_SIM_L_SET_LOGIC_FLAGS(__rip_value, X86_WIDTH_{width});')
+            lines.append(indent + '} while (0);')
+            return
         if insn.mnemonic == "mul":
             source = self.isa.reg_info(insn.operands[0]) if len(insn.operands) == 1 else None
             if source is None or source[1] != 64:

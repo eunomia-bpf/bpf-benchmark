@@ -703,6 +703,9 @@ def encode(insn: NativeInsn, rodata_idents: dict[str, str]) -> EncodedInsn:
                        flags=WIDTH_CONST[operand_width(src, dst_reg[1])],
                        aux=mem_aux(src),
                        imm=c_u64(mem_disp(src)))
+        if is_mem(dst) and insn.reloc_type == "R_X86_64_PC32":
+            # The store forms carry a 32-bit displacement, not a relocated address.
+            raise ValueError(f"unresolved PC-relative data store: {insn.raw}")
         if is_mem(dst) and is_int(src):
             imm32 = parse_int(src) & 0xffffffff
             disp32 = mem_disp(dst) & 0xffffffff
