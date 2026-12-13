@@ -1,0 +1,7 @@
+Preserve AArch64 joined unsigned comparison bounds
+
+Per kprog/docs/design.md, Safety Transfer: B's observable memory accesses and control flow must match P's corresponding behavior one for one.
+
+Recover the preserved AArch64 frame and counted-loop prerequisites from d5cce029f0. Express joined unsigned W comparison edges directly on the architectural operand, alongside the unchanged NZCV calculation. The comparison preserves upper X bits and introduces no runtime guard or refusal.
+
+Verification: 179 unit tests pass. Boundary and randomized tests cover unsigned branch decisions, NZCV and retained upper X bits. Per-program observations are recorded separately.

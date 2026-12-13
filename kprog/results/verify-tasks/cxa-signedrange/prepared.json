@@ -1,0 +1,40 @@
+[
+  {
+    "request": "arm64_qemu_corpus_19700101_000003_665543-post-5sOQk2",
+    "seconds": 52.5,
+    "frames": {
+      "frames": [
+        {
+          "function": "trusted_arm64_arm64_sim_xdp",
+          "instructions": 10768,
+          "direct_extent": 248,
+          "rounded_direct_extent": 256
+        }
+      ],
+      "combined_bytes": 256,
+      "method": "sum of all emitted function frame extents"
+    },
+    "retained_match": false,
+    "verdict": null,
+    "comparison": "different: canonical B digest"
+  },
+  {
+    "request": "arm64_qemu_corpus_19700101_000002_713901-post-1DUesK",
+    "seconds": 0.5,
+    "frames": {
+      "frames": [
+        {
+          "function": "trusted_arm64_arm64_sim_xdp",
+          "instructions": 2,
+          "direct_extent": 0,
+          "rounded_direct_extent": 0
+        }
+      ],
+      "combined_bytes": 0,
+      "method": "sum of all emitted function frame extents"
+    },
+    "retained_match": true,
+    "verdict": "accepted",
+    "comparison": "same e6a86cee8a5713ff84abe1997d176c50c137e01304388c52e2ccd54eb052a862"
+  }
+]

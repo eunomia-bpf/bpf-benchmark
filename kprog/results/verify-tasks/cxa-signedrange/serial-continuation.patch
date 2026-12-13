@@ -1,0 +1,12 @@
+--- /workspaces/kprog-raw/cxa-tailinterval/observe.py
++++ /workspaces/kprog-raw/cxa-tailinterval/observe.py
+@@ -4,4 +4,8 @@
+ spec=importlib.util.spec_from_file_location('pair_scan_observation','/workspaces/kprog-raw/cxa-argindex/observe.py')
+ source=importlib.util.module_from_spec(spec);spec.loader.exec_module(source)
+ source.RAW=Path('/workspaces/kprog-raw/cxa-tailinterval');source.TASK='cxa-tailinterval'
+-if __name__=='__main__':source.main()
++if __name__=='__main__':
++    # Continue the serial sequence with the prepared unsigned comparison.
++    import runpy
++    runpy.run_path('/workspaces/kprog-raw/cxa-signedrange/observe.py',run_name='__main__')
++    source.main()
