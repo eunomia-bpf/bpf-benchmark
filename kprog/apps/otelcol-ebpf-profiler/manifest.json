@@ -1,0 +1,225 @@
+{
+  "id": "otelcol-ebpf-profiler",
+  "name": "OpenTelemetry eBPF Profiler",
+  "corpus_app": "otelcol-ebpf-profiler/profiling",
+  "upstream_repo": "vendor/repos/opentelemetry-ebpf-profiler",
+  "upstream_commit": "2689a43",
+  "native_source_dir": "vendor/bpf/otel",
+  "native_source_count": 34,
+  "native_make_target": "native-otel",
+  "shared_support_files": [
+    "vendor/bpf/Makefile",
+    "vendor/bpf/native_compat.h",
+    "vendor/bpf/native-helpers.h",
+    "vendor/bpf/core-compat.h",
+    "vendor/bpf/core-answers.py",
+    "vendor/bpf/write_native_manifest.py",
+    "vendor/bpf/merge-text.ld"
+  ],
+  "staged_manifests": {
+    "x86": {
+      "path": "vendor/build/native-bpf/x86/stage/otelcol-ebpf-profiler/manifest.json",
+      "entries": 26,
+      "sha256": "424f1992d9f053d884ea7b16ec1738dc8667d6c6b56ccc8b16941d9b6be99488"
+    },
+    "arm64": {
+      "path": "vendor/build/native-bpf/arm64/stage/otelcol-ebpf-profiler/manifest.json",
+      "entries": 26,
+      "sha256": "424f1992d9f053d884ea7b16ec1738dc8667d6c6b56ccc8b16941d9b6be99488"
+    }
+  },
+  "verification": {
+    "x86_64": {
+      "accepted": 13,
+      "recorded": 14
+    },
+    "arm64": {
+      "accepted": 6,
+      "recorded": 6
+    }
+  },
+  "frozen_baselines": {
+    "x86_64_ratio": 1.026,
+    "arm64_ratio": 1.183
+  },
+  "commands": {
+    "build_x86": "make -C vendor/bpf ARCH=x86 VMLINUX_BTF=/workspaces/.agent-state/kprog-ck/build-x86/vmlinux native-otel",
+    "build_arm64": "make -C vendor/bpf ARCH=arm64 VMLINUX_BTF=/workspaces/.agent-state/kprog-ck/build-arm64/vmlinux native-otel",
+    "check_x86": "make -f kprog/perf/one-image/Makefile corpus APPS=otelcol-ebpf-profiler/profiling SAMPLES=1 WORKLOAD_DURATION=10 BPFREJIT_CORPUS_BPF_STATS=1",
+    "timing_x86": "make -f kprog/perf/one-image/Makefile corpus APPS=otelcol-ebpf-profiler/profiling SAMPLES=3 WORKLOAD_DURATION=180 BPFREJIT_CORPUS_BPF_STATS=0",
+    "check_arm64_qemu": "make -f kprog/perf/one-image-arm64/Makefile corpus APPS=otelcol-ebpf-profiler/profiling SAMPLES=1 WORKLOAD_DURATION=10 BPFREJIT_CORPUS_BPF_STATS=1",
+    "timing_arm64_spark": "docker run --rm --cpuset-cpus 15-19 --device /dev/kvm -v /home/yunwei37/kprog-arm64:/home/yunwei37/kprog-arm64 -e ORDER='otelcol-ebpf-profiler/profiling' kprog-qemu-arm64:24.04 bash /home/yunwei37/kprog-arm64/spark-rotate.sh"
+  },
+  "source_files": [
+    {
+      "path": "vendor/bpf/otel/support/ebpf/.clang-format",
+      "sha256": "7a494977e6dc772bb492cb36fe3f99aeea20431921a682ee661fab560427cfa5",
+      "bytes": 516
+    },
+    {
+      "path": "vendor/bpf/otel/support/ebpf/.gitignore",
+      "sha256": "f75b02fa4e82ae60ae25d10f417dce3af4afd92b5356f57da516a1f206c28caa",
+      "bytes": 22
+    },
+    {
+      "path": "vendor/bpf/otel/support/ebpf/LICENSE",
+      "sha256": "0d5bf346df9e635a29dcdddf832dc5b002ca6cdc1c5c9c6c567d2a61bb0c5c15",
+      "bytes": 18012
+    },
+    {
+      "path": "vendor/bpf/otel/support/ebpf/Makefile",
+      "sha256": "b1e250a779e95677ce26a8ffcb4bfde83432227f71fabd4a07997c15e9c55fc6",
+      "bytes": 2269
+    },
+    {
+      "path": "vendor/bpf/otel/support/ebpf/bloat-o-meter",
+      "sha256": "10066c0942bcdd33945024a0790aee7b720d58de988d1e6ca4030ce3694c5cbb",
+      "bytes": 3607
+    },
+    {
+      "path": "vendor/bpf/otel/support/ebpf/bpfdefs.h",
+      "sha256": "a9f70eef1216b685ffca92267dec09a9d5fc38dd09ef36b9769628657e84e220",
+      "bytes": 9216
+    },
+    {
+      "path": "vendor/bpf/otel/support/ebpf/custom_trace.ebpf.c",
+      "sha256": "ba343402182790a0f07c0c2172a2ac18de106b5942c8ef5a848c3ffa8cbb3133",
+      "bytes": 1655
+    },
+    {
+      "path": "vendor/bpf/otel/support/ebpf/dotnet_tracer.ebpf.c",
+      "sha256": "5626ba9ac1f37d21d19efb7b1d8a632adee4742ba7e517e5ba335de60a57b964",
+      "bytes": 12402
+    },
+    {
+      "path": "vendor/bpf/otel/support/ebpf/errors.h",
+      "sha256": "900072dc94ec0ded7d0685159fae050eead732f9e9709474ab37dff1b243415d",
+      "bytes": 5712
+    },
+    {
+      "path": "vendor/bpf/otel/support/ebpf/extmaps.h",
+      "sha256": "1750b0c33b5fa450652ee4397db8d0ede5bd60a4b986a02c054c1bfb791ef5ad",
+      "bytes": 2462
+    },
+    {
+      "path": "vendor/bpf/otel/support/ebpf/frametypes.h",
+      "sha256": "d26e84f1e6209cc0a73376a26ad1e22739db55848d7936d729cd9a3c66e4b14b",
+      "bytes": 1613
+    },
+    {
+      "path": "vendor/bpf/otel/support/ebpf/go_labels.ebpf.c",
+      "sha256": "6789f6ba9c89b1a85a8967e2822ffc954c363a8382329e636fef02eee4a9c5a3",
+      "bytes": 6870
+    },
+    {
+      "path": "vendor/bpf/otel/support/ebpf/hotspot_tracer.ebpf.c",
+      "sha256": "00a502aed7b3cc551df739362e74dc0f6dd696eb77e2902302cfa3f5c3d943c8",
+      "bytes": 36074
+    },
+    {
+      "path": "vendor/bpf/otel/support/ebpf/interpreter_dispatcher.ebpf.c",
+      "sha256": "1da8bc07d792b7f29c4a8b31d462fe21d93bc9601d79b69300c53cfc5af86152",
+      "bytes": 11421
+    },
+    {
+      "path": "vendor/bpf/otel/support/ebpf/kernel.h",
+      "sha256": "d84a78ec6b92dc0bd387dec0d7244afe69ca9abdfc3b9290a9650413e929619c",
+      "bytes": 16856
+    },
+    {
+      "path": "vendor/bpf/otel/support/ebpf/native_stack_trace.ebpf.c",
+      "sha256": "31b833fa4ef6ba30450e2201f79d786b6d378889de959af2dee10b55162921e5",
+      "bytes": 25764
+    },
+    {
+      "path": "vendor/bpf/otel/support/ebpf/off_cpu.ebpf.c",
+      "sha256": "ac50a3eb321b23cfe9cf551ca15ee2bed5314efca8bc5792a8a26a1f7399ed5b",
+      "bytes": 2535
+    },
+    {
+      "path": "vendor/bpf/otel/support/ebpf/perl_tracer.ebpf.c",
+      "sha256": "fac11aed6237538ec85a78aab2534230695fa944e389a43730e3c2318e2fe696",
+      "bytes": 15972
+    },
+    {
+      "path": "vendor/bpf/otel/support/ebpf/php_tracer.ebpf.c",
+      "sha256": "4ee663e7f21417852b01bbd6df5dfe9e3b00380a4ec621ad6252ec6378b7b2b2",
+      "bytes": 9550
+    },
+    {
+      "path": "vendor/bpf/otel/support/ebpf/print_instruction_count.sh",
+      "sha256": "81aec0d1d2c4b082abe8551a71ce4677d44174c1b46dab1619307c14a24cf991",
+      "bytes": 582
+    },
+    {
+      "path": "vendor/bpf/otel/support/ebpf/python_tracer.ebpf.c",
+      "sha256": "e258dbb94c28b751d113929e0d923bac2d7cc3bfba462fa8bc9b1fd7d8cf594b",
+      "bytes": 11708
+    },
+    {
+      "path": "vendor/bpf/otel/support/ebpf/ruby_tracer.ebpf.c",
+      "sha256": "f3f69d90179da916713e25a4860b0b3eb7b969bcaa20d15d4356ce075f304555",
+      "bytes": 12058
+    },
+    {
+      "path": "vendor/bpf/otel/support/ebpf/sched_monitor.ebpf.c",
+      "sha256": "50a83b6b676001faa71e304a655c85b5bd4ac67ba9d48bd0a177c9419f1d07fc",
+      "bytes": 1628
+    },
+    {
+      "path": "vendor/bpf/otel/support/ebpf/stackdeltatypes.h",
+      "sha256": "c7b507103aa8da1cabf140f0e090f2e57ca4a5ae8276eed25e63a052b34ddb13",
+      "bytes": 1772
+    },
+    {
+      "path": "vendor/bpf/otel/support/ebpf/system_config.ebpf.c",
+      "sha256": "0761fb98a40ba61329b41485650923aa312967c976b6e3a920fe5df29c146655",
+      "bytes": 2628
+    },
+    {
+      "path": "vendor/bpf/otel/support/ebpf/tracemgmt.h",
+      "sha256": "5db32bae74413904c7474c598981a45f7a9a11980ce393ac801f855e731706d9",
+      "bytes": 29849
+    },
+    {
+      "path": "vendor/bpf/otel/support/ebpf/tsd.h",
+      "sha256": "85fdc10f10b8dfea71812b8a49163155950716b26990ce5bc6e151dc0f915152",
+      "bytes": 1845
+    },
+    {
+      "path": "vendor/bpf/otel/support/ebpf/types.h",
+      "sha256": "6a39f6fb9571cccf7a97275f14a4c506d1a32c0865c398eaa90976a8baf3470f",
+      "bytes": 32810
+    },
+    {
+      "path": "vendor/bpf/otel/support/ebpf/uprobe.ebpf.c",
+      "sha256": "da6e72e340d4681b138385da7bc3034dac344a6431a746ebf8a18a2d4e1d35b8",
+      "bytes": 450
+    },
+    {
+      "path": "vendor/bpf/otel/support/ebpf/v8_tracer.ebpf.c",
+      "sha256": "442b4bc0e69f50a931c3c625ca07794f391560fa3c829a2b303855d329b4ab2b",
+      "bytes": 13023
+    },
+    {
+      "path": "vendor/bpf/otel/support/ebpf/v8_tracer.h",
+      "sha256": "8507fb30a67d1d6853b32f8ee671e71cc78077bf3341f21a1a833622920936a4",
+      "bytes": 1554
+    },
+    {
+      "path": "vendor/bpf/otel/tools/errors-codegen/bpf.h.template",
+      "sha256": "caac3bf47ee87af6161466306fd63eaf9f0e47256792f9edd61c7349d33c8f51",
+      "bytes": 343
+    },
+    {
+      "path": "vendor/bpf/otel/tools/errors-codegen/errors.json",
+      "sha256": "f79c285a2d55fef24e9de0f460e0862c595920ddf80e74ee8638f302b2cf7b62",
+      "bytes": 7724
+    },
+    {
+      "path": "vendor/bpf/otel/tools/errors-codegen/main.go",
+      "sha256": "c59366373416e872a91ae2b80f1f13b91b4d38e3381fa37c8051e2c77fb7bbdd",
+      "bytes": 2692
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "id": "katran",
+  "name": "Katran",
+  "corpus_app": "katran",
+  "upstream_repo": "vendor/repos/katran",
+  "upstream_commit": "3f3a3dae",
+  "native_source_dir": "vendor/bpf/katran",
+  "native_source_count": 30,
+  "native_make_target": "native-katran",
+  "shared_support_files": [
+    "vendor/bpf/Makefile",
+    "vendor/bpf/native_compat.h",
+    "vendor/bpf/native-helpers.h",
+    "vendor/bpf/core-compat.h",
+    "vendor/bpf/core-answers.py",
+    "vendor/bpf/write_native_manifest.py",
+    "vendor/bpf/merge-text.ld"
+  ],
+  "staged_manifests": {
+    "x86": {
+      "path": "vendor/build/native-bpf/x86/stage/katran/manifest.json",
+      "entries": 3,
+      "sha256": "c089a79823d0cca636878c64c290cbf3b36413927a05afc5c9e69066e3437f4e"
+    },
+    "arm64": {
+      "path": "vendor/build/native-bpf/arm64/stage/katran/manifest.json",
+      "entries": 3,
+      "sha256": "c089a79823d0cca636878c64c290cbf3b36413927a05afc5c9e69066e3437f4e"
+    }
+  },
+  "verification": {
+    "x86_64": {
+      "accepted": 1,
+      "recorded": 1
+    },
+    "arm64": {
+      "accepted": 1,
+      "recorded": 1
+    }
+  },
+  "frozen_baselines": {
+    "x86_64_ratio": 1.202,
+    "arm64_ratio": 1.098
+  },
+  "commands": {
+    "build_x86": "make -C vendor/bpf ARCH=x86 VMLINUX_BTF=/workspaces/.agent-state/kprog-ck/build-x86/vmlinux native-katran",
+    "build_arm64": "make -C vendor/bpf ARCH=arm64 VMLINUX_BTF=/workspaces/.agent-state/kprog-ck/build-arm64/vmlinux native-katran",
+    "check_x86": "make -f kprog/perf/one-image/Makefile corpus APPS=katran SAMPLES=1 WORKLOAD_DURATION=10 BPFREJIT_CORPUS_BPF_STATS=1",
+    "timing_x86": "make -f kprog/perf/one-image/Makefile corpus APPS=katran SAMPLES=3 WORKLOAD_DURATION=180 BPFREJIT_CORPUS_BPF_STATS=0",
+    "check_arm64_qemu": "make -f kprog/perf/one-image-arm64/Makefile corpus APPS=katran SAMPLES=1 WORKLOAD_DURATION=10 BPFREJIT_CORPUS_BPF_STATS=1",
+    "timing_arm64_spark": "docker run --rm --cpuset-cpus 15-19 --device /dev/kvm -v /home/yunwei37/kprog-arm64:/home/yunwei37/kprog-arm64 -e ORDER='katran' kprog-qemu-arm64:24.04 bash /home/yunwei37/kprog-arm64/spark-rotate.sh"
+  },
+  "source_files": [
+    {
+      "path": "vendor/bpf/katran/katran/lib/bpf/balancer.c",
+      "sha256": "4009c04a4cfa727545a2973d069cf3bed65691f4e9b6873869e561d9ce4128c9",
+      "bytes": 35615
+    },
+    {
+      "path": "vendor/bpf/katran/katran/lib/bpf/balancer_consts.h",
+      "sha256": "7455fc95819d1b2c2bc66e1d852bd224321c1b5b1dd43851655be524066fce5f",
+      "bytes": 13269
+    },
+    {
+      "path": "vendor/bpf/katran/katran/lib/bpf/balancer_helpers.h",
+      "sha256": "8247efd9ffb46a1863cd802723a4f036b5833843d81826b4a6f583069237930a",
+      "bytes": 4149
+    },
+    {
+      "path": "vendor/bpf/katran/katran/lib/bpf/balancer_kern-tpl.h",
+      "sha256": "efbc4d2cfa664a0f3da10f20ae0f7683f3514da861cd99c59a9e1c73a13f88a4",
+      "bytes": 180
+    },
+    {
+      "path": "vendor/bpf/katran/katran/lib/bpf/balancer_kern_flavors-tpl.h",
+      "sha256": "bc02d04bb89bcd5654c1f27f4dc9cea8bc65cefdd1da105a75d9bf9acdb618e6",
+      "bytes": 189
+    },
+    {
+      "path": "vendor/bpf/katran/katran/lib/bpf/balancer_maps.h",
+      "sha256": "5227b02d42f165f55591e4263d4aca49ed6df74eee4b1cc95153948263bd2d0b",
+      "bytes": 7370
+    },
+    {
+      "path": "vendor/bpf/katran/katran/lib/bpf/balancer_structs.h",
+      "sha256": "1e7096fadccdc74bc95e806aa8a92581196f5c78030b2a2f9ea86143fe70585f",
+      "bytes": 3538
+    },
+    {
+      "path": "vendor/bpf/katran/katran/lib/bpf/control_data_maps.h",
+      "sha256": "bcbe697d99b79823e562439587483b95f9db709aafb5028ba5bf85de2a77d0e8",
+      "bytes": 2551
+    },
+    {
+      "path": "vendor/bpf/katran/katran/lib/bpf/csum_helpers.h",
+      "sha256": "66d4cf7c4eadf8062c893e2cc1a8e5f5a35bebebcd976171425cb4fa9ec4720d",
+      "bytes": 9816
+    },
+    {
+      "path": "vendor/bpf/katran/katran/lib/bpf/encap_helpers.h",
+      "sha256": "dd8281333a449ed74876cc9aa12affa57cb53648d6848dcf4f06f0da755aad29",
+      "bytes": 3099
+    },
+    {
+      "path": "vendor/bpf/katran/katran/lib/bpf/flow_debug.h",
+      "sha256": "7bff7eb57585b56b8ebbc8294f1779b7c9007140cd5532a1f361a0f1e4e5b3d8",
+      "bytes": 1353
+    },
+    {
+      "path": "vendor/bpf/katran/katran/lib/bpf/flow_debug_helpers.h",
+      "sha256": "7afbdfdc43e123ca77a0be43aa6a097d75e9d7e190dd26f6c99e8fe90981ce3d",
+      "bytes": 3969
+    },
+    {
+      "path": "vendor/bpf/katran/katran/lib/bpf/flow_debug_maps.h",
+      "sha256": "de4a859b2397013b374736ad85b89674db3fe4a97b64b1a87a1373dcda600b5b",
+      "bytes": 1478
+    },
+    {
+      "path": "vendor/bpf/katran/katran/lib/bpf/handle_icmp.h",
+      "sha256": "ac39dd68e25f6fe7620280a10857da048b9f180aaaa0376f327b11fda7763e1c",
+      "bytes": 10722
+    },
+    {
+      "path": "vendor/bpf/katran/katran/lib/bpf/healthchecking.c",
+      "sha256": "4ee393ef94b1644685090400e248ccdfbfb67c99cea641cadd310c9c0af6a8bd",
+      "bytes": 4647
+    },
+    {
+      "path": "vendor/bpf/katran/katran/lib/bpf/healthchecking_consts.h",
+      "sha256": "9a7083b161a00e510ac6b5f9e66fdda1e69e067f97b8587e88008b19b690cfe6",
+      "bytes": 1846
+    },
+    {
+      "path": "vendor/bpf/katran/katran/lib/bpf/healthchecking_helpers.h",
+      "sha256": "020e88a98851cd1081819df4594d61d1ca6da81ff56e37cd5a4a1a492b081f39",
+      "bytes": 8585
+    },
+    {
+      "path": "vendor/bpf/katran/katran/lib/bpf/healthchecking_ipip.c",
+      "sha256": "eec3c4e46f6df50194006b7dff8715af97b82ca7a9993b63d4f4e97ab9f9b10a",
+      "bytes": 4278
+    },
+    {
+      "path": "vendor/bpf/katran/katran/lib/bpf/healthchecking_maps.h",
+      "sha256": "e05a9000658ec23252ca19c052d3f62d2a1fe107b6937841138bdcdb0c3a8031",
+      "bytes": 2712
+    },
+    {
+      "path": "vendor/bpf/katran/katran/lib/bpf/healthchecking_structs.h",
+      "sha256": "36e983643ee4d37e0ee053d63a36d238a13ef046705cd3298029251aef54a6fc",
+      "bytes": 1684
+    },
+    {
+      "path": "vendor/bpf/katran/katran/lib/bpf/introspection.h",
+      "sha256": "43b786eb7e328956b919c7727678b43588549a9b7d7dcc50d8b1b190bcde7631",
+      "bytes": 1926
+    },
+    {
+      "path": "vendor/bpf/katran/katran/lib/bpf/pckt_encap.h",
+      "sha256": "d5ebebf645cd3552c3644c55367d30ab28bc8c050c8d894b76a28c0712336fe2",
+      "bytes": 12371
+    },
+    {
+      "path": "vendor/bpf/katran/katran/lib/bpf/pckt_parsing.h",
+      "sha256": "e905a421cac3b4f2f7cb1a4755a63df3fb270509315bb5476424d551f8bd0a61",
+      "bytes": 15120
+    },
+    {
+      "path": "vendor/bpf/katran/katran/lib/bpf/xdp_pktcntr.c",
+      "sha256": "45ead75e173b94d3a147f7a4573c9c867071a57812777ceafb26c8921c52d5ba",
+      "bytes": 1795
+    },
+    {
+      "path": "vendor/bpf/katran/katran/lib/bpf/xdp_root.c",
+      "sha256": "02131e8cf7452aa4886bff20cd245d5f0dbc69fd22fe1193e93447b898ec51fe",
+      "bytes": 1201
+    },
+    {
+      "path": "vendor/bpf/katran/katran/lib/linux_includes/bpf.h",
+      "sha256": "593e1d9e9dc2685c11da40e5b1b67e9026c5c4a7cad077ff5057f3607faf3746",
+      "bytes": 148932
+    },
+    {
+      "path": "vendor/bpf/katran/katran/lib/linux_includes/bpf_common.h",
+      "sha256": "94bbd0ec4760dca9c414a30574be88fe453913ab77fe95ca1566964a3c36ce4c",
+      "bytes": 1218
+    },
+    {
+      "path": "vendor/bpf/katran/katran/lib/linux_includes/bpf_endian.h",
+      "sha256": "ada7446741279149b7a902dcd115fad2cf2115489bb53ea7119ed5b041d3768d",
+      "bytes": 2000
+    },
+    {
+      "path": "vendor/bpf/katran/katran/lib/linux_includes/bpf_helpers.h",
+      "sha256": "9ce30b0d990e6d315fec95f165bb70d418e7c239018057891a7e5f0816064ce8",
+      "bytes": 21260
+    },
+    {
+      "path": "vendor/bpf/katran/katran/lib/linux_includes/jhash.h",
+      "sha256": "603e4f7792e34ee7b51dca961bf0decc651ef943ddb31b85f6087a88442c8ef5",
+      "bytes": 2820
+    }
+  ]
+}

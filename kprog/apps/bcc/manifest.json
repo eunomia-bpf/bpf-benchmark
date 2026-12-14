@@ -1,0 +1,170 @@
+{
+  "id": "bcc",
+  "name": "BCC (libbpf-tools)",
+  "corpus_app": "bcc/set",
+  "upstream_repo": "vendor/repos/bcc",
+  "upstream_commit": "07ca7ba9",
+  "native_source_dir": "vendor/bpf/bcc",
+  "native_source_count": 23,
+  "native_make_target": "native-bcc",
+  "shared_support_files": [
+    "vendor/bpf/Makefile",
+    "vendor/bpf/native_compat.h",
+    "vendor/bpf/native-helpers.h",
+    "vendor/bpf/core-compat.h",
+    "vendor/bpf/core-answers.py",
+    "vendor/bpf/write_native_manifest.py",
+    "vendor/bpf/merge-text.ld"
+  ],
+  "staged_manifests": {
+    "x86": {
+      "path": "vendor/build/native-bpf/x86/stage/bcc/manifest.json",
+      "entries": 29,
+      "sha256": "e2ed376e4c431edb74859ef35a3b626f226d1f54b1332d514da8df2dc7d0cd6f"
+    },
+    "arm64": {
+      "path": "vendor/build/native-bpf/arm64/stage/bcc/manifest.json",
+      "entries": 29,
+      "sha256": "e2ed376e4c431edb74859ef35a3b626f226d1f54b1332d514da8df2dc7d0cd6f"
+    }
+  },
+  "verification": {
+    "x86_64": {
+      "accepted": 25,
+      "recorded": 25
+    },
+    "arm64": {
+      "accepted": 24,
+      "recorded": 24
+    }
+  },
+  "frozen_baselines": {
+    "x86_64_ratio": 1.075,
+    "arm64_ratio": 0.971
+  },
+  "commands": {
+    "build_x86": "make -C vendor/bpf ARCH=x86 VMLINUX_BTF=/workspaces/.agent-state/kprog-ck/build-x86/vmlinux native-bcc",
+    "build_arm64": "make -C vendor/bpf ARCH=arm64 VMLINUX_BTF=/workspaces/.agent-state/kprog-ck/build-arm64/vmlinux native-bcc",
+    "check_x86": "make -f kprog/perf/one-image/Makefile corpus APPS=bcc/set SAMPLES=1 WORKLOAD_DURATION=10 BPFREJIT_CORPUS_BPF_STATS=1",
+    "timing_x86": "make -f kprog/perf/one-image/Makefile corpus APPS=bcc/set SAMPLES=3 WORKLOAD_DURATION=180 BPFREJIT_CORPUS_BPF_STATS=0",
+    "check_arm64_qemu": "make -f kprog/perf/one-image-arm64/Makefile corpus APPS=bcc/set SAMPLES=1 WORKLOAD_DURATION=10 BPFREJIT_CORPUS_BPF_STATS=1",
+    "timing_arm64_spark": "docker run --rm --cpuset-cpus 15-19 --device /dev/kvm -v /home/yunwei37/kprog-arm64:/home/yunwei37/kprog-arm64 -e ORDER='bcc/set' kprog-qemu-arm64:24.04 bash /home/yunwei37/kprog-arm64/spark-rotate.sh"
+  },
+  "source_files": [
+    {
+      "path": "vendor/bpf/bcc/libbpf-tools/Makefile",
+      "sha256": "b2be60fa0d686b81cd296ebe42afcb8a57c632ccd74271c70d8e6cd158a9c52b",
+      "bytes": 5774
+    },
+    {
+      "path": "vendor/bpf/bcc/libbpf-tools/arm64/vmlinux.h",
+      "sha256": "7c12181d5f606e5e74cfa3623b662ea48e41da5d9366c6ba7434718707d64b32",
+      "bytes": 2727969
+    },
+    {
+      "path": "vendor/bpf/bcc/libbpf-tools/biosnoop.bpf.c",
+      "sha256": "122b0835099ac0c299b1d003c6a8f046d547309347122a88cd674b241e6fc2d4",
+      "bytes": 4457
+    },
+    {
+      "path": "vendor/bpf/bcc/libbpf-tools/biosnoop.h",
+      "sha256": "363db4463211fe3a5f75ee310dbe82e9566a6688058cb43bf8b5f738e53c5277",
+      "bytes": 465
+    },
+    {
+      "path": "vendor/bpf/bcc/libbpf-tools/bits.bpf.h",
+      "sha256": "593a6425c4cd04bd03cb55aa14dcbf3f1c2751b1b4746a4fb96e7219e081a263",
+      "bytes": 638
+    },
+    {
+      "path": "vendor/bpf/bcc/libbpf-tools/capable.bpf.c",
+      "sha256": "2146c2f3b30f3f70268b806a728e49be109dd8ed4430713aa88cb28070c64529",
+      "bytes": 3736
+    },
+    {
+      "path": "vendor/bpf/bcc/libbpf-tools/capable.h",
+      "sha256": "ab54049e839fbd8ad1160c1d9478812bab332f8d9347ee905d70c232209e3fba",
+      "bytes": 463
+    },
+    {
+      "path": "vendor/bpf/bcc/libbpf-tools/compat.bpf.h",
+      "sha256": "90a8183b15d34a553ff09821e851b6a3662b0a091595ae7c547abd5a47da3b7a",
+      "bytes": 1034
+    },
+    {
+      "path": "vendor/bpf/bcc/libbpf-tools/core_fixes.bpf.h",
+      "sha256": "f1d643e718026ed183efa13be9aa924e141e2ec8474fe39ef835b7384179469f",
+      "bytes": 4095
+    },
+    {
+      "path": "vendor/bpf/bcc/libbpf-tools/maps.bpf.h",
+      "sha256": "8757fc29f36b9e5533ed33b7103b9f33d8426d6c749b46c50a0c34a77e0a0225",
+      "bytes": 556
+    },
+    {
+      "path": "vendor/bpf/bcc/libbpf-tools/opensnoop.bpf.c",
+      "sha256": "8c322242892208993e5df9cf221049d481447e8d7436c7cdba202c3c25c6b3f3",
+      "bytes": 3346
+    },
+    {
+      "path": "vendor/bpf/bcc/libbpf-tools/opensnoop.h",
+      "sha256": "c17a8205071f9034ccccc931bf8ca0fd76292806155db829f536440d086064f7",
+      "bytes": 439
+    },
+    {
+      "path": "vendor/bpf/bcc/libbpf-tools/runqlat.bpf.c",
+      "sha256": "3001976a0ad976e1a4416dc13286ec2d554abbfcd68442fe17630755c867a753",
+      "bytes": 4088
+    },
+    {
+      "path": "vendor/bpf/bcc/libbpf-tools/runqlat.h",
+      "sha256": "b95ea24c6f8c442a4cd2d5a8d6de11eedd62d5f49dfce266f4c522ce5c55f2cf",
+      "bytes": 241
+    },
+    {
+      "path": "vendor/bpf/bcc/libbpf-tools/syscount.bpf.c",
+      "sha256": "64c7af7ac28b2732f1710b1c52b664c6f170b29631a0e04d6b4066da9f43f4c2",
+      "bytes": 2847
+    },
+    {
+      "path": "vendor/bpf/bcc/libbpf-tools/syscount.h",
+      "sha256": "51f19dcfd7aa42f1d5fdde1b677b977712484985a641c7ca8ccc22c6a1318dd8",
+      "bytes": 274
+    },
+    {
+      "path": "vendor/bpf/bcc/libbpf-tools/tcpconnect.bpf.c",
+      "sha256": "376221e5307c8d2a2f1228efd68409e4e5b5ed762d569a3b3aa20dd46c5ff96f",
+      "bytes": 5383
+    },
+    {
+      "path": "vendor/bpf/bcc/libbpf-tools/tcpconnect.h",
+      "sha256": "e84fecc9c3e23f8cbdccb24a39cd1c9943d1968c38ac9d018b2def1eb831c8d7",
+      "bytes": 732
+    },
+    {
+      "path": "vendor/bpf/bcc/libbpf-tools/tcplife.bpf.c",
+      "sha256": "51b8cad1b03fa262df3751e3304053a9523d98577b7ecfcf8a41463714b611b0",
+      "bytes": 4218
+    },
+    {
+      "path": "vendor/bpf/bcc/libbpf-tools/tcplife.h",
+      "sha256": "34277826c2eb0f315d5f119cbe0f94d81549a8effb53934c6d0865cffdb5c38f",
+      "bytes": 455
+    },
+    {
+      "path": "vendor/bpf/bcc/libbpf-tools/vfsstat.bpf.c",
+      "sha256": "906a49977073624ce798f8a8195baec36845c0e4707dc2b253ec6c7177b04d3d",
+      "bytes": 1298
+    },
+    {
+      "path": "vendor/bpf/bcc/libbpf-tools/vfsstat.h",
+      "sha256": "89bcdbaa84fa1d4424f311632f26f751fc68f3acad1b19a4d967c934bd6a7d8d",
+      "bytes": 224
+    },
+    {
+      "path": "vendor/bpf/bcc/libbpf-tools/x86/vmlinux.h",
+      "sha256": "39c424a6324887315c21d64924722762f757d85270e8a3c735630ea9fb8ca153",
+      "bytes": 2885644
+    }
+  ]
+}
