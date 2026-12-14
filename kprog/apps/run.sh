@@ -1,6 +1,16 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+export RUSTUP_HOME="${RUSTUP_HOME:-/usr/local/rustup}"
+export CARGO_HOME="${CARGO_HOME:-/usr/local/cargo}"
+for p in /opt/virtme-ng/bin /usr/lib/llvm-18/bin /usr/local/go/bin /usr/local/cargo/bin; do
+  [ -d "$p" ] && PATH="$p:$PATH"
+done
+for tc in /usr/local/rustup/toolchains/*/bin; do
+  [ -d "$tc" ] && PATH="$tc:$PATH"
+done
+export PATH
+
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 CMD="${1:-list}"
 TARGET="${2:-all}"
@@ -50,6 +60,10 @@ case "$CMD" in
     cd "$ROOT"
     python3 -m unittest discover -s kprog/verify -p 'test_x86_*.py' -v
     ;;
+  build-image-x86)
+    make -f "$ROOT/kprog/perf/one-image/Makefile" image
+    docker image prune -f >/dev/null 2>&1 || true
+    ;;
   build-x86)
     for a in $(resolve_apps "$TARGET"); do
       echo "=== build-x86: $a ==="
@@ -97,7 +111,7 @@ case "$CMD" in
     done
     ;;
   *)
-    echo "Usage: $0 {list|unit|build-x86|build-arm64|check-x86|timing-x86} [app|all]" >&2
+    echo "Usage: $0 {list|unit|build-image-x86|build-x86|build-arm64|check-x86|timing-x86} [app|all]" >&2
     exit 2
     ;;
 esac
