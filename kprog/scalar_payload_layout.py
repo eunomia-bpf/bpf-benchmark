@@ -45,8 +45,12 @@ _RE_CMP_RR = re.compile(
 _LOW_MASKS = frozenset((1, 15, 255, 0xf0, 0xf00, 0xf000, 0xf0000, 0xf00000, 0xf000000, 0xf0000000))
 
 
-def low_byte_discriminator_loads(body, machine_blocks, register_effects):
+def low_byte_discriminator_loads(body, machine_blocks, register_effects, *, include_byte_loads=False):
     """Find reloads selecting STACK or scalar-alias arms through private spills."""
+    load_pattern = _RE_LOAD_ANY
+    if include_byte_loads:
+        load_pattern = re.compile(
+            r'\s*(?:dead )?\$[rw](\d+) = (?:LDD|LDW32|LDB32|LDB) %stack\.(\d+), (\d+)(?:,| ::|$)')
     blocks = machine_blocks(body)
     positions = {}
     current = None
@@ -100,7 +104,7 @@ def low_byte_discriminator_loads(body, machine_blocks, register_effects):
             copy = m_copy
             if not copy and 'INLINEASM' in line:
                 copy = _RE_INLINEASM_COPY.search(line)
-            load = _RE_LOAD_ANY.match(line)
+            load = load_pattern.match(line)
             store = _RE_STORE_ANY.match(line)
             kind = 0
             a = b = c = 0
@@ -315,7 +319,8 @@ def pointer_offset_loads(body, machine_blocks, register_effects, seeds):
                     queued.add(parent)
     return result
 
-def layout_scalar_payloads(documents, machine_blocks, register_effects):
+def layout_scalar_payloads(documents, machine_blocks, register_effects, *, preserve_ordered_comparisons=True,
+                           include_private_cells=False, preserve_discriminator_widths=False):
     """Keep address-observed cells and unproved full-width values on the frame.
 
     Each direct spill has two four-byte lanes. A load joins all reaching lane
@@ -323,16 +328,20 @@ def layout_scalar_payloads(documents, machine_blocks, register_effects):
     definitions. Only components consisting entirely of initialized four-byte
     accesses can move. Full-width components also need scalar definitions at
     every store. Pointer-bearing components remain on the frame.
+    include_private_cells applies the same proof to direct non-spill cells;
+    any address observation removes the cell from the eligible set.
     """
     documents = list(documents)
     symbol = '@__kprog_scalar_spills'
     if any(symbol in d for d in documents):
         return documents, []
+    cell_types = '(?:spill-slot|default)' if include_private_cells else 'spill-slot'
     declaration = re.compile(
-        r'^  - \{ id: (\d+),[^\n]*type: spill-slot, offset: 0, '
+        r'^  - \{ id: (\d+),[^\n]*type: ' + cell_types + r', offset: 0, '
         r'size: ([48]), alignment: [48],[^\n]*\n(?:[^\n]*\n)*?[^\n]*\}\n', re.M)
     access = re.compile(
-        r'\s*(?:(STD|STW32) (?:killed )?\$[rw](\d+), %stack\.(\d+), 0'
+        r'\s*(?:(' + ('STD|STW32|STD_imm|STW_imm' if include_private_cells else 'STD|STW32') +
+        r') (?:killed )?(?:\$[rw])?(-?\d+), %stack\.(\d+), 0'
         r'|(?:dead )?\$[rw](\d+) = (LDD|LDW32) %stack\.(\d+), 0)'
         r'(?:, debug-location !\d+)?(?: :: .*)?')
     reports = []
@@ -352,7 +361,7 @@ def layout_scalar_payloads(documents, machine_blocks, register_effects):
             m = access.fullmatch(line)
             if m and not re.search(r'\b(?:volatile|atomic|undef)\b', line):
                 observed |= refs
-                width = 8 if (m[1] or m[5]) in ('STD', 'LDD') else 4
+                width = 8 if (m[1] or m[5]) in ('STD', 'STD_imm', 'LDD') else 4
                 eligible -= {s for s in refs if s not in declarations or
                              int(declarations[s][2]) < width}
             else:
@@ -396,7 +405,7 @@ def layout_scalar_payloads(documents, machine_blocks, register_effects):
             slot = int(m[3] or m[6])
             if slot not in indices:
                 continue
-            width = 8 if (m[1] or m[5]) in ('STD', 'LDD') else 4
+            width = 8 if (m[1] or m[5]) in ('STD', 'STD_imm', 'LDD') else 4
             lanes = tuple(range(2*indices[slot], 2*indices[slot] + width//4))
             mask = sum(1 << lane for lane in lanes)
             store = m[1] is not None
@@ -503,8 +512,8 @@ def layout_scalar_payloads(documents, machine_blocks, register_effects):
                     proofs.pop(reg, None)
                     input_roots.discard(reg)
             store = access.fullmatch(line)
-            if store and store[1] == 'STD':
-                stores[position] = proofs.get(int(store[2]))
+            if store and store[1] in {'STD', 'STD_imm'}:
+                stores[position] = 0 if store[1] == 'STD_imm' else proofs.get(int(store[2]))
             add_rr = re.match(
                 r'\s*(?:(?:dead|renamable) )*\$r\d+ = (?:(?:nuw|nsw|exact|disjoint|nneg) )*ADD_rr '
                 r'(?:(?:killed|undef|renamable) )*\$r(\d+), (?:(?:killed|undef|renamable) )*\$r(\d+)(?:,| ::|$)', line)
@@ -641,7 +650,7 @@ def layout_scalar_payloads(documents, machine_blocks, register_effects):
                 r'\s*J[US](?:LT|LE|GT|GE)_rr(?:_32)? '
                 r'(?:(?:killed|undef|renamable) )*\$[rw](\d+), '
                 r'(?:(?:killed|undef|renamable) )*\$[rw](\d+),', line)
-            if ord_rr:
+            if ord_rr and preserve_ordered_comparisons:
                 offset_seeds[position] = (offset_seeds.get(position, 0) |
                                           (1 << int(ord_rr[1])) | (1 << int(ord_rr[2])))
         for blk, pos, a_reg, req_a, b_reg, req_b in add_rr_sites:
@@ -658,6 +667,9 @@ def layout_scalar_payloads(documents, machine_blocks, register_effects):
                           for es in events.values() for e in es
                           if not e['store'] and e['position'] in discriminator_loads}
         discriminators &= selected
+        narrow_discriminators = {key for key in discriminators
+                                 if preserve_discriminator_widths and
+                                 all(e['width'] == 4 for e in components[key])}
         selected -= discriminators
         # Direct BPF memory offsets are signed 16-bit immediates.
         selected = set(sorted(selected)[:max(0, 4096-word_count)])
@@ -717,14 +729,19 @@ def layout_scalar_payloads(documents, machine_blocks, register_effects):
                 for e in es:
                     m = e['match']
                     if e['store']:
-                        src = int(m[2])
+                        immediate = m[1].endswith('_imm')
+                        src = None if immediate else int(m[2])
                         free = [r for r in range(10) if r != src and
                                 not live_after[e['position']] & (1 << r)]
                         tmp = free[0] if free else (0 if src != 0 else 1)
+                        if immediate:
+                            stored = ('STD_imm ' if e['width'] == 8 else 'STW_imm ') + m[2]
+                        else:
+                            stored = ('STD $r' if e['width'] == 8 else 'STW32 $w') + str(src)
                         rewritten[e['position']] = ([] if free else [
                             f'    STD $r{tmp}, %stack.{nextslot}, 0']) + [
                             f'    $r{tmp} = LD_imm64 {symbol}',
-                            f"    {'STD $r' if e['width'] == 8 else 'STW32 $w'}{src}, killed $r{tmp}, {offsets[key]}"] + ([] if free else [
+                            f"    {stored}, killed $r{tmp}, {offsets[key]}"] + ([] if free else [
                             f'    $r{tmp} = LDD %stack.{nextslot}, 0'])
                     else:
                         dst = int(m[4])
@@ -737,14 +754,15 @@ def layout_scalar_payloads(documents, machine_blocks, register_effects):
                 original = original.replace('id: '+str(key[0])+',',
                                             'id: '+str(storage)+',', 1)
                 if key in discriminators:
+                    width = 4 if key in narrow_discriminators else 8
                     original = re.sub(r'size: [48], alignment: [48],',
-                                      'size: 8, alignment: 8,', original)
+                                      f'size: {width}, alignment: {width},', original)
                 extra.append(original)
                 for e in es:
-                    if key in discriminators:
+                    if key in discriminators and key not in narrow_discriminators:
                         m = e['match']
                         if e['store']:
-                            replacement = [f'    STD $r{m[2]}, %stack.{storage}, 0']
+                            replacement = [f"    {'STD_imm ' if m[1].endswith('_imm') else 'STD $r'}{m[2]}, %stack.{storage}, 0"]
                         else:
                             replacement = [f'    $r{m[4]} = LDD %stack.{storage}, 0']
                             if e['width'] == 4:
@@ -774,12 +792,13 @@ def layout_scalar_payloads(documents, machine_blocks, register_effects):
                             accesses=len(rewritten), scratch=nextslot))
     if word_count:
         for i, d in enumerate(documents):
-            marker = '  @__x86_sim_stack_arena ='
-            if marker in d:
-                documents[i] = d.replace(marker,
+            m = re.search(r'^  @[^\n]*section "\.bss\.kprog_stack"', d, re.M)
+            if m is not None:
+                documents[i] = d[:m.start()] + (
                     f'  {symbol} = internal global [{word_count} x i64] zeroinitializer, '
-                    'section ".bss.kprog_stack", align 8\n' + marker, 1)
+                    'section ".bss.kprog_stack", align 8\n'
+                ) + d[m.start():]
                 break
         else:
-            raise ValueError('Missing x86 private stack arena declaration')
+            raise ValueError('Missing private stack arena declaration')
     return documents, reports

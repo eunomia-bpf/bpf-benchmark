@@ -774,6 +774,58 @@ def remove_dead_frame_addresses(document):
     return head+'body:             |\n'+'\n'.join(
         b['label']+'\n'+'\n'.join(b['lines']) for b in blocks.values())+'\n', removed
 
+_PURE_DEF_OP = re.compile(
+    r'\s*(?:dead )?\$[rw](\d+) = (?:'
+    r'COPY|FI_ri|LD_imm64|'
+    r'MOV_(?:rr|rr_32|ri|ri_32|32_64)|'
+    r'(?:ADD|SUB|MUL|AND|OR|XOR|SLL|SRL|SRA)_(?:rr|ri|rr_32|ri_32)|'
+    r'NEG_(?:64|32)|'
+    r'(?:BE|LE)(?:16|32|64)|'
+    r'BSWAP(?:16|32|64)'
+    r')\b'
+)
+
+
+def remove_dead_pure_definitions(document):
+    """Drop block-local dead pure register definitions before BPF PEI.
+
+    Rematerializing private frame spills removes spill stores after LLVM
+    register allocation, when MachineDCE will not run again. Hoisted pure
+    pointer/scalar arithmetic left behind can remain dead yet still trigger
+    verifier errors (such as pointer += pointer) on paths where the input
+    register carries a different tag.
+    """
+    head, body = document.split('body:             |', 1)
+    blocks = machine_blocks(body)
+    removed = []
+    for number, block in blocks.items():
+        if block['successors']:
+            live = set().union(*(blocks[n]['liveins'] for n in block['successors']))
+        else:
+            live = {0}
+        kept = []
+        for line in reversed(block['lines']):
+            if not line.strip() or line.lstrip().startswith(('DBG_', 'successors:', 'liveins:')):
+                kept.append(line)
+                continue
+            used, definitions = register_effects(line)
+            if (definitions and definitions.issubset(range(10))
+                    and not (definitions & live)
+                    and ' :: ' not in line
+                    and 'volatile' not in line
+                    and 'atomic' not in line
+                    and _PURE_DEF_OP.match(line)):
+                removed.append(dict(block=number, instruction=line.strip()))
+                continue
+            live = (live - definitions) | used
+            kept.append(line)
+        block['lines'] = list(reversed(kept))
+    if not removed:
+        return document, removed
+    return head + 'body:             |\n' + '\n'.join(
+        b['label'] + '\n' + '\n'.join(b['lines']) for b in blocks.values()) + '\n', removed
+
+
 
 def lower(path, low, high):
     return lower_text(path.read_text(), low, high)
@@ -1068,7 +1120,7 @@ def lower_text(text, low, high, *, require_final=True, reuse_dead_source=False, 
     return output, changes
 
 
-def local_u32_stores(body, *, individual=False):
+def local_u32_stores(body, *, individual=False, scalar_loads=True, known_u32_cells=()):
     """Prove zero upper halves from local machine definitions, never live-ins."""
     known = set()
     stores = {}
@@ -1109,6 +1161,13 @@ def local_u32_stores(body, *, individual=False):
         known.discard(register)
         sources = [int(n) for n in re.findall(r'\$[rw](\d+)', operands.split(', debug-location')[0])]
         scalar = lane == 'w' and (operation.endswith('_32') or operation in {'LDW32','LDH','LDB'})
+        if not scalar_loads and operation.startswith('LD'):
+            scalar = False
+            private = re.match(r'%stack\.(\d+)(?:\.[\w.]+)?, (\d+)(?:,|\s*$)', operands)
+            if private:
+                scalar = operation in {'LDW32', 'LDH32', 'LDB32', 'LDH', 'LDB'} or (
+                    operation == 'LDD' and int(private[2]) == 0 and
+                    int(private[1]) in known_u32_cells)
         if operation in {'COPY', 'MOV_rr'} and sources:
             scalar = sources[0] in before or (individual and lane == 'w' and operation == 'COPY')
         elif operation in {'MOV_ri', 'LD_imm64'}:
@@ -1131,7 +1190,7 @@ def local_u32_stores(body, *, individual=False):
     return proved if individual else {slot for slot, scalar in stores.items() if scalar}
 
 
-def narrow_scalar_storage(document):
+def narrow_scalar_storage(document, *, indexed_uses=False):
     """Discard unobserved or locally proven-zero upper scalar halves.
 
     Unknown full-width, partial-offset and address-taking slots stay intact.
@@ -1146,13 +1205,20 @@ def narrow_scalar_storage(document):
                  if position in protected_loads}
     slots = {int(i) for i in re.findall(
         r'  - \{ id: (\d+),[^\n]*type: spill-slot,[^\n]*size: 8, alignment: 8,', head)}
+    uses_by_slot = None
+    if indexed_uses:
+        uses_by_slot = {}
+        for line in body.splitlines():
+            for slot in set(map(int, re.findall(r'%stack\.(\d+)', line))):
+                uses_by_slot.setdefault(slot, []).append(line)
     narrowed = []
     for slot in sorted(slots - protected):
         declaration = r'^  - \{ id: '+str(slot)+r','
         if len(re.findall(declaration, head, re.M)) != 1:
             continue
         operand = re.compile(r'%stack\.'+str(slot)+r'(?!\d)')
-        uses = [line for line in body.splitlines() if operand.search(line)]
+        uses = (uses_by_slot.get(slot, []) if uses_by_slot is not None else
+                [line for line in body.splitlines() if operand.search(line)])
         direct = (r'\s*(?:STW32 (?:killed )?\$w\d+, '
                   r'|(?:dead )?\$w\d+ = LDW32 )%stack\.'+str(slot)+
                   r', 0(?:, debug-location !\d+)?')
@@ -1362,7 +1428,7 @@ def split_local_word_lifetimes(document):
     return head + 'body:             |' + body, changes
 
 
-def split_word_lifetime_webs(document):
+def split_word_lifetime_webs(document, *, live_byte_ranges=False):
     """Separate complete definitions whose contents never meet at an access.
 
     Each store defines only its written bytes. Reads at joins unite every
@@ -1372,7 +1438,8 @@ def split_word_lifetime_webs(document):
     head, body = document.split('body:             |', 1)
     declarations = {int(m[1]): m[0] for m in re.finditer(
         r'^  - \{ id: (\d+),[^\n]*type: (?:default|spill-slot), offset: 0, size: 8, alignment: 8,[^\n]*\n(?:[^\n]*\n)*?[^\n]*\}\n', head, re.M)}
-    access = re.compile(r'\s*(?:((?:STD|STW32|STH32|STB32) (?:killed )?\$[rw]\d+|(?:STD_imm|STW_imm|STH_imm|STB_imm) -?\d+), %stack\.(\d+), ([0-7])|(?:dead )?\$[rw]\d+ = (?:LDD|LDW32|LDH32|LDB32) %stack\.(\d+), ([0-7]))(?:, debug-location !\d+)?(?: :: .*)?')
+    byte_load = '|LDB' if live_byte_ranges else ''
+    access = re.compile(r'\s*(?:((?:STD|STW32|STH32|STB32) (?:killed )?\$[rw]\d+|(?:STD_imm|STW_imm|STH_imm|STB_imm) -?\d+), %stack\.(\d+), ([0-7])|(?:dead )?\$[rw]\d+ = (?:LDD|LDW32|LDH32|LDB32' + byte_load + r') %stack\.(\d+), ([0-7]))(?:, debug-location !\d+)?(?: :: .*)?')
     blocks = machine_blocks(body)
     parents = {n: set() for n in blocks}
     for n, block in blocks.items():
@@ -1428,6 +1495,45 @@ def split_word_lifetime_webs(document):
                 generated = (generated & ~mask) | value
             if killed:
                 last[n] = killed, generated
+        live_after = None
+        if live_byte_ranges:
+            # Reaching definitions are observed only at reads. Keep each byte
+            # until its next read or complete overwrite, including backedges.
+            used, written = {}, {}
+            for n, seq in references[slot].items():
+                reads = stores = 0
+                for _, store, offset, width in seq:
+                    lanes = ((1 << width) - 1) << offset
+                    if store:
+                        stores |= lanes
+                    else:
+                        reads |= lanes & ~stores
+                used[n], written[n] = reads, stores
+            live_before = dict.fromkeys(blocks, 0)
+            pending = deque(n for n, mask in used.items() if mask)
+            scheduled = set(pending)
+            while pending:
+                n = pending.popleft()
+                scheduled.remove(n)
+                after = 0
+                for target in blocks[n]['successors']:
+                    after |= live_before[target]
+                value = used.get(n, 0) | (after & ~written.get(n, 0))
+                if value != live_before[n]:
+                    live_before[n] = value
+                    for parent in parents[n] - scheduled:
+                        pending.append(parent)
+                        scheduled.add(parent)
+            live_after = {}
+            expanded = {}
+            for n in blocks:
+                lanes = 0
+                for target in blocks[n]['successors']:
+                    lanes |= live_before[target]
+                if lanes not in expanded:
+                    expanded[lanes] = sum(lane_mask << (lane * stride)
+                                          for lane in range(8) if lanes & (1 << lane))
+                live_after[n] = expanded[lanes]
         outgoing = dict.fromkeys(blocks, 0)
         queue = deque(roots | last.keys())
         queued = set(queue)
@@ -1439,6 +1545,8 @@ def split_word_lifetime_webs(document):
                 incoming |= outgoing[parent]
             killed, generated = last.get(n, (0, 0))
             value = (incoming & ~killed) | generated
+            if live_after is not None:
+                value &= live_after[n]
             if value != outgoing[n]:
                 outgoing[n] = value
                 for target in blocks[n]['successors']:
@@ -1503,15 +1611,16 @@ def split_word_lifetime_webs(document):
     return head + 'body:             |' + body, changes
 
 
-def reuse_frame_storage(document):
+def reuse_frame_storage(document, *, full_width_bytes=False):
     """Reuse private words and bytes while preserving each initialized lifetime."""
     head, body = document.split('body:             |', 1)
     declarations = {int(m[1]): m[0] for m in re.finditer(
         r'^  - \{ id: (\d+),[^\n]*type: (?:default|spill-slot), offset: 0, size: [148], alignment: [148],[^\n]*\n(?:[^\n]*\n)*?[^\n]*\}\n',head,re.M)}
-    access = re.compile(r'\s*(?:(?:(?:STD|STW32|STB32) (?:killed )?\$[rw]\d+|(?:STD_imm|STW_imm|STB_imm) -?\d+), %stack\.(\d+), ([04])|(?:dead )?\$[rw]\d+ = (?:LDD|LDW32|LDB32) %stack\.(\d+), ([04]))(?:, debug-location !\d+)?(?: :: .*)?')
+    byte_load = '|LDB' if full_width_bytes else ''
+    access = re.compile(r'\s*(?:(?:(?:STD|STW32|STB32) (?:killed )?\$[rw]\d+|(?:STD_imm|STW_imm|STB_imm) -?\d+), %stack\.(\d+), ([04])|(?:dead )?\$[rw]\d+ = (?:LDD|LDW32|LDB32' + byte_load + r') %stack\.(\d+), ([04]))(?:, debug-location !\d+)?(?: :: .*)?')
     def access_width(line):
         if re.search(r'\b(?:STD|STD_imm|LDD)\b', line):return 8
-        if re.search(r'\b(?:STB32|STB_imm|LDB32)\b', line):return 1
+        if re.search(r'\b(?:STB32|STB_imm|LDB32)\b', line) or full_width_bytes and re.search(r'\bLDB\b', line):return 1
         return 4
     eligible = set(declarations)
     observed = set()
@@ -1718,11 +1827,15 @@ def pack_byte_frame_storage(document):
     return document,[]
 
 
-def narrow_byte_frame_lifetimes(document):
+def narrow_byte_frame_lifetimes(document, *, full_width=False,
+                                preserve_discriminators=False):
     """Give independently initialized byte-valued low-word lifetimes a byte cell.
 
-    Full-width stores and other lifetimes retain their original storage. Every
-    affected read must be a low-word read reached only by selected stores.
+    Other lifetimes retain their original storage. Every affected read is
+    reached only by selected stores. full_width also admits complete scalar
+    words proved to contain a byte, with zero-extending full-register reloads.
+    Discriminator preservation keeps each complete reaching store component
+    when a reload selects a pointer or stack representation.
     """
     head, body = document.split('body:             |', 1)
     declarations = {int(m[1]): m[0] for m in re.finditer(
@@ -1745,7 +1858,7 @@ def narrow_byte_frame_lifetimes(document):
                 else:
                     slot = int(match[3] or match[5])
                     refs.setdefault(slot, []).append((n, i, match))
-                    if match[1] == 'STW32' and int(match[2]) in known:
+                    if (match[1] == 'STW32' or full_width and match[1] == 'STD') and int(match[2]) in known:
                         candidates.setdefault(slot, set()).add((n, i))
             # Facts are local scalar bounds; incoming registers and unknown
             # definitions never establish a byte value.
@@ -1762,6 +1875,8 @@ def narrow_byte_frame_lifetimes(document):
             immediate = re.fullmatch(r'(-?\d+)', args)
             mask = re.fullmatch(r'(?:killed )?\$[rw]\d+, (-?\d+)', args)
             byte = op in {'MOV_ri', 'MOV_ri_32', 'LD_imm64'} and immediate is not None and 0 <= int(immediate[1]) <= 255
+            if full_width and op in {'LDB', 'LDB32'}:
+                byte = True
             if op in {'COPY', 'MOV_rr'} and sources:
                 byte = sources[0] in before
             elif op in {'AND_ri', 'AND_ri_32'} and mask:
@@ -1771,12 +1886,26 @@ def narrow_byte_frame_lifetimes(document):
                 byte |= op.startswith('XOR') and sources[0] == sources[1]
             if byte and 'undef ' not in args:
                 known.add(int(reg))
+    discriminator_sites = set()
+    if preserve_discriminators and eligible & candidates.keys():
+        from scalar_payload_layout import low_byte_discriminator_loads
+        positions = low_byte_discriminator_loads(
+            body, machine_blocks, register_effects, include_byte_loads=True)
+        current, index = None, 0
+        for position, line in enumerate(body.splitlines()):
+            label = re.match(r'  bb\.(\d+)[^:]*:', line)
+            if label:
+                current, index = int(label[1]), 0
+            elif current is not None:
+                if position in positions:
+                    discriminator_sites.add((current, index))
+                index += 1
     replacements, changes = {}, []
     next_slot = max(map(int, re.findall(r'\bid: (\d+)', head)), default=-1) + 1
     entry = next(iter(blocks))
     for slot in sorted(eligible & candidates.keys()):
         uses = refs[slot]
-        if not any(m[4] == 'LDW32' for _, _, m in uses):
+        if not any(m[4] == 'LDW32' or full_width and m[4] == 'LDD' for _, _, m in uses):
             continue
         stores = {(n, i): 1 << (j + 1) for j, (n, i, m) in enumerate(uses) if m[1]}
         selected = sum(stores[site] for site in candidates[slot])
@@ -1813,8 +1942,10 @@ def narrow_byte_frame_lifetimes(document):
         # unsuitable too. Resolve the entire connected set before rewriting.
         while True:
             retained = selected
-            for _, _, opcode, reaching in reads:
-                if opcode != 'LDW32' or reaching & ~selected:
+            for n, i, opcode, reaching in reads:
+                if ((n, i) in discriminator_sites or
+                        (opcode != 'LDW32' and not (full_width and opcode == 'LDD')) or
+                        reaching & ~selected):
                     retained &= ~reaching
             if retained == selected:
                 break
@@ -1847,6 +1978,8 @@ def narrow_byte_frame_lifetimes(document):
                 sites.append(dict(block=n, index=i))
             else:
                 line = line.replace('LDW32', 'LDB32')
+                if full_width:
+                    line = line.replace('LDD', 'LDB')
                 reloads.append(dict(block=n, index=i))
             replacements[n, i] = line
         changes.append(dict(slot=slot, byte_storage=target, stores=sites, reloads=reloads))
@@ -1856,7 +1989,9 @@ def narrow_byte_frame_lifetimes(document):
     return head + 'body:             |\n' + body + '\n', changes
 
 
-def automatic(path, normalizations=None, *, comparison_spills=False):
+def automatic(path, normalizations=None, *, comparison_spills=False,
+              preserve_access_widths=False, live_byte_ranges=False, byte_roots=False,
+              word_roots=False, separate_discriminator_slots=False, shared_fields=None):
     documents = path.read_text().split('\n---\n')
     records = []
     for index, document in enumerate(documents):
@@ -1875,18 +2010,22 @@ def automatic(path, normalizations=None, *, comparison_spills=False):
             document, comparisons = rematerialize_comparison_spills(document)
             if normalizations is not None and comparisons:
                 normalizations.append(dict(document=index, comparison_spills=comparisons))
-            document, lifetimes = rematerialize_frame_values(document, lifetimes=True)
+            document, lifetimes = rematerialize_frame_values(document, lifetimes=True, byte_roots=byte_roots, word_roots=word_roots)
             if normalizations is not None and lifetimes:
                 normalizations.append(dict(document=index, frame_lifetimes=lifetimes))
-            document, addresses = rematerialize_frame_values(document, lifetimes=True, global_addresses=True)
+            document, addresses = rematerialize_frame_values(document, lifetimes=True, global_addresses=True, byte_roots=byte_roots, word_roots=word_roots)
             if normalizations is not None and addresses:
                 normalizations.append(dict(document=index, frame_addresses=addresses))
             if lifetimes or addresses:
+                document, dead_pure = remove_dead_pure_definitions(document)
+                if normalizations is not None and dead_pure:
+                    normalizations.append(dict(document=index, dead_pure_definitions=dead_pure))
                 document, narrowed = narrow_scalar_storage(document)
                 if normalizations is not None and narrowed:
                     normalizations.append(dict(document=index, reconstructed_scalar_slots=narrowed))
         if comparison_spills:
-            document, byte_lifetimes = narrow_byte_frame_lifetimes(document)
+            document, byte_lifetimes = narrow_byte_frame_lifetimes(
+                document, preserve_discriminators=separate_discriminator_slots)
             if normalizations is not None and byte_lifetimes:
                 normalizations.append(dict(document=index, byte_frame_lifetimes=byte_lifetimes))
         head = document.split('body:             |', 1)[0]
@@ -1904,7 +2043,7 @@ def automatic(path, normalizations=None, *, comparison_spills=False):
             document, local_lifetimes = split_local_word_lifetimes(document)
             if normalizations is not None and local_lifetimes:
                 normalizations.append(dict(document=index, local_word_lifetimes=local_lifetimes))
-            document, webs = split_word_lifetime_webs(document)
+            document, webs = split_word_lifetime_webs(document, live_byte_ranges=live_byte_ranges)
             if normalizations is not None and webs:
                 normalizations.append(dict(document=index, word_lifetime_webs=webs))
             document, reused = reuse_frame_storage(document)
@@ -1913,14 +2052,17 @@ def automatic(path, normalizations=None, *, comparison_spills=False):
 
 
         from frame_webs import pack_frame_webs
-        document, web_layout = pack_frame_webs(document)
+        document, web_layout = pack_frame_webs(
+            document, preserve_access_widths=preserve_access_widths,
+            live_byte_ranges=live_byte_ranges,
+            separate_discriminator_slots=separate_discriminator_slots, shared_fields=shared_fields)
         if normalizations is not None and web_layout:
             normalizations.append(dict(document=index, frame_value_webs=web_layout))
         documents[index] = document
     return '\n---\n'.join(documents), records
 
 
-def rematerialize_frame_constants(document):
+def rematerialize_frame_constants(document, *, narrow_cells=False):
     """Recompute immutable reaching values and remove unused private stores."""
     head, body = document.split('body:             |', 1)
     blocks = machine_blocks(body)
@@ -1929,14 +2071,51 @@ def rematerialize_frame_constants(document):
     load = re.compile(r'\s*(?:dead )?\$r(\d+) = LDD %stack\.(\d+), 0(?:, debug-location !\d+)?(?: :: .*)?')
     store = re.compile(r'\s*STD (?:killed )?\$r(\d+), %stack\.(\d+), 0(?:, debug-location !\d+)?(?: :: .*)?')
     immediate = re.compile(r'\s*STD_imm (-?\d+), %stack\.(\d+), 0(?:, debug-location !\d+)?(?: :: .*)?')
+    sizes = {}
+    if narrow_cells:
+        sizes = {int(m[1]): int(m[2]) for m in re.finditer(
+            r'^  - \{ id: (\d+),[^\n]*type: (?:default|spill-slot), offset: 0, size: ([148]), alignment: [148],', head, re.M)}
+        declared = set(sizes)
+        load = re.compile(r'\s*(?:dead )?\$[rw](\d+) = (?:LDD|LDW32|LDB32|LDB) %stack\.(\d+), 0(?:, implicit-def \$r\1)?(?:, debug-location !\d+)?(?: :: .*)?')
+        store = re.compile(r'\s*(?:STD|STW32|STB32) (?:killed )?\$[rw](\d+), %stack\.(\d+), 0(?:, debug-location !\d+)?(?: :: .*)?')
+        immediate = re.compile(r'\s*(?:STD_imm|STW_imm|STB_imm) (-?\d+), %stack\.(\d+), 0(?:, debug-location !\d+)?(?: :: .*)?')
+    def access_width(text):
+        if not (load.fullmatch(text) or store.fullmatch(text) or immediate.fullmatch(text)):
+            return None
+        opcode = re.search(r'\b(LDD|LDW32|LDB32|LDB|STD_imm|STW_imm|STB_imm|STD|STW32|STB32)\b', text)[1]
+        return 8 if opcode in {'LDD', 'STD', 'STD_imm'} else 4 if opcode in {'LDW32', 'STW32', 'STW_imm'} else 1
+
+    def complete_access(slot, text):
+        width = access_width(text)
+        return width is not None and (not narrow_cells or sizes[slot] == width)
+
+    def stored_expression(slot, expression):
+        if not narrow_cells or sizes[slot] == 8 or expression is None:
+            return expression
+        _, value, offsets = expression
+        if not re.fullmatch(r'-?\d+', value):
+            return None
+        value = (int(value) + sum(offsets)) & ((1 << (sizes[slot] * 8)) - 1)
+        return ('MOV_ri' if value < (1 << 31) else 'LD_imm64'), str(value), ()
+
     refs = {}
     for n, block in blocks.items():
         for i, line in enumerate(block['lines']):
             for slot in map(int, re.findall(r'%stack\.(\d+)', line)):
                 refs.setdefault(slot, []).append((n, i, line))
+    if narrow_cells:
+        # A physical spill cell can contain padding that no operation observes.
+        # Recover the value at its uniform access width, retaining every cell
+        # with a wider, shifted, escaping or otherwise unrecognized reference.
+        for slot in declared & refs.keys():
+            widths = {access_width(text) for _, _, text in refs[slot]}
+            if None not in widths and len(widths) == 1:
+                width = next(iter(widths))
+                if width <= sizes[slot]:
+                    sizes[slot] = width
     eligible = {s for s in declared & refs.keys() if all(
         not re.search(r'\b(?:volatile|atomic|undef)\b', text) and
-        (load.fullmatch(text) or store.fullmatch(text) or immediate.fullmatch(text))
+        complete_access(s, text)
         for _, _, text in refs[s])}
     if not eligible:
         return document, []
@@ -1951,6 +2130,8 @@ def rematerialize_frame_constants(document):
         n, end, reg = key
         for i in range(end - 1, -1, -1):
             text = blocks[n]['lines'][i]
+            if narrow_cells and reg <= 5 and re.search(r'\b(?:CALL|JAL)\w*\b', text):
+                return None, (), None
             if reg not in register_effects(text)[1]:
                 continue
             constant = re.fullmatch(r'\s*\$r\d+ = (LD_imm64|MOV_ri) (@[A-Za-z_.$][A-Za-z_.$0-9]*|-?\d+)(?:, debug-location !\d+)?', text)
@@ -2013,11 +2194,11 @@ def rematerialize_frame_constants(document):
             if ld and int(ld[2]) in eligible:
                 events[n].append((i, int(ld[2]), False, None))
             elif st and int(st[2]) in eligible:
-                events[n].append((i, int(st[2]), True, trace(n, i, int(st[1]))))
+                events[n].append((i, int(st[2]), True, stored_expression(int(st[2]), trace(n, i, int(st[1])))))
             elif imm and int(imm[2]) in eligible:
                 value = int(imm[1])
                 expression = ('MOV_ri', str(value), ()) if -(1 << 31) <= value < (1 << 31) else None
-                events[n].append((i, int(imm[2]), True, expression))
+                events[n].append((i, int(imm[2]), True, stored_expression(int(imm[2]), expression)))
     entry = next(iter(blocks))
     outgoing = {n: {} for n in blocks}
     incoming = {n: {} for n in blocks}
@@ -2054,7 +2235,15 @@ def rematerialize_frame_constants(document):
                 reg = load.fullmatch(text)[1]
                 debug = re.search(r', debug-location !\d+', text)
                 suffix = debug[0] if debug else ''
-                lines = [f'    $r{reg} = {opcode} {value}{suffix}']
+                implicit = re.search(r', implicit-def \$r\d+', text)
+                definition = implicit[0] if implicit else ''
+                if narrow_cells and sizes[slot] < 8 and re.search(r'= (?:LDW32|LDB32) ', text):
+                    word = int(value)
+                    if word >= (1 << 31):
+                        word -= 1 << 32
+                    lines = [f'    $w{reg} = MOV_ri_32 {word}{definition}{suffix}']
+                else:
+                    lines = [f'    $r{reg} = {opcode} {value}{definition}{suffix}']
                 lines.extend(f'    $r{reg} = ADD_ri $r{reg}, {offset}{suffix}' for offset in offsets)
                 replacements[n, i] = '\n'.join(lines)
                 changes.append(dict(slot=slot, block=n, instruction=i, opcode=opcode, value=value, offsets=offsets))
@@ -2638,7 +2827,7 @@ def rematerialize_comparison_spills(document):
 
 
 
-def rematerialize_frame_lifetimes(head, blocks, private, refs, trace, load, store, *, symbols_only=False):
+def rematerialize_frame_lifetimes(head, blocks, private, refs, trace, load, store, *, symbols_only=False, byte_root_slots=(), word_root_slots=()):
     """Reconstruct full-width lifetimes without changing other cell contents."""
     parents = {n: set() for n in blocks}
     for n, block in blocks.items():
@@ -2819,6 +3008,10 @@ def rematerialize_frame_lifetimes(head, blocks, private, refs, trace, load, stor
                 debug = re.search(r', debug-location !\d+', text)
                 suffix = debug[0] if debug else ''
                 lane, opcode = ('w', 'LDW32') if bits == 32 else ('r', 'LDD')
+                if root in byte_root_slots:
+                    opcode = 'LDB32' if bits == 32 else 'LDB'
+                elif root in word_root_slots:
+                    opcode = 'LDW32' if bits == 32 else 'LDW'
                 operand = reg
                 if symbol:
                     live = set().union(*(blocks[t]['liveins'] for t in blocks[a]['successors']))
@@ -2848,6 +3041,8 @@ def rematerialize_frame_lifetimes(head, blocks, private, refs, trace, load, stor
                     change = dict(slot=slot, root=root, offset=offset, bits=bits,
                                         store=dict(block=n, index=i), reloads=len(pending),
                                         **({'symbol': symbol} if symbol else {}),
+                                        **({'root_bytes': 1} if root in byte_root_slots else {}),
+                                        **({'root_bytes': 4} if root in word_root_slots else {}),
                                         **({"mask": expression_mask} if expression_mask is not None else {}))
                     plans.append((change, pending))
     # Retain the original contents of every reconstruction root. A dependent
@@ -2868,11 +3063,15 @@ def rematerialize_frame_lifetimes(head, blocks, private, refs, trace, load, stor
     return head + 'body:             |\n' + body + '\n', changes
 
 
-def rematerialize_frame_values(document, *, lifetimes=False, global_addresses=False):
+def rematerialize_frame_values(document, *, lifetimes=False, global_addresses=False,
+                               sparse_root_walk=False, byte_roots=False, word_roots=False):
     """Rebuild a private spill from an unchanged root, offset and optional symbol.
 
     Symbol recipes run after scalar lifetimes so their roots already use the
     retained snapshots. They keep a full-width scalar and a constant address.
+    byte_roots additionally permits complete zero-extended values from private
+    byte cells while retaining the arithmetic width and root write checks.
+    word_roots extends the same access contract to complete four-byte cells.
     """
     head, body = document.split('body:             |', 1)
     blocks = machine_blocks(body)
@@ -2888,6 +3087,41 @@ def rematerialize_frame_values(document, *, lifetimes=False, global_addresses=Fa
     private = {s for s, uses in refs.items() if all(direct.fullmatch(l) for _, _, l in uses)}
     load = re.compile(r'\s*(?:dead )?\$r(\d+) = LDD %stack\.(\d+), 0(?:, debug-location !\d+)?(?: :: .*)?')
     store = re.compile(r'\s*STD (?:killed )?\$r(\d+), %stack\.(\d+), 0(?:, debug-location !\d+)?(?: :: .*)?')
+    byte_load = re.compile(r'\s*(?:dead )?\$([rw])(\d+) = (LDB32|LDB) %stack\.(\d+), 0(?:, implicit-def \$r(\d+))?(?:, debug-location !\d+)?')
+    byte_store = re.compile(r'\s*(?:STB32 (?:killed )?\$w\d+|STB_imm -?\d+), %stack\.(\d+), 0(?:, debug-location !\d+)?')
+    byte_root_slots = set()
+    if byte_roots:
+        declared_bytes = set(map(int, re.findall(
+            r'^  - \{ id: (\d+),[^\n]*type: spill-slot, offset: 0, size: 1, alignment: 1,', head, re.M)))
+        def byte_access(text, slot):
+            written = byte_store.fullmatch(text)
+            if written:
+                return int(written[1]) == slot
+            read = byte_load.fullmatch(text)
+            return (read is not None and int(read[4]) == slot and
+                    (read[1], read[3]) in {('r', 'LDB'), ('w', 'LDB32')} and
+                    (read[5] is None or read[5] == read[2]))
+        byte_root_slots = {slot for slot in declared_bytes & refs.keys()
+                           if all(byte_access(text, slot) for _, _, text in refs[slot])}
+        private |= byte_root_slots
+
+    word_load = re.compile(r'\s*(?:dead )?\$([rw])(\d+) = (LDW32|LDW) %stack\.(\d+), 0(?:, implicit-def \$r(\d+))?(?:, debug-location !\d+)?')
+    word_store = re.compile(r'\s*(?:STW32 (?:killed )?\$w\d+|STW_imm -?\d+), %stack\.(\d+), 0(?:, debug-location !\d+)?')
+    word_root_slots = set()
+    if word_roots:
+        declared_words = set(map(int, re.findall(
+            r'^  - \{ id: (\d+),[^\n]*type: spill-slot, offset: 0, size: 4, alignment: 4,', head, re.M)))
+        def word_access(text, slot):
+            written = word_store.fullmatch(text)
+            if written:
+                return int(written[1]) == slot
+            read = word_load.fullmatch(text)
+            return (read is not None and int(read[4]) == slot and
+                    (read[1], read[3]) in {('r', 'LDW'), ('w', 'LDW32')} and
+                    (read[5] is None or read[5] == read[2]))
+        word_root_slots = {slot for slot in declared_words & refs.keys()
+                           if all(word_access(text, slot) for _, _, text in refs[slot])}
+        private |= word_root_slots
 
     def global_operand(n, end, reg):
         # Restrict symbol recovery to a local, full-width definition. The
@@ -2914,12 +3148,22 @@ def rematerialize_frame_values(document, *, lifetimes=False, global_addresses=Fa
             if reg not in register_effects(line)[1]:
                 continue
             match = load.fullmatch(line)
+            byte_match = byte_load.fullmatch(line) if byte_root_slots else None
+            word_match = word_load.fullmatch(line) if word_root_slots else None
             copy = re.match(r'\s*\$([rw])(\d+) = (?:COPY|MOV_rr) (?:killed )?\$([rw])(\d+)\b', line)
             add = re.fullmatch(r'\s*\$([rw])(\d+) = ADD_ri(_32)? (?:killed )?\$[rw](\d+), (-?\d+)(?:, debug-location !\d+)?', line)
             joined = re.fullmatch(r'\s*\$r\d+ = ADD_rr (?:killed )?\$r(\d+), (?:killed )?\$r(\d+)(?:, debug-location !\d+)?', line)
             masked = re.fullmatch(r'\s*\$([rw])(\d+) = AND_ri(_32)? (?:killed )?\$[rw](\d+), (-?\d+)(?:, debug-location !\d+)?', line)
             if match and int(match[2]) in private:
                 result = int(match[2]), 0, 64
+            elif (byte_match and int(byte_match[2]) == reg and
+                  int(byte_match[4]) in byte_root_slots):
+                # A complete private byte load zero-extends to the full value.
+                # Keep arithmetic width separate from the root's storage width.
+                result = int(byte_match[4]), 0, 64
+            elif (word_match and int(word_match[2]) == reg and
+                  int(word_match[4]) in word_root_slots):
+                result = int(word_match[4]), 0, 64
             elif copy:
                 result = yield n, i, int(copy[4])
                 if result and (copy[1] == 'w' or copy[3] == 'w'):
@@ -3009,7 +3253,8 @@ def rematerialize_frame_values(document, *, lifetimes=False, global_addresses=Fa
 
     if lifetimes:
         return rematerialize_frame_lifetimes(head, blocks, private, refs, trace, load, store,
-                                            symbols_only=global_addresses)
+                                            symbols_only=global_addresses, byte_root_slots=byte_root_slots,
+                                            word_root_slots=word_root_slots)
 
     changes, replacements, removed = [], {}, set()
     for slot in sorted(private):
@@ -3026,24 +3271,29 @@ def rematerialize_frame_values(document, *, lifetimes=False, global_addresses=Fa
         if root == slot or not -(1 << 31) <= offset < (1 << 31):
             continue
         # Every path to a reload must pass the spill and retain its frame root.
-        entry = next(iter(blocks))
-        queue, seen, valid = deque([(entry, 0)]), set(), True
         reloads = {(n, i) for n, i, _ in loads}
-        while queue and valid:
-            block, state = queue.popleft()
-            if (block, state) in seen:
-                continue
-            seen.add((block, state))
-            for j, text in enumerate(blocks[block]['lines']):
-                if (block, j) == (n, i):
-                    state = 1
-                elif text.lstrip().startswith('ST') and re.search(r'%stack\.' + str(root) + r'(?!\d)', text):
-                    if state:
-                        state = 2
-                if (block, j) in reloads and state != 1:
-                    valid = False
-                    break
-            queue.extend((target, state) for target in blocks[block]['successors'])
+        if sparse_root_walk:
+            from arm64_frame_layout import frame_root_lifetime_valid
+            valid = frame_root_lifetime_valid(blocks, (n, i), root, refs[root], reloads)
+        else:
+            entry = next(iter(blocks))
+            queue, seen, valid = deque([(entry, 0)]), set(), True
+            reloads = {(n, i) for n, i, _ in loads}
+            while queue and valid:
+                block, state = queue.popleft()
+                if (block, state) in seen:
+                    continue
+                seen.add((block, state))
+                for j, text in enumerate(blocks[block]['lines']):
+                    if (block, j) == (n, i):
+                        state = 1
+                    elif text.lstrip().startswith('ST') and re.search(r'%stack\.' + str(root) + r'(?!\d)', text):
+                        if state:
+                            state = 2
+                    if (block, j) in reloads and state != 1:
+                        valid = False
+                        break
+                queue.extend((target, state) for target in blocks[block]['successors'])
         if not valid:
             continue
         removed.add((n, i))
@@ -3053,12 +3303,18 @@ def rematerialize_frame_values(document, *, lifetimes=False, global_addresses=Fa
             suffix = debug[0] if debug else ''
             width = 'w' if bits == 32 else 'r'
             opcode = 'LDW32' if bits == 32 else 'LDD'
+            if root in byte_root_slots:
+                opcode = 'LDB32' if bits == 32 else 'LDB'
+            elif root in word_root_slots:
+                opcode = 'LDW32' if bits == 32 else 'LDW'
             replacement = [f'    ${width}{reg} = {opcode} %stack.{root}, 0{suffix}']
             if offset:
                 opcode = 'ADD_ri_32' if bits == 32 else 'ADD_ri'
                 replacement.append(f'    ${width}{reg} = {opcode} killed ${width}{reg}, {offset}{suffix}')
             replacements[block, j] = '\n'.join(replacement)
-        changes.append(dict(slot=slot, root=root, offset=offset, bits=bits))
+        changes.append(dict(slot=slot, root=root, offset=offset, bits=bits,
+                            **({'root_bytes': 1} if root in byte_root_slots else {}),
+                            **({'root_bytes': 4} if root in word_root_slots else {})))
     # Keep declarations until after rewriting: other reconstructed values may
     # use a retained cell as their root.
     roots = {c['root'] for c in changes}
@@ -3283,10 +3539,11 @@ def clear_dead_iter_next_state(document):
         ml = load_pat.search(code)
         ms = store_pat.search(code)
         if (ml or ms) and not re.search(r'\b(?:volatile|atomic|undef)\b', code):
-            if ms and ms[1] in ('STD', 'STD_imm'):
+            if ms and ms[1] in ('STD', 'STD_imm', 'STW32', 'STW_imm'):
                 s, off = int(ms[3]), int(ms[4])
-                if s in eligible_slots and off % 8 == 0 and off + 8 <= slot_sizes[s]:
-                    stored_cells.add((s, off))
+                cell_off = off & ~7
+                if s in eligible_slots and cell_off + 8 <= slot_sizes[s]:
+                    stored_cells.add((s, cell_off))
         else:
             eligible_slots -= refs
     cell_list = sorted(c for c in stored_cells if c[0] in eligible_slots)
@@ -3444,6 +3701,7 @@ def clear_dead_iter_next_state(document):
         out_lines.append(line)
     return head + 'body:             |' + '\n'.join(out_lines) + '\n', changes
 
+
 def frame_allocation(clang, source, lowered, obj, run, *, arch, flags,
                      compiler_state=None):
     def tool(command, output):
@@ -3507,7 +3765,7 @@ def frame_allocation(clang, source, lowered, obj, run, *, arch, flags,
             document, narrowed = narrow_scalar_storage(document)
             if narrowed:
                 changes.append(dict(document=index, narrowed_frame_cells=narrowed))
-            document, rematerialized = rematerialize_frame_values(document)
+            document, rematerialized = rematerialize_frame_values(document, sparse_root_walk=True)
             if rematerialized:
                 changes.append(dict(document=index, rematerialized_frame_cells=rematerialized))
             document, reused = reuse_frame_storage(document)
@@ -3537,6 +3795,19 @@ def frame_allocation(clang, source, lowered, obj, run, *, arch, flags,
         # Preserve the full local names when parsing it back.
         command.extend(['-basic-block-sections=labels',
                         '-non-global-value-max-name-size=4294967295'])
+        from arm64_frame_layout import compact_large_frame, compact_arm64_mir_locations
+        compact_large_frame(source, before, shaped, command, tool, changes)
+        documents = shaped.read_text().split('\n---\n')
+        for index, document in enumerate(documents):
+            if 'body:             |' not in document:
+                continue
+            documents[index], dead_pure = remove_dead_pure_definitions(documents[index])
+            if dead_pure:
+                changes.append(dict(document=index, dead_pure_definitions=dead_pure))
+            documents[index], iter_cleared = clear_dead_iter_next_state(documents[index])
+            if iter_cleared:
+                changes.append(dict(document=index, iter_next_cleared=iter_cleared))
+        shaped.write_text(compact_arm64_mir_locations('\n---\n'.join(documents)))
     tool([*command, '-start-before=prologepilog', '-filetype=obj', shaped, '-o', obj], obj)
     return changes
 
@@ -7356,10 +7627,11 @@ class Arm64RangeProvenance:
         self.nonstack_fills = {pc for (context, pc), state in (source_states or {}).items()
                               if state.aliases[0] is False} if not packet and not any(
                                   context for context, _ in (source_states or {})) else set()
-
+        # Other callback PCs do not erase this PC's unique top-level facts.
+        # A PC shared with callbacks keeps its original representation.
+        callback_pcs = {pc for context, pc in (source_states or {}) if context}
         self.nonstack_states = {pc: state for (context, pc), state in (source_states or {}).items()
-                                if not context} if not any(
-                                    context for context, _ in (source_states or {})) else {}
+                                if not context and pc not in callback_pcs}
 
         self.nonstack_fill_bounds = {}
         for pc in self.nonstack_fills:
@@ -8326,6 +8598,38 @@ class Arm64RangeProvenance:
                     ])
                     fused.update((branch.addr, address.addr))
                     return True
+        # Keep the native full-width AND result as the following ADD operand.
+        # One scalar carries its interval across the existing pointer dispatch.
+        if (insn.mnemonic == 'and' and len(insn.operands) == 3
+                and all(r.startswith('x') and r[1:].isdigit() for r in insn.operands[:2])
+                and insn.operands[2].startswith('#') and index + 1 < len(self.insns)):
+            address = self.insns[index + 1]
+            if (address.mnemonic == 'add' and len(address.operands) == 3
+                    and all(r.startswith('x') and r[1:].isdigit() for r in address.operands)
+                    and address.operands[2] == insn.operands[0]
+                    and address.operands[1] != insn.operands[0]
+                    and address.addr == insn.addr + 4 and address.addr not in self.incoming
+                    and not any(i.mnemonic == 'adr' and len(i.operands) == 2 and
+                                self.isa.branch_target(i.operands[1]) == address.addr
+                                for i in self.insns)):
+                masked, source = map(self.isa.reg_const, insn.operands[:2])
+                dst, base = map(self.isa.reg_const, address.operands[:2])
+                mask = self.isa.parse_imm(insn.operands[2]) & ((1 << 64) - 1)
+                lines.extend([
+                    f'\t/* 0x{insn.addr:x}: native AND; 0x{address.addr:x}: native ADD. */',
+                    '\t{',
+                    f'\t\t__u64 __a64_mask_add_value = ARM64_SIM_L_READ_REG({source}) & {mask}ULL;',
+                    f'\t\tARM64_SIM_L_WRITE_REG_WIDTH({masked}, __a64_mask_add_value, ARM64_WIDTH_64);',
+                    f'{self.isa.label(address.addr)}:',
+                    f'\t\t__u8 __a64_mask_add_tag = ARM64_SIM_L_REG_TAG({base});',
+                    '\t\tif (KPROG_ARM64_ALU_USE_POINTER(ARM64_WIDTH_64, ARM64_ALU_ADD, 0, __a64_mask_add_tag == ARM64_SIM_TAG_SCALAR))',
+                    f'\t\t\tARM64_SIM_L_WRITE_REG_PTR_TAG({dst}, KPROG_PTR_ADD64_BITS(ARM64_SIM_L_READ_REG_PTR({base}), __a64_mask_add_value), KPROG_PTR_ADD64_TAG(__a64_mask_add_tag));',
+                    '\t\telse',
+                    f'\t\t\tARM64_SIM_L_WRITE_REG_WIDTH({dst}, ARM64_SIM_L_READ_REG({base}) + __a64_mask_add_value, ARM64_WIDTH_64);',
+                    '\t}',
+                ])
+                fused.add(address.addr)
+                return True
         # Keep a native W mask as the scalar operand of its next ADD.
         # This retains the mask's nonnegative range at memory-call sites.
         if (insn.mnemonic == 'and' and len(insn.operands) == 3
@@ -8452,6 +8756,15 @@ class Arm64RangeProvenance:
         if (insn.mnemonic == 'add' and len(insn.operands) == 3
                 and all(r.startswith('x') and r[1:].isdigit() for r in insn.operands)):
             dst, lhs, rhs = map(self.isa.reg_const, insn.operands)
+            state = self.nonstack_states.get(insn.addr)
+            registers = [self.isa.target_register(x) for x in insn.operands[1:]]
+            raw_base = state is not None and all(
+                state.aliases[r] is False and not state.ghost[r] for r in registers)
+            # Both proved non-stack operands already hold native bits. Keep
+            # the offset's interval as well as the base's pointer provenance.
+            if raw_base:
+                lines.extend(['#undef ARM64_SIM_L_KNOWN_NONSTACK_REG',
+                              f'#define ARM64_SIM_L_KNOWN_NONSTACK_REG(REG) ((REG) == {lhs} || (REG) == {rhs})'])
             lines.extend([
                 f'	/* 0x{insn.addr:x}: {self.isa.c_comment(insn.raw)} */',
                 f'	if (ARM64_SIM_L_REG_TAG({lhs}) == ARM64_SIM_TAG_SCALAR &&',
@@ -8460,11 +8773,15 @@ class Arm64RangeProvenance:
                 '	else',
                 f'		ARM64_SIM_RUN_KNOWN_OP3(ARM64_OP_ALU_REG, {dst}, {lhs}, {rhs}, ARM64_REG_NONE, ARM64_WIDTH_64, ARM64_AUX_ALU(ARM64_ALU_ADD, ARM64_MOD_NONE, 0), 0);',
             ])
+            if raw_base:
+                lines.extend(['#undef ARM64_SIM_L_KNOWN_NONSTACK_REG',
+                              '#define ARM64_SIM_L_KNOWN_NONSTACK_REG(REG) ((REG) == ARM64_SIM_L_KNOWN_NONSTACK_BASE)'])
             return True
         # A must-nonstack base excludes only the stack dispatch arm. All
         # other tags retain the ordinary instruction and recovery routes.
         if (insn.mnemonic in {'ldr', 'ldrb', 'ldrh', 'ldrsb', 'ldrsh', 'ldrsw',
-                              'str', 'strb', 'strh'} and len(insn.operands) == 2
+                              'ldur', 'ldurb', 'ldurh',
+                              'str', 'strb', 'strh', 'stur', 'sturb', 'sturh'} and len(insn.operands) == 2
                 or insn.mnemonic == 'stp' and len(insn.operands) == 3):
             state = self.nonstack_states.get(insn.addr)
             memory_operand = len(insn.operands) - 1
@@ -8575,16 +8892,25 @@ class Arm64RangeProvenance:
             if index + 1 < len(self.insns) and len(insn.operands) == 2:
                 branch = self.insns[index + 1]
                 signed_ops = {'b.lt': '<', 'b.ge': '>=', 'b.le': '<=', 'b.gt': '>'}
-                if (branch.mnemonic in signed_ops
+                unsigned_ops = {'b.hi': '>', 'b.ls': '<=', 'b.lo': '<',
+                                'b.cc': '<', 'b.hs': '>=', 'b.cs': '>='}
+                edge_ops = {**signed_ops, **unsigned_ops}
+                if (branch.mnemonic in edge_ops
                         and branch.addr not in self.incoming
                         and branch.addr not in self.branches):
                     imm = self.isa.parse_imm(insn.operands[1])
-                    if 0 <= imm < (1 << 31):
+                    signed = branch.mnemonic in signed_ops
+                    if 0 <= imm < (1 << (31 if signed else 32)):
                         target_lbl = self.isa.label(self.isa.branch_target(branch.operands[0]))
-                        op = signed_ops[branch.mnemonic]
+                        op = edge_ops[branch.mnemonic]
+                        cast = '(__s32)(__u32)' if signed else '(__u32)'
+                        literal = str(imm) if signed else f'{imm}U'
+                        # Read the architectural operand again, so the edge
+                        # constrains that value rather than only its NZCV
+                        # shadow. W comparison leaves all upper X bits intact.
                         lines.extend([
                             f'{self.isa.label(branch.addr)}:',
-                            f'\tif ((__s32)(__u32)ARM64_SIM_L_READ_REG({enc.dst}) {op} {imm}) goto {target_lbl};',
+                            f'\tif ({cast}ARM64_SIM_L_READ_REG({enc.dst}) {op} {literal}) goto {target_lbl};',
                         ])
                         fused.add(branch.addr)
             return True
@@ -11639,11 +11965,1064 @@ def arm64_copy_tail_entries(insns, *, isa, incoming, predecessors):
     return rewrites
 
 
+def _arm64_indexed_qword_loops(plan, insns, *, isa, incoming, predecessors):
+    """Count stride-eight copies when native definitions bound their length."""
+    by_addr = {i.addr: n for n, i in enumerate(insns)}
+    reverse = {i.addr: set() for i in insns}
+    for n, i in enumerate(insns):
+        if i.mnemonic not in {'b', 'ret'} and n + 1 < len(insns):
+            reverse[insns[n + 1].addr].add(i.addr)
+        if not i.reloc_symbol and (i.mnemonic == 'b' or i.mnemonic.startswith('b.') or
+                                  i.mnemonic in {'cbz', 'cbnz', 'tbz', 'tbnz'}):
+            target = isa.branch_target(i.operands[-1])
+            if target in reverse:
+                reverse[target].add(i.addr)
+
+    def writes(i, reg):
+        destinations = i.operands[:2 if i.mnemonic == 'ldp' else 1] if i.mnemonic in isa.GPR_WRITE_OPS else ()
+        if any(isa.reg_const(r) == reg for r in destinations):
+            return True
+        for idx, op in enumerate(i.operands):
+            is_pre = '!' in op and op.startswith('[')
+            is_post = (op.startswith('[') and op.endswith(']') and
+                       idx + 1 == len(i.operands) - 1 and i.operands[idx + 1].startswith('#'))
+            is_split = op.startswith('[') and not op.endswith(']')
+            if is_pre or is_post or is_split:
+                m = re.match(r'^\[(x\d+|sp)\b', op)
+                if m is None or isa.reg_const(m.group(1)) == reg:
+                    return True
+        return False
+
+    def guarded_upper(branch, successor, reg, low_word):
+        conditions = {'b.ls': (True, 0), 'b.cc': (True, -1), 'b.lo': (True, -1),
+                      'b.eq': (True, 0), 'b.hi': (False, 0), 'b.cs': (False, -1),
+                      'b.hs': (False, -1), 'b.ne': (False, 0)}
+        if branch.mnemonic not in conditions or branch.reloc_symbol:
+            return None
+        taken, adjustment = conditions[branch.mnemonic]
+        target = isa.branch_target(branch.operands[-1])
+        position = by_addr[branch.addr]
+        if position + 1 >= len(insns) or target == insns[position + 1].addr:
+            return None
+        if (successor == target) != taken:
+            return None
+        # Only flag-preserving moves/stores may separate CMP and its edge.
+        # An alternate entry after CMP cannot inherit its comparison fact.
+        for k in range(position - 1, -1, -1):
+            if insns[k + 1].addr in incoming:
+                return None
+            compare = insns[k]
+            if compare.mnemonic == 'cmp':
+                if (len(compare.operands) < 2 or isa.reg_const(compare.operands[0]) != reg or
+                        not compare.operands[1].startswith('#') or
+                        compare.operands[0].startswith('w') and not low_word):
+                    return None
+                limit = isa.parse_shifted_imm(compare.operands, 1) + adjustment
+                return limit if 0 <= limit < (1 << 23) else None
+            if compare.mnemonic not in {'mov', 'str', 'strb', 'strh', 'stp', 'nop'} or writes(compare, reg):
+                return None
+        return None
+
+    _cycle_invariant = object()
+
+    def upper_before(pc, reg, seen, low_word=False, pass_seen=frozenset()):
+        key = pc, reg, low_word
+        if pc in pass_seen:
+            return _cycle_invariant
+        if key in seen or not reverse[pc]:
+            return None
+        seen = seen | {key}
+        next_pass_seen = pass_seen | {pc}
+        bounds = []
+        saw_cycle = False
+        for pred in reverse[pc]:
+            i = insns[by_addr[pred]]
+            guard = guarded_upper(i, pc, reg, low_word)
+            if guard is not None:
+                bounds.append(guard)
+                continue
+            if i.mnemonic in {'bl', 'blr'}:
+                if (i.mnemonic != 'bl' or not i.reloc_symbol or
+                        not (isa.is_helper_symbol(i.reloc_symbol) or isa.is_kfunc_symbol(i.reloc_symbol) or
+                             i.reloc_symbol in {'memset', 'memcpy', 'memmove'}) or
+                        reg not in {isa.reg_const('x' + str(n)) for n in range(19, 29)}):
+                    return None
+            if writes(i, reg):
+                if i.mnemonic == 'and' and i.operands[-1].startswith('#'):
+                    bound = isa.parse_imm(i.operands[-1])
+                elif i.mnemonic == 'mov' and i.operands[1].startswith('#'):
+                    bound = isa.parse_imm(i.operands[1])
+                elif i.mnemonic == 'mov':
+                    operand = i.operands[1]
+                    bound = 0 if operand in {'wzr', 'xzr'} else upper_before(pred, isa.reg_const(operand), seen, low_word or i.operands[0].startswith('w'))
+                elif i.mnemonic == 'csel' and len(i.operands) == 4:
+                    dst_op, t_op, f_op, csel_cond = i.operands
+                    lw = low_word or dst_op.startswith('w')
+                    # Check if a preceding CMP/SUBS clamps one arm of CSEL (e.g. cmp/subs w21, #0xff; mov w8, #0xff; csel w2, w21, w8, cc).
+                    clamped = {}
+                    clamped_arm = 0 if csel_cond in {'cc', 'lo', 'ls'} else (1 if csel_cond in {'hi', 'cs', 'hs'} else None)
+                    clamped_op = (t_op, f_op)[clamped_arm] if clamped_arm is not None else None
+                    if clamped_op and clamped_op not in {'wzr', 'xzr'}:
+                        clamped_reg = isa.reg_const(clamped_op)
+                        pos = by_addr[pred]
+                        for k in range(pos - 1, -1, -1):
+                            if insns[k + 1].addr in incoming:
+                                break
+                            c_i = insns[k]
+                            if ((c_i.mnemonic == 'cmp' and len(c_i.operands) >= 2) or
+                                    (c_i.mnemonic == 'subs' and len(c_i.operands) >= 3)):
+                                op_idx = 0 if c_i.mnemonic == 'cmp' else 1
+                                imm_idx = op_idx + 1
+                                c_reg = isa.reg_const(c_i.operands[op_idx])
+                                c_narrow = c_i.operands[op_idx].startswith('w')
+                                if c_reg == clamped_reg and (not c_narrow or lw) and c_i.operands[imm_idx].startswith('#'):
+                                    lim = isa.parse_shifted_imm(c_i.operands, imm_idx)
+                                    if csel_cond in {'cc', 'lo', 'cs', 'hs'} and 1 <= lim < (1 << 23):
+                                        clamped[clamped_arm] = lim - 1
+                                    elif csel_cond in {'ls', 'hi'} and 0 <= lim < (1 << 23):
+                                        clamped[clamped_arm] = lim
+                                break
+                            if (c_i.mnemonic in {'adds', 'subs', 'ands', 'bics', 'adcs', 'sbcs', 'ngcs', 'cmp', 'cmn', 'tst', 'ccmp', 'ccmn', 'b', 'bl', 'blr', 'br', 'ret', 'cbz', 'cbnz', 'tbz', 'tbnz'} or c_i.mnemonic.startswith('b.') or writes(c_i, clamped_reg)):
+                                break
+                    values = []
+                    for arm_idx, operand in enumerate((t_op, f_op)):
+                        if arm_idx in clamped:
+                            values.append(clamped[arm_idx])
+                        elif operand in {'wzr', 'xzr'}:
+                            values.append(0)
+                        else:
+                            v = upper_before(pred, isa.reg_const(operand), seen, lw)
+                            values.append(None if v is _cycle_invariant else v)
+                    bound = max(values) if values and all(v is not None for v in values) else None
+                else:
+                    return None
+                if bound is _cycle_invariant:
+                    return None
+                if bound is not None and i.operands[0].startswith('w'):
+                    bound = bound & 0xffffffff if i.mnemonic in {'and', 'mov'} else min(bound, 0xffffffff)
+            else:
+                bound = upper_before(pred, reg, seen, low_word, next_pass_seen)
+            if bound is _cycle_invariant:
+                saw_cycle = True
+                continue
+            if bound is None or not 0 <= bound < (1 << 23):
+                return None
+            bounds.append(bound)
+        if not bounds:
+            return _cycle_invariant if saw_cycle else None
+        return max(bounds)
+
+    for n in range(1, len(insns) - 6):
+        load, store, temp, step, compare, back = insns[n:n + 6]
+        if [i.mnemonic for i in insns[n:n + 6]] != ['ldr', 'str', 'add', 'add', 'cmp', 'b.ls']:
+            continue
+        counter, value = step.operands[0], load.operands[0]
+        if (not re.fullmatch(r'x\d+', counter) or not re.fullmatch(r'x\d+', value) or
+                step.operands != (counter, counter, '#0x8') or
+                temp.operands != (value, counter, '#0x10') or
+                len(compare.operands) != 2 or compare.operands[0] != value or
+                not re.fullmatch(r'x\d+', compare.operands[1]) or
+                store.operands[0] != value or
+                isa.branch_target(back.operands[0]) != load.addr or
+                any(b.addr != a.addr + 4 for a, b in zip(insns[n:n + 5], insns[n + 1:n + 6]))):
+            continue
+        regs = {isa.reg_const(r) for r in (counter, value, compare.operands[1])}
+        if len(regs) != 3:
+            continue
+        memories = [re.fullmatch(r'\[(x\d+), ' + re.escape(counter) + r'\]', i.operands[1]) for i in (load, store)]
+        if any(m is None or isa.reg_const(m[1]) in regs for m in memories):
+            continue
+        body = {i.addr for i in insns[n:n + 6]}
+        if any(i.mnemonic == 'bl' and not i.reloc_symbol and
+               isa.branch_target(i.operands[0]) in body for i in insns):
+            continue
+        if (reverse[load.addr] != {insns[n - 1].addr, back.addr} or
+                any(reverse[i.addr] != {insns[k - 1].addr} or predecessors.get(i.addr, set()) - body
+                    for k, i in enumerate(insns[n + 1:n + 6], n + 1))):
+            continue
+        initialized = False
+        for i in reversed(insns[:n]):
+            if writes(i, isa.reg_const(counter)):
+                initialized = i.mnemonic == 'mov' and i.operands in {(counter, 'xzr'), ('w' + counter[1:], 'wzr')}
+                break
+            if i.addr in incoming or i.mnemonic in {'b', 'bl', 'blr', 'ret'} or i.mnemonic.startswith('b.') or i.mnemonic in {'cbz', 'cbnz', 'tbz', 'tbnz'}:
+                break
+        upper = upper_before(insns[n - 1].addr, isa.reg_const(compare.operands[1]), set()) if initialized else None
+        if upper is None or upper is _cycle_invariant:
+            continue
+        original = list(range(n, n + 6))
+        positions = [k for k in range(len(plan) - 5) if plan[k:k + 6] == original]
+        if len(positions) != 1:
+            continue
+        exit_label = isa.label(insns[n + 6].addr)
+        enc = isa.encode(compare, {}, {})
+        replacement = ['#if defined(__bpf__) || defined(__BPF__)',
+                       '{ int __a64_qword_iter;',
+                       f'bpf_for(__a64_qword_iter, 0, {max(1, upper // 8)}) {{',
+                       ('header', n, f'ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(counter)}, (__u64)__a64_qword_iter * 8ULL, ARM64_WIDTH_64);'),
+                       *range(n + 1, n + 4),
+                       ('branch', n + 4, f'ARM64_SIM_RUN_KNOWN_OP3({enc.op}, {enc.dst}, {enc.src}, {enc.src2}, {enc.src3}, {enc.width}, {enc.aux}, {enc.imm});'),
+                       ('branch', n + 5, f'if (!ARM64_SIM_L_EVAL_COND(ARM64_COND_LS)) goto {exit_label};'),
+                       '}', f'goto {exit_label};', '}', '#else', *original, '#endif']
+        pos = positions[0]
+        plan[pos:pos + 6] = replacement
+    # The word-index form compares counter+16, then restores counter+8
+    # before testing LS. Its CMP flags survive MOV and remain live at exit.
+    for n in range(1, len(insns) - 7):
+        load, store, advance, endpoint, compare, move, back = insns[n:n + 7]
+        if [i.mnemonic for i in insns[n:n + 7]] != ['ldr', 'str', 'add', 'add', 'cmp', 'mov', 'b.ls']:
+            continue
+        counter, temporary = endpoint.operands[0], advance.operands[0]
+        if (not re.fullmatch(r'w\d+', counter) or not re.fullmatch(r'w\d+', temporary) or
+                load.operands[0] != 'x' + temporary[1:] or store.operands[0] != load.operands[0] or
+                advance.operands != (temporary, counter, '#0x8') or
+                endpoint.operands != (counter, counter, '#0x10') or
+                len(compare.operands) != 2 or compare.operands[0] != counter or
+                not re.fullmatch(r'w\d+', compare.operands[1]) or
+                move.operands != (counter, temporary) or
+                isa.branch_target(back.operands[0]) != load.addr or
+                any(b.addr != a.addr + 4 for a, b in zip(insns[n:n + 6], insns[n + 1:n + 7]))):
+            continue
+        regs = {isa.reg_const(r) for r in (counter, temporary, compare.operands[1])}
+        if len(regs) != 3:
+            continue
+        memories = [re.fullmatch(r'\[(x\d+), ' + re.escape(counter) + r', uxtw\]', i.operands[1])
+                    for i in (load, store)]
+        if any(m is None or isa.reg_const(m[1]) in regs for m in memories):
+            continue
+        body = {i.addr for i in insns[n:n + 7]}
+        if any(i.mnemonic == 'bl' and not i.reloc_symbol and
+               isa.branch_target(i.operands[0]) in body for i in insns):
+            continue
+        if (reverse[load.addr] != {insns[n - 1].addr, back.addr} or
+                any(reverse[i.addr] != {insns[k - 1].addr} or predecessors.get(i.addr, set()) - body
+                    for k, i in enumerate(insns[n + 1:n + 7], n + 1))):
+            continue
+        initialized = False
+        for i in reversed(insns[:n]):
+            if writes(i, isa.reg_const(counter)):
+                initialized = (i.mnemonic == 'mov' and
+                               i.operands in {(counter, 'wzr'), ('x' + counter[1:], 'xzr')})
+                break
+            if (i.addr in incoming or i.mnemonic in {'b', 'bl', 'blr', 'ret'} or
+                    i.mnemonic.startswith('b.') or i.mnemonic in {'cbz', 'cbnz', 'tbz', 'tbnz'}):
+                break
+        upper = upper_before(insns[n - 1].addr, isa.reg_const(compare.operands[1]), set(), True) if initialized else None
+        if upper is None:
+            continue
+        original = list(range(n, n + 7))
+        positions = [k for k in range(len(plan) - 6) if plan[k:k + 7] == original]
+        if len(positions) != 1:
+            continue
+        exit_label = isa.label(insns[n + 7].addr)
+        enc = isa.encode(compare, {}, {})
+        replacement = ['#if defined(__bpf__) || defined(__BPF__)',
+                       '{ int __a64_word_qword_iter; __u32 __a64_word_last = 0;',
+                       f'bpf_for(__a64_word_qword_iter, 0, {max(1, upper // 8)}) {{',
+                       '__a64_word_last = (__u32)__a64_word_qword_iter;',
+                       ('header', n, f'ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(counter)}, (__u32)__a64_word_qword_iter * 8U, ARM64_WIDTH_32);'),
+                       *range(n + 1, n + 4),
+                       ('branch', n + 4, f'ARM64_SIM_RUN_KNOWN_OP3({enc.op}, {enc.dst}, {enc.src}, {enc.src2}, {enc.src3}, {enc.width}, {enc.aux}, {enc.imm});'),
+                       n + 5,
+                       ('branch', n + 6, 'if (!ARM64_SIM_L_EVAL_COND(ARM64_COND_LS)) break;'),
+                       '}',
+                       '__u32 __a64_word_end = (__a64_word_last + 1U) * 8U;',
+                       f'ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(temporary)}, __a64_word_end, ARM64_WIDTH_32);',
+                       f'ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(counter)}, __a64_word_end, ARM64_WIDTH_32);',
+                       f'goto {exit_label};', '}', '#else', *original, '#endif']
+        pos = positions[0]
+        plan[pos:pos + 7] = replacement
+    return plan
+
+
+def _arm64_literal_countdowns(plan, insns, *, isa, incoming, predecessors):
+    """Use exact literal W countdown values, including the final zero round."""
+    by_addr = {i.addr: n for n, i in enumerate(insns)}
+    edges = {i.addr: set() for i in insns}
+    for n, i in enumerate(insns):
+        if i.mnemonic not in {'b', 'ret'} and n + 1 < len(insns):
+            edges[i.addr].add(insns[n + 1].addr)
+        if not i.reloc_symbol and (i.mnemonic == 'b' or i.mnemonic.startswith('b.') or
+                                  i.mnemonic in {'cbz', 'cbnz', 'tbz', 'tbnz'}):
+            edges[i.addr].add(isa.branch_target(i.operands[-1]))
+
+    def writes(i, reg):
+        # Native calls preserve X19..X28. Other destination writes and
+        # memory writeback must still be included in the recurrence proof.
+        destinations = i.operands[:2 if i.mnemonic == 'ldp' else 1] if i.mnemonic in isa.GPR_WRITE_OPS else ()
+        return (any(isa.reg_const(r) == reg for r in destinations) or
+                any('!' in op or (op.startswith('[') and not op.endswith(']')) for op in i.operands))
+
+    for end, back in enumerate(insns):
+        if back.mnemonic != 'cbnz' or back.reloc_symbol or end < 3:
+            continue
+        begin = by_addr.get(isa.branch_target(back.operands[-1]))
+        if begin is None or begin >= end - 2 or end + 1 == len(insns):
+            continue
+        header, sub, move = insns[begin], insns[end - 2], insns[end - 1]
+        counter = back.operands[0]
+        if (not re.fullmatch(r'w(?:19|2[0-8])', counter) or
+                header.mnemonic != 'mov' or len(header.operands) != 2 or
+                header.operands[0] != counter or not re.fullmatch(r'w\d+', header.operands[1])):
+            continue
+        seed = header.operands[1]
+        if (isa.reg_const(seed) == isa.reg_const(counter) or sub.mnemonic != 'sub' or
+                sub.operands != (seed, counter, '#0x1') or move.mnemonic != 'mov' or
+                len(move.operands) != 2 or not all(re.fullmatch(r'x(?:19|2[0-8])', r) for r in move.operands)):
+            continue
+        body = {i.addr for i in insns[begin:end + 1]}
+        if any(i.mnemonic == 'bl' and not i.reloc_symbol and
+               isa.branch_target(i.operands[0]) in body for i in insns):
+            continue
+        def outside_entries(i):
+            outside = predecessors.get(i.addr, set()) - body
+            previous = insns[by_addr[i.addr] - 1]
+            # Rendering marks every call return with a None predecessor.
+            # A modeled helper returns to its immediate successor; that
+            # edge already belongs to this single-entry native loop.
+            if (previous.addr + 4 == i.addr and previous.mnemonic == 'bl' and
+                    previous.reloc_symbol and
+                    (isa.is_helper_symbol(previous.reloc_symbol) or isa.is_kfunc_symbol(previous.reloc_symbol))):
+                outside = outside - {None}
+            return outside
+        if (any(writes(i, isa.reg_const(counter)) for i in insns[begin + 1:end]) or
+                any(outside_entries(i) for i in insns[begin + 1:end + 1]) or
+                any(target <= i.addr and target in body
+                    for i in insns[begin:end] for target in edges[i.addr]) or
+                any(i.mnemonic in {'blr', 'ret'} or
+                    i.mnemonic == 'bl' and (not i.reloc_symbol or
+                        not (isa.is_helper_symbol(i.reloc_symbol) or isa.is_kfunc_symbol(i.reloc_symbol)))
+                    for i in insns[begin:end])):
+            continue
+        # All external edges enter the header. The seed is a literal built
+        # by MOV/MOVK on its straight-line predecessor path.
+        if any(pc not in body and target in body and target != header.addr
+               for pc, targets in edges.items() for target in targets):
+            continue
+        if {pc for pc, targets in edges.items() if pc not in body and header.addr in targets} != {insns[begin - 1].addr}:
+            continue
+        reachable, pending = set(), [header.addr]
+        while pending:
+            pc = pending.pop()
+            if pc == sub.addr or pc not in body or pc in reachable:
+                continue
+            reachable.add(pc)
+            pending.extend(edges[pc])
+        if back.addr in reachable:
+            continue
+        literal, patches = None, []
+        for i in reversed(insns[:begin]):
+            if i.mnemonic in {'b', 'bl', 'blr', 'ret', 'cbz', 'cbnz', 'tbz', 'tbnz'} or i.mnemonic.startswith('b.'):
+                break
+            if writes(i, isa.reg_const(seed)):
+                if i.mnemonic == 'movk' and i.operands[0] == seed:
+                    shift = int(i.operands[2].split('#')[1], 0) if len(i.operands) == 3 else 0
+                    patches.append((shift, isa.parse_imm(i.operands[1])))
+                elif i.mnemonic == 'mov' and i.operands[0] == seed and i.operands[1].startswith('#'):
+                    literal = isa.parse_imm(i.operands[1]) & 0xffffffff
+                    for shift, value in reversed(patches):
+                        literal = (literal & ~(0xffff << shift)) | (value << shift)
+                    break
+                else:
+                    break
+            if i.addr in incoming:
+                break
+        if literal is None or not 0 <= literal < (1 << 23):
+            continue
+        original = list(range(begin, end + 1))
+        positions = [n for n in range(len(plan) - len(original) + 1)
+                     if plan[n:n + len(original)] == original]
+        if len(positions) != 1:
+            continue
+        exit_label = isa.label(insns[end + 1].addr)
+        replacement = ['#if defined(__bpf__) || defined(__BPF__)',
+                       '{ int __a64_countdown_iter;',
+                       f'bpf_for(__a64_countdown_iter, 0, {literal + 1}) {{',
+                       ('header', begin,
+                        f'ARM64_SIM_L_WRITE_REG_WIDTH({isa.reg_const(seed)}, '
+                        f'{literal}U - (__u32)__a64_countdown_iter, ARM64_WIDTH_32);')]
+        replacement.extend(range(begin + 1, end))
+        replacement.append(('branch', end,
+                            f'if (!ARM64_SIM_L_READ_REG({isa.reg_const(counter)})) goto {exit_label};'))
+        replacement.extend(['}', f'goto {exit_label};', '}', '#else', *original, '#endif'])
+        pos = positions[0]
+        plan[pos:pos + len(original)] = replacement
+    return plan
+
+
+def _arm64_multi_latch_counted_loops(plan, insns, *, isa, incoming, predecessors):
+    """Retain native exits while deriving a callee-saved induction at each header."""
+    by_addr = {i.addr: n for n, i in enumerate(insns)}
+    edges = {i.addr: set() for i in insns}
+    for n, i in enumerate(insns):
+        if i.mnemonic not in {'b', 'br', 'ret'} and n + 1 < len(insns):
+            edges[i.addr].add(insns[n + 1].addr)
+        if not i.reloc_symbol and (i.mnemonic == 'b' or i.mnemonic.startswith('b.') or
+                i.mnemonic in {'cbz', 'cbnz', 'tbz', 'tbnz'}):
+            edges[i.addr].add(isa.branch_target(i.operands[-1]))
+    live, todo = set(), [insns[0].addr] if insns else []
+    while todo:
+        pc = todo.pop()
+        if pc in live or pc not in edges:
+            continue
+        live.add(pc)
+        todo.extend(edges[pc])
+        i = insns[by_addr[pc]]
+        if i.mnemonic == 'bl' and not i.reloc_symbol:
+            todo.append(isa.branch_target(i.operands[0]))
+    reverse = {pc: set() for pc in by_addr}
+    for pc, targets in edges.items():
+        for target in targets & by_addr.keys() if pc in live else ():
+            reverse[target].add(pc)
+    for header in insns:
+        if len(reverse[header.addr]) < 3:
+            continue
+        reachable, todo = set(), [header.addr]
+        while todo:
+            pc = todo.pop()
+            if pc in reachable or pc not in edges:
+                continue
+            reachable.add(pc)
+            todo.extend(edges[pc])
+        nodes, todo = {header.addr}, list(reverse[header.addr] & reachable)
+        while todo:
+            pc = todo.pop()
+            if pc in nodes:
+                continue
+            nodes.add(pc)
+            todo.extend(reverse[pc] & reachable)
+        latches = reverse[header.addr] & nodes
+        entries = {(pc, pred) for pc in nodes for pred in reverse[pc] - nodes}
+        if len(latches) < 2 or len(entries) != 1:
+            continue
+        target, entry_pc = next(iter(entries))
+        entry = insns[by_addr[entry_pc]]
+        if (target != header.addr or entry.mnemonic != 'b' or entry.reloc_symbol or
+                entry_pc >= min(nodes) or entry_pc in incoming or
+                any((predecessors.get(pc, set()) & live) - nodes - {entry_pc} for pc in nodes)):
+            continue
+        tests = []
+        for pc in sorted(latches):
+            n = by_addr[pc]
+            branch, compare = insns[n], insns[n - 1]
+            if (compare.addr + 4 != pc or compare.mnemonic != 'cmp' or
+                    len(compare.operands) != 2 or not compare.operands[0].startswith('w') or
+                    not compare.operands[1].startswith('#') or pc in incoming):
+                break
+            destination = isa.branch_target(branch.operands[-1])
+            if not ((branch.mnemonic == 'b.ne' and destination == header.addr and
+                     pc + 4 not in nodes) or
+                    (branch.mnemonic == 'b.eq' and pc + 4 == header.addr and destination not in nodes)):
+                break
+            tests.append((compare, branch))
+        if len(tests) != len(latches):
+            continue
+        counter, immediate = tests[0][0].operands
+        bound = isa.parse_imm(immediate)
+        # Helpers preserve X19..X29. Internal/indirect calls have no local proof.
+        if (not 19 <= int(counter[1:]) <= 29 or not 0 < bound < (1 << 23) or
+                any(test.operands != (counter, immediate) for test, _ in tests)):
+            continue
+        reg = isa.reg_const(counter)
+        def writes(i):
+            destinations = i.operands[:2 if i.mnemonic == 'ldp' else 1] if i.mnemonic in isa.GPR_WRITE_OPS else ()
+            if any(isa.reg_const(r) == reg for r in destinations):
+                return True
+            for n, operand in enumerate(i.operands):
+                if operand.startswith('['):
+                    memory = isa.parse_mem(i.operands, n)
+                    if memory.flags and memory.base == reg:
+                        return True
+            return False
+        initialized = False
+        for earlier in reversed(insns[:by_addr[entry_pc]]):
+            if earlier.mnemonic == 'mov' and earlier.operands == (counter, 'wzr'):
+                initialized = True
+                break
+            if earlier.addr in incoming or writes(earlier) or earlier.mnemonic in {'b', 'bl', 'blr', 'br', 'ret'}:
+                break
+        if not initialized:
+            continue
+        steps = {pc for pc in nodes if writes(insns[by_addr[pc]])}
+        if (not steps or any(insns[by_addr[pc]].mnemonic != 'add' or
+                insns[by_addr[pc]].operands != (counter, counter, '#0x1') for pc in steps) or
+                any((i.mnemonic in {'br', 'blr', 'ret'} or
+                     i.mnemonic == 'bl' and not (isa.is_helper_symbol(i.reloc_symbol) or
+                         i.reloc_symbol in {'memcpy', 'memmove', 'memset'}))
+                    for pc in nodes for i in [insns[by_addr[pc]]])):
+            continue
+        # Every returning path increments exactly once. Saturating at two
+        # rejects bypasses and increment cycles without expanding inner loops.
+        counts = {pc: set() for pc in nodes}
+        counts[header.addr].add(0)
+        todo = [header.addr]
+        while todo:
+            pc = todo.pop()
+            after = {min(2, count + (pc in steps)) for count in counts[pc]}
+            for target in edges[pc] & nodes - {header.addr}:
+                added = after - counts[target]
+                if added:
+                    counts[target] |= added
+                    todo.append(target)
+        if any({min(2, count + (pc in steps)) for count in counts[pc]} != {1} for pc in latches):
+            continue
+        begin, end = by_addr[entry_pc], max(by_addr[pc] for pc in nodes)
+        region = {i.addr for i in insns[begin:end + 1]}
+        if any(reverse[pc] - region for pc in region - {entry_pc}):
+            continue
+        if end + 1 == len(insns) or plan.count(begin) != 1 or plan.count(end + 1) != 1:
+            continue
+        start, stop = plan.index(begin), plan.index(end + 1)
+        segment = plan[start:stop]
+        indexes = [item[1] if isinstance(item, tuple) else item for item in segment if not isinstance(item, str)]
+        if not indexes or any(not begin <= index <= end for index in indexes):
+            continue
+        tag = f'{header.addr:x}'
+        advance = f'__a64_counted_next_{tag}'
+        changes = {}
+        for compare, branch in tests:
+            enc = isa.encode(compare, {}, {})
+            changes[by_addr[compare.addr]] = ('branch', by_addr[compare.addr],
+                f'ARM64_SIM_RUN_KNOWN_OP3({enc.op}, {enc.dst}, {enc.src}, {enc.src2}, {enc.src3}, {enc.width}, {enc.aux}, {enc.imm});')
+            if branch.mnemonic == 'b.ne':
+                code = f'if (ARM64_SIM_L_EVAL_COND(ARM64_COND_NE)) goto {advance};'
+            else:
+                code = f'if (ARM64_SIM_L_EVAL_COND(ARM64_COND_EQ)) goto {isa.label(isa.branch_target(branch.operands[0]))}; goto {advance};'
+            changes[by_addr[branch.addr]] = ('branch', by_addr[branch.addr], code)
+        changes[by_addr[header.addr]] = ('header', by_addr[header.addr],
+            f'ARM64_SIM_L_WRITE_REG_WIDTH({reg}, (__u32)__a64_counted_iter_{tag}, ARM64_WIDTH_32);')
+        rewritten = [changes.get(item, item) if isinstance(item, int) else item for item in segment]
+        if not any(branch.mnemonic == 'b.eq' for _, branch in tests):
+            continue
+        exit_pc = next(isa.branch_target(branch.operands[0]) for _, branch in tests if branch.mnemonic == 'b.eq')
+        # Keep native asm-goto edges inside the iterator cleanup scope.
+        # Exit trampolines then take ordinary C edges through that cleanup.
+        exits = sorted({target for pc in region for target in edges[pc] - region} |
+                       {insns[end + 1].addr})
+        aliases = {pc: f'__a64_counted_exit_{tag}_{pc:x}' for pc in exits}
+        replacement = ['#if defined(__bpf__) || defined(__BPF__)',
+                       *(f'#define {isa.label(pc)} {name}' for pc, name in aliases.items()),
+                       f'{{ int __a64_counted_iter_{tag};',
+                       f'bpf_for(__a64_counted_iter_{tag}, 0, {bound}) {{', *rewritten,
+                       f'goto {aliases[insns[end + 1].addr]};',
+                       *(f'#undef {isa.label(pc)}' for pc in exits),
+                       *(f'{name}: goto {isa.label(pc)};' for pc, name in aliases.items()),
+                       f'{advance}: ;', '}', f'goto {isa.label(exit_pc)};', '}', '#else',
+                       *range(begin, end + 1), '#endif']
+        plan[start:stop] = replacement
+    return plan
+
+
+
+
+def _arm64_guarded_counted_loops(plan, insns, *, isa, incoming, predecessors):
+    """Wrap a zero-based straight-line counted loop whose upper bound is a pre-latch cmp+b.hi/b.hs guard."""
+    by_addr = {i.addr: n for n, i in enumerate(insns)}
+    edges = {i.addr: set() for i in insns}
+    for n, i in enumerate(insns):
+        if i.mnemonic not in {'b', 'br', 'ret'} and n + 1 < len(insns):
+            edges[i.addr].add(insns[n + 1].addr)
+        if not i.reloc_symbol and (i.mnemonic == 'b' or i.mnemonic.startswith('b.') or
+                i.mnemonic in {'cbz', 'cbnz', 'tbz', 'tbnz'}):
+            edges[i.addr].add(isa.branch_target(i.operands[-1]))
+    reverse = {pc: set() for pc in by_addr}
+    for pc, targets in edges.items():
+        for target in targets & by_addr.keys():
+            reverse[target].add(pc)
+
+    def writes(i, reg):
+        if i.mnemonic in {'bl', 'blr'}:
+            return True
+        destinations = i.operands[:2 if i.mnemonic == 'ldp' else 1] if i.mnemonic in isa.GPR_WRITE_OPS else ()
+        if any(isa.reg_const(r) == reg for r in destinations):
+            return True
+        return any('!' in op or (op.startswith('[') and not op.endswith(']')) for op in i.operands)
+
+    for n, latch in enumerate(insns):
+        if latch.reloc_symbol or not latch.mnemonic.startswith('b.'):
+            continue
+        header_pc = isa.branch_target(latch.operands[0])
+        if header_pc not in by_addr or header_pc >= latch.addr:
+            continue
+        begin, end = by_addr[header_pc], n
+        if end + 1 >= len(insns):
+            continue
+        body = insns[begin:end + 1]
+        nodes = {i.addr for i in body}
+        # Require single-entry contiguous loop body with no internal branches (only exits and the single back-edge)
+        if any(i.mnemonic in {'bl', 'blr', 'ret', 'br'} for i in body):
+            continue
+        if any(reverse[i.addr] - nodes for i in body[1:]):
+            continue
+        entry_preds = reverse[header_pc] - nodes
+        if len(entry_preds) != 1 or len(reverse[header_pc] & nodes) != 1:
+            continue
+        pred_pc = next(iter(entry_preds))
+        pred_idx = by_addr[pred_pc]
+        # Ensure no internal jumps to other body instructions (only exits or latch->header)
+        internal_bad = False
+        for i in body[:-1]:
+            if not i.reloc_symbol and (i.mnemonic == 'b' or i.mnemonic.startswith('b.') or i.mnemonic in {'cbz', 'cbnz', 'tbz', 'tbnz'}):
+                if isa.branch_target(i.operands[-1]) in nodes:
+                    internal_bad = True
+                    break
+        if internal_bad:
+            continue
+        # Find dominating pre-step guard `cmp xK, #N; b.hi/b.hs/b.cs/b.eq <exit>`
+        # where xK is written once inside body via `add xK, xK, #0x1` and initialized to 0 in entry block.
+        counter = reg = bound = None
+        for k in range(begin, end):
+            c_i, b_i = insns[k], insns[k + 1]
+            if not (c_i.mnemonic == 'cmp' and len(c_i.operands) == 2 and
+                    c_i.operands[0].startswith('x') and c_i.operands[1].startswith('#') and
+                    b_i.addr == c_i.addr + 4 and not b_i.reloc_symbol and
+                    b_i.mnemonic in {'b.hi', 'b.hs', 'b.cs', 'b.eq'} and
+                    isa.branch_target(b_i.operands[0]) not in nodes):
+                continue
+            cand = c_i.operands[0]
+            cand_reg = isa.reg_const(cand)
+            ctr_writes = [i for i in body if writes(i, cand_reg)]
+            if len(ctr_writes) != 1:
+                continue
+            step = ctr_writes[0]
+            step_pos = by_addr[step.addr]
+            if (step_pos <= k + 1 or step.mnemonic != 'add' or len(step.operands) != 3 or
+                    step.operands[:2] != (cand, cand)):
+                continue
+            try:
+                if isa.parse_imm(step.operands[2]) != 1:
+                    continue
+            except Exception:
+                continue
+            # Walk backwards in entry block to verify counter is initialized to 0 before header.
+            init_ok = False
+            scan = pred_idx
+            while scan >= 0:
+                ins_s = insns[scan]
+                if ins_s.mnemonic in {'b', 'bl', 'blr', 'ret', 'br'} or ins_s.mnemonic.startswith('b.') or ins_s.mnemonic in {'cbz', 'cbnz', 'tbz', 'tbnz'}:
+                    break
+                if writes(ins_s, cand_reg):
+                    init_ok = (ins_s.mnemonic == 'mov' and len(ins_s.operands) == 2 and
+                               ins_s.operands in {(cand, 'xzr'), ('w' + cand[1:], 'wzr')})
+                    break
+                if scan == 0 or reverse[ins_s.addr] != {insns[scan - 1].addr}:
+                    break
+                scan -= 1
+            if not init_ok:
+                continue
+            limit = isa.parse_imm(c_i.operands[1])
+            if 0 < limit < (1 << 20):
+                counter, reg = cand, cand_reg
+                bound = limit + (2 if b_i.mnemonic == 'b.hi' else 1)
+                break
+        if bound is None:
+            continue
+        if plan.count(begin) != 1 or plan.count(end) != 1:
+            continue
+        start, stop = plan.index(begin), plan.index(end) + 1
+        if plan[start:stop] != list(range(begin, end + 1)):
+            continue
+        tag = f'{header_pc:x}'
+        advance = f'__a64_gloop_next_{tag}'
+        cond = 'ARM64_COND_' + latch.mnemonic[2:].upper()
+        exits = sorted({t for pc in nodes for t in edges[pc] - nodes} | {insns[end + 1].addr})
+        aliases = {pc: f'__a64_gloop_exit_{tag}_{pc:x}' for pc in exits}
+        compare = insns[end - 1] if end - 1 > begin else None
+        if compare is not None and compare.mnemonic in {'cmp', 'cmn', 'tst', 'subs', 'adds', 'ands'}:
+            enc_cmp = isa.encode(compare, {}, {})
+            middle = [
+                *range(begin + 1, end - 1),
+                ('branch', end - 1,
+                 f'ARM64_SIM_RUN_KNOWN_OP3({enc_cmp.op}, {enc_cmp.dst}, {enc_cmp.src}, {enc_cmp.src2}, {enc_cmp.src3}, {enc_cmp.width}, {enc_cmp.aux}, {enc_cmp.imm});'),
+            ]
+        else:
+            middle = list(range(begin + 1, end))
+        rewritten = [
+            ('header', begin, f'ARM64_SIM_L_WRITE_REG_WIDTH({reg}, (__u64)(__u32)__a64_gloop_iter_{tag}, ARM64_WIDTH_64);'),
+            *middle,
+            ('branch', end, f'if (ARM64_SIM_L_EVAL_COND({cond})) goto {advance};'),
+        ]
+        replacement = [
+            '#if defined(__bpf__) || defined(__BPF__)',
+            *(f'#pragma push_macro("{isa.label(pc)}")' for pc in exits),
+            *(f'#define {isa.label(pc)} {name}' for pc, name in aliases.items()),
+            f'{{ int __a64_gloop_iter_{tag};',
+            f'bpf_for(__a64_gloop_iter_{tag}, 0, {bound}) {{',
+            *rewritten,
+            f'goto {aliases[insns[end + 1].addr]};',
+            *(f'#undef {isa.label(pc)}' for pc in exits),
+            *(f'#pragma pop_macro("{isa.label(pc)}")' for pc in exits),
+            *(f'{name}: goto {isa.label(pc)};' for pc, name in aliases.items()),
+            f'{advance}: ;',
+            '}',
+            f'goto {isa.label(insns[end + 1].addr)};',
+            '}',
+            '#else',
+            *range(begin, end + 1),
+            '#endif',
+        ]
+        plan[start:stop] = replacement
+    return plan
+
+
+def _arm64_rotated_u32_counted_loops(plan, insns, *, isa, incoming, predecessors):
+    """Wrap a rotated u32-bounded search loop (xC=0..bound, ptr=base+xC, rem=bound-xC) in 2-level bpf_for(65536*65536)."""
+    by_addr = {i.addr: n for n, i in enumerate(insns)}
+    edges = {i.addr: set() for i in insns}
+    for n, i in enumerate(insns):
+        if i.mnemonic not in {'b', 'br', 'ret'} and n + 1 < len(insns):
+            edges[i.addr].add(insns[n + 1].addr)
+        if not i.reloc_symbol and (i.mnemonic == 'b' or i.mnemonic.startswith('b.') or
+                i.mnemonic in {'cbz', 'cbnz', 'tbz', 'tbnz'}):
+            edges[i.addr].add(isa.branch_target(i.operands[-1]))
+    reverse = {pc: set() for pc in by_addr}
+    for pc, targets in edges.items():
+        for target in targets & by_addr.keys():
+            reverse[target].add(pc)
+
+    def writes(i, reg):
+        if i.mnemonic in {'bl', 'blr'}:
+            return True
+        destinations = i.operands[:2 if i.mnemonic == 'ldp' else 1] if i.mnemonic in isa.GPR_WRITE_OPS else ()
+        if any(isa.reg_const(r) == reg for r in destinations):
+            return True
+        return any('!' in op or (op.startswith('[') and not op.endswith(']')) for op in i.operands)
+
+    # Match rotated preheader + latch pattern:
+    #   mov xC, xzr ; mov xP, xBase ; mov xR, xBound ; b body_entry
+    #   [optional nops]
+    #   latch: add xC, xC, #1 ; sub xR, xR, #1 ; add xP, xP, #1 ; cmp xC, xBound ; b.eq exit_pc
+    #   body_entry: ... b latch
+    for n in range(len(insns) - 10):
+        i0, i1, i2, i3 = insns[n:n + 4]
+        if ([i.mnemonic for i in (i0, i1, i2, i3)] != ['mov', 'mov', 'mov', 'b'] or i3.reloc_symbol):
+            continue
+        if (i0.operands[1] != 'xzr' or not i0.operands[0].startswith('x') or
+                not i1.operands[0].startswith('x') or not i1.operands[1].startswith('x') or
+                not i2.operands[0].startswith('x') or not i2.operands[1].startswith('x')):
+            continue
+        ctr_op, ptr_op, base_op, rem_op, bnd_op = i0.operands[0], i1.operands[0], i1.operands[1], i2.operands[0], i2.operands[1]
+        ctr_reg, ptr_reg, base_reg, rem_reg, bnd_reg = map(isa.reg_const, (ctr_op, ptr_op, base_op, rem_op, bnd_op))
+        if len({ctr_reg, ptr_reg, base_reg, rem_reg, bnd_reg}) != 5:
+            continue
+        body_pc = isa.branch_target(i3.operands[0])
+        if body_pc not in by_addr:
+            continue
+        # Skip optional nops between i3 and latch
+        lidx = n + 4
+        while lidx < len(insns) and insns[lidx].mnemonic == 'nop':
+            lidx += 1
+        if lidx + 5 >= len(insns):
+            continue
+        l0, l1, l2, l3, l4 = insns[lidx:lidx + 5]
+        if ([i.mnemonic for i in (l0, l1, l2, l3, l4)] != ['add', 'sub', 'add', 'cmp', 'b.eq'] or l4.reloc_symbol):
+            continue
+        if (l0.operands != (ctr_op, ctr_op, '#0x1') or
+                l1.operands != (rem_op, rem_op, '#0x1') or
+                l2.operands != (ptr_op, ptr_op, '#0x1') or
+                l3.operands != (ctr_op, bnd_op) or
+                insns[lidx + 5].addr != body_pc):
+            continue
+        latch_pc = l0.addr
+        exit_pc = isa.branch_target(l4.operands[0])
+        # Find the loop's closing unconditional `b latch_pc`
+        end_idx = None
+        for k in range(lidx + 5, len(insns)):
+            ik = insns[k]
+            if ik.mnemonic == 'b' and not ik.reloc_symbol and isa.branch_target(ik.operands[0]) == latch_pc:
+                end_idx = k
+                break
+        if end_idx is None or end_idx + 1 >= len(insns):
+            continue
+        region_insns = insns[n:end_idx + 1]
+        region_pcs = {i.addr for i in region_insns}
+        body_insns = insns[lidx + 5:end_idx + 1]
+        if exit_pc in region_pcs:
+            continue
+        # Check no external entries into region except n, no calls, and body never writes ctr/ptr/rem/base/bnd
+        if any(reverse[i.addr] - region_pcs for i in region_insns[1:]):
+            continue
+        if any(i.mnemonic in {'bl', 'blr', 'ret', 'br'} for i in body_insns):
+            continue
+        if any(writes(i, r) for i in body_insns for r in (ctr_reg, ptr_reg, rem_reg, base_reg, bnd_reg)):
+            continue
+        # Verify xBound was zero-extended from 32-bit (`mov wBound, wSrc`) and guarded nonzero (`cbz wSrc, ...`).
+        # Callee-saved registers (x19..x28) are preserved across direct `bl` helper/subroutine calls.
+        u32_nonzero = False
+        w_bnd = 'w' + bnd_op[1:]
+        bnd_num = int(bnd_op[1:])
+        callee_saved = 19 <= bnd_num <= 28
+        src_w = None
+        for earlier in reversed(insns[:n]):
+            if earlier.mnemonic == 'mov' and len(earlier.operands) == 2 and earlier.operands[0] == w_bnd and earlier.operands[1].startswith('w'):
+                src_w = earlier.operands[1]
+                break
+            if earlier.mnemonic == 'bl' and callee_saved:
+                continue
+            if writes(earlier, bnd_reg):
+                break
+        if src_w is not None:
+            for earlier in reversed(insns[:n]):
+                if (earlier.mnemonic == 'cbz' and earlier.operands[0] == src_w and
+                        not earlier.reloc_symbol and isa.branch_target(earlier.operands[1]) not in region_pcs):
+                    u32_nonzero = True
+                    break
+        if not u32_nonzero:
+            continue
+        # Locate [n .. end_idx] inside plan (which may already contain the inner bpf_for!)
+        def plan_index_of(target_idx):
+            hits = [pi for pi, item in enumerate(plan)
+                    if (isinstance(item, int) and item == target_idx) or
+                       (isinstance(item, tuple) and item[1] == target_idx)]
+            return hits[0] if len(hits) == 1 else None
+        p_pre = plan_index_of(n)
+        p_latch = plan_index_of(lidx)
+        p_body = plan_index_of(lidx + 5)
+        p_end = plan_index_of(end_idx)
+        if None in (p_pre, p_latch, p_body, p_end) or not (p_pre < p_latch < p_body <= p_end):
+            continue
+        # Verify latch instructions are untouched ints in plan
+        if plan[p_latch:p_latch + 5] != list(range(lidx, lidx + 5)):
+            continue
+        body_segment = list(plan[p_body:p_end + 1])
+        tag = f'{body_pc:x}'
+        exits = sorted({t for pc in region_pcs for t in edges[pc] - region_pcs} | {exit_pc, insns[end_idx + 1].addr})
+        aliases = {pc: f'__a64_mid_exit_{tag}_{pc:x}' for pc in exits}
+        enc_cmp = isa.encode(l3, {}, {})
+        latch_segment = [
+            lidx, lidx + 1, lidx + 2,
+            ('branch', lidx + 3,
+             f'ARM64_SIM_RUN_KNOWN_OP3({enc_cmp.op}, {enc_cmp.dst}, {enc_cmp.src}, {enc_cmp.src2}, {enc_cmp.src3}, {enc_cmp.width}, {enc_cmp.aux}, {enc_cmp.imm});'),
+            ('branch', lidx + 4,
+             f'if (ARM64_SIM_L_EVAL_COND(ARM64_COND_EQ)) goto {aliases[exit_pc]};'),
+        ]
+        replacement = [
+            '#if defined(__bpf__) || defined(__BPF__)',
+            *(f'#pragma push_macro("{isa.label(pc)}")' for pc in exits),
+            *(f'#define {isa.label(pc)} {name}' for pc, name in aliases.items()),
+            f'{{ void *__a64_mid_base_{tag}; __u8 __a64_mid_tag_{tag}; __u64 __a64_mid_bnd_{tag};',
+            f'ARM64_SIM_L_READ_REG_PTR_INTO(__a64_mid_base_{tag}, {base_reg});',
+            f'ARM64_SIM_L_REG_TAG_INTO(__a64_mid_tag_{tag}, {base_reg});',
+            f'ARM64_SIM_L_READ_REG_INTO(__a64_mid_bnd_{tag}, {bnd_reg});',
+            f'int __a64_mid_hi_{tag};',
+            f'bpf_for(__a64_mid_hi_{tag}, 0, 65536) {{',
+            f'int __a64_mid_lo_{tag};',
+            f'bpf_for(__a64_mid_lo_{tag}, 0, 65536) {{',
+            f'__u64 __a64_mid_idx_{tag} = ((__u64)(__u32)__a64_mid_hi_{tag} << 16) | (__u64)(__u32)__a64_mid_lo_{tag};',
+            f'ARM64_SIM_L_WRITE_REG_WIDTH({ctr_reg}, __a64_mid_idx_{tag}, ARM64_WIDTH_64);',
+            f'ARM64_SIM_L_WRITE_REG_WIDTH({rem_reg}, __a64_mid_bnd_{tag} - __a64_mid_idx_{tag}, ARM64_WIDTH_64);',
+            f'ARM64_SIM_L_WRITE_REG_PTR_TAG({ptr_reg}, (void *)((__u8 *)__a64_mid_base_{tag} + __a64_mid_idx_{tag}), __a64_mid_tag_{tag});',
+            *body_segment,
+            *latch_segment,
+            f'goto __a64_mid_next_{tag};',
+            *(f'#undef {isa.label(pc)}' for pc in exits),
+            *(f'#pragma pop_macro("{isa.label(pc)}")' for pc in exits),
+            *(f'{name}: goto {isa.label(pc)};' for pc, name in aliases.items()),
+            f'__a64_mid_next_{tag}: ;',
+            '}',
+            '}',
+            f'goto {isa.label(exit_pc)};',
+            '}',
+            '#else',
+            *range(n, end_idx + 1),
+            '#endif',
+        ]
+        plan[p_pre:p_end + 1] = replacement
+    return plan
+
+
 def arm64_counted_region_plan(insns, *, isa, incoming, predecessors,
                               _skip_reverse=False, _skip_byte=False):
     plan = _arm64_counted_region_plan(
         insns, isa=isa, incoming=incoming, predecessors=predecessors,
         _skip_reverse=_skip_reverse, _skip_byte=_skip_byte)
+    plan = _arm64_indexed_qword_loops(plan, insns, isa=isa, incoming=incoming,
+                                    predecessors=predecessors)
+    plan = _arm64_literal_countdowns(plan, insns, isa=isa, incoming=incoming,
+                                    predecessors=predecessors)
+    plan = _arm64_multi_latch_counted_loops(plan, insns, isa=isa, incoming=incoming,
+                                           predecessors=predecessors)
+    plan = _arm64_guarded_counted_loops(plan, insns, isa=isa, incoming=incoming,
+                                        predecessors=predecessors)
+    plan = _arm64_rotated_u32_counted_loops(plan, insns, isa=isa, incoming=incoming,
+                                            predecessors=predecessors)
     entries = arm64_copy_tail_entries(insns, isa=isa, incoming=incoming,
                                      predecessors=predecessors)
     return [entries.get(item, item) if isinstance(item, int) else item for item in plan]
+
+_ARM64_HELPER_ARITY = {
+    'bpf_map_lookup_elem': 2, 'bpf_map_delete_elem': 2, 'bpf_map_update_elem': 4,
+    'bpf_tail_call': 3, 'bpf_probe_read': 3, 'bpf_probe_read_user': 3,
+    'bpf_probe_read_kernel': 3, 'bpf_probe_read_str': 3,
+    'bpf_probe_read_user_str': 3, 'bpf_probe_read_kernel_str': 3,
+    'memset': 3, 'memcpy': 3, 'memmove': 3,
+    'bpf_get_current_pid_tgid': 0, 'bpf_get_current_uid_gid': 0,
+    'bpf_get_smp_processor_id': 0, 'bpf_ktime_get_ns': 0,
+    'bpf_ktime_get_boot_ns': 0, 'bpf_get_current_task': 0,
+    'bpf_get_current_task_btf': 0, 'bpf_get_prandom_u32': 0,
+    'bpf_get_current_comm': 2, 'bpf_ringbuf_output': 4, 'bpf_perf_event_output': 5,
+}
+_ARM64_FLAG_USE_OPS = {
+    'csel', 'cset', 'csetm', 'csinc', 'csinv', 'csneg',
+    'cinc', 'cinv', 'cneg', 'ccmp', 'ccmn',
+    'adc', 'adcs', 'sbc', 'sbcs', 'ngc', 'ngcs',
+}
+_ARM64_FLAG_DEF_OPS = {
+    'cmp', 'cmn', 'tst', 'adds', 'subs', 'ands', 'bics',
+    'adcs', 'sbcs', 'ngcs', 'ccmp', 'ccmn',
+}
+_ARM64_REG_NUM_RE = re.compile(r'\b[xw](\d{1,2})\b')
+
+
+def arm64_dead_state_at_joins(insns, *, isa, returns_by_addr=None, targets_by_addr=None, linked_exit=False):
+    """Return {pc: (dead_gprs_tuple, clear_flags_bool)} at high-fan-in joins and loop headers.
+
+    Uses conservative backward GPR and NZCV dataflow over the native AArch64 CFG so
+    canonicalizing provably dead state is semantically equivalent to native execution
+    while enabling BPF verifier state pruning across converging branches and loops.
+    """
+    if not insns:
+        return {}
+    all_regs = set(range(31))
+    by_addr = {i.addr: idx for idx, i in enumerate(insns)}
+    returns_by_addr = returns_by_addr or {}
+    targets_by_addr = targets_by_addr or {}
+    fallback_ret_targets = {
+        insns[idx + 1].addr for idx, i in enumerate(insns)
+        if i.mnemonic == 'bl' and not i.reloc_symbol and idx + 1 < len(insns)
+    }
+
+    def reg_nums(text):
+        return {int(m) for m in _ARM64_REG_NUM_RE.findall(text) if int(m) <= 30}
+
+    succs = {i.addr: set() for i in insns}
+    preds = {i.addr: set() for i in insns}
+    uses, defs = {}, {}
+    f_use, f_def = {}, {}
+    written_regs = set()
+
+    for idx, i in enumerate(insns):
+        m, ops = i.mnemonic, i.operands
+        nxt = insns[idx + 1].addr if idx + 1 < len(insns) else None
+        u, d = set(), set()
+        fu, fd = False, False
+
+        if m == 'bl' and i.reloc_symbol:
+            arity = _ARM64_HELPER_ARITY.get(i.reloc_symbol, 8)
+            u = set(range(arity))
+            d = {0}
+            fd = True
+            if nxt is not None:
+                succs[i.addr].add(nxt)
+        elif m == 'bl':
+            d = {30}
+            t = isa.branch_target(ops[0])
+            if t in by_addr:
+                succs[i.addr].add(t)
+            else:
+                u, fu = all_regs, True
+        elif m == 'blr':
+            u, fu = all_regs, True
+            for k, v in targets_by_addr.get(i.addr, ()):
+                if k == 'code' and v in by_addr:
+                    succs[i.addr].add(v)
+            if nxt is not None:
+                succs[i.addr].add(nxt)
+        elif m == 'br':
+            u, fu = all_regs, True
+            for k, v in targets_by_addr.get(i.addr, ()):
+                if k == 'code' and v in by_addr:
+                    succs[i.addr].add(v)
+        elif m == 'ret':
+            u = {0, 30}
+            rt = returns_by_addr.get(i.addr)
+            if rt is None:
+                succs[i.addr] |= fallback_ret_targets
+            else:
+                for t in rt:
+                    if t in by_addr:
+                        succs[i.addr].add(t)
+        elif m == 'b' and not i.reloc_symbol:
+            t = isa.branch_target(ops[0])
+            if t in by_addr:
+                succs[i.addr].add(t)
+            else:
+                u, fu = all_regs, True
+        elif m.startswith('b.') and not i.reloc_symbol:
+            fu = True
+            t = isa.branch_target(ops[0])
+            if t in by_addr:
+                succs[i.addr].add(t)
+            if nxt is not None:
+                succs[i.addr].add(nxt)
+        elif m in {'cbz', 'cbnz', 'tbz', 'tbnz'} and not i.reloc_symbol:
+            u = reg_nums(ops[0])
+            t = isa.branch_target(ops[-1])
+            if t in by_addr:
+                succs[i.addr].add(t)
+            if nxt is not None:
+                succs[i.addr].add(nxt)
+        else:
+            if nxt is not None:
+                succs[i.addr].add(nxt)
+            fu = m in _ARM64_FLAG_USE_OPS
+            fd = m in _ARM64_FLAG_DEF_OPS
+            if m in {'str', 'strb', 'strh', 'stur', 'sturb', 'sturh', 'stp', 'cmp', 'cmn', 'tst', 'ccmp', 'ccmn'}:
+                for op in ops:
+                    u |= reg_nums(op)
+            elif m == 'ldp' and len(ops) >= 3:
+                for op in ops[2:]:
+                    u |= reg_nums(op)
+                d = reg_nums(ops[0]) | reg_nums(ops[1])
+            elif m in {'movk', 'bfi', 'bfxil'}:
+                for op in ops:
+                    u |= reg_nums(op)
+            elif m in isa.GPR_WRITE_OPS and ops and not any('!' in op for op in ops):
+                for op in ops[1:]:
+                    u |= reg_nums(op)
+                d = reg_nums(ops[0])
+            else:
+                for op in ops:
+                    u |= reg_nums(op)
+
+        uses[i.addr], defs[i.addr] = u, d
+        f_use[i.addr], f_def[i.addr] = fu, fd
+        written_regs |= d
+        for s in succs[i.addr]:
+            if s in preds:
+                preds[s].add(i.addr)
+
+    live_in = {i.addr: set() for i in insns}
+    flag_live_in = {i.addr: False for i in insns}
+    last_pc = insns[-1].addr
+    exit_seed = {0, 7} if linked_exit else {0}
+
+    changed = True
+    while changed:
+        changed = False
+        for i in reversed(insns):
+            pc = i.addr
+            lo = set(exit_seed) if (pc == last_pc and not succs[pc]) else set()
+            flo = False
+            for s in succs[pc]:
+                lo |= live_in[s]
+                flo = flo or flag_live_in[s]
+            li = uses[pc] | (lo - defs[pc])
+            fli = f_use[pc] or (flo and not f_def[pc])
+            if li != live_in[pc] or fli != flag_live_in[pc]:
+                live_in[pc] = li
+                flag_live_in[pc] = fli
+                changed = True
+
+    result = {}
+    for i in insns:
+        pc = i.addr
+        ps = preds[pc]
+        is_join = len(ps) >= 3 or (len(ps) >= 2 and any(p >= pc for p in ps))
+        if not is_join:
+            continue
+        dead = tuple(sorted((written_regs - live_in[pc]) - defs[pc]))
+        clear_flags = not flag_live_in[pc]
+        if dead or clear_flags:
+            result[pc] = (dead, clear_flags)
+    return result

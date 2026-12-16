@@ -209,6 +209,15 @@ typedef __u64 x86_sim_saved_tag_word;
 #define KPROG_ARM64_RANGE_SHAPING_H
 
 #if defined(__bpf__) || defined(__BPF__)
+/* Complete packed words keep every sibling tag in one tracked scalar store. */
+#ifdef ARM64_SIM_TAG_PACKED_BINDINGS
+typedef __u64 kprog_arm64_tag_word __attribute__((may_alias));
+#define KPROG_ARM64_TAG_WORD_BYTES 8U
+#else
+/* Eight four-bit tags occupy the low 32 bits; each update preserves sibling tags. */
+typedef __u32 kprog_arm64_tag_word __attribute__((may_alias));
+#define KPROG_ARM64_TAG_WORD_BYTES 4U
+#endif
 /* Keep the saved return and word-9 tags independent; group the other tags in eight-slot words.
  * The map-value spill in word 9 updates independently of copy-buffer tags.
  * The saved frame-address and context tags in slots 4 and 5 each have their own word.
@@ -222,10 +231,16 @@ typedef __u64 x86_sim_saved_tag_word;
 #define ARM64_SIM_L_TAG_SAVED_ADDRESS_WORD(CAPACITY) (ARM64_SIM_L_TAG_EXTRA_WORD(CAPACITY)+(KPROG_ARM64_STACK_TAG_SLOTS(CAPACITY)>20U))
 #define ARM64_SIM_L_TAG_SAVED_CONTEXT_WORD(CAPACITY) (ARM64_SIM_L_TAG_SAVED_ADDRESS_WORD(CAPACITY)+(KPROG_ARM64_STACK_TAG_SLOTS(CAPACITY)>4U))
 #define ARM64_SIM_L_TAG_SAVED_LINK_WORD(CAPACITY) (ARM64_SIM_L_TAG_SAVED_CONTEXT_WORD(CAPACITY)+(KPROG_ARM64_STACK_TAG_SLOTS(CAPACITY)>5U))
-#define ARM64_SIM_TAG_STORAGE_BYTES(CAPACITY) ((ARM64_SIM_L_TAG_SAVED_LINK_WORD(CAPACITY)+(KPROG_ARM64_STACK_TAG_SLOTS(CAPACITY)>22U))*8U)
-#define ARM64_SIM_L_TAG_WORD_NUMBER(INDEX) ((__u64)(INDEX)==24ULL ? 0ULL : (__u64)(INDEX)==9ULL ? 1ULL : (__u64)(INDEX)==4ULL ? ARM64_SIM_L_TAG_SAVED_ADDRESS_WORD(ARM64_SIM_STACK_BYTES) : (__u64)(INDEX)==5ULL ? ARM64_SIM_L_TAG_SAVED_CONTEXT_WORD(ARM64_SIM_STACK_BYTES) : (__u64)(INDEX)==22ULL ? ARM64_SIM_L_TAG_SAVED_LINK_WORD(ARM64_SIM_STACK_BYTES) : ((__u64)(INDEX)>>2)==5ULL ? ARM64_SIM_L_TAG_EXTRA_WORD(ARM64_SIM_STACK_BYTES) : 2ULL+((__u64)(INDEX)>>3))
-#define ARM64_SIM_L_TAG_WORD_PTR(INDEX) ((arm64_sim_tag_word *)(void *)&__a64_stack_tag[ARM64_SIM_L_TAG_WORD_NUMBER(INDEX)*8U])
-#define ARM64_SIM_L_TAG_GET_INTO(OUTPUT, INDEX) do { __u64 __ti=(INDEX); __u32 __ts=(__ti==24ULL || __ti==9ULL || __ti==4ULL || __ti==5ULL || __ti==22ULL) ? 0U : (__ti & ((__ti>>3)==2ULL ? 3U : 7U))*4U; (OUTPUT)=(__u8)((*ARM64_SIM_L_TAG_WORD_PTR(__ti)>>__ts)&15U); } while (0)
+#ifndef ARM64_SIM_TAG_LIVE_WORD_COUNT
+#define ARM64_SIM_TAG_LIVE_WORD_COUNT(CAPACITY) (ARM64_SIM_L_TAG_SAVED_LINK_WORD(CAPACITY)+(KPROG_ARM64_STACK_TAG_SLOTS(CAPACITY)>22U))
+#define ARM64_SIM_TAG_LIVE_WORD_PRESENT(WORD) 1
+#define ARM64_SIM_TAG_LIVE_WORD_RANK(WORD) (WORD)
+#endif
+#define ARM64_SIM_TAG_STORAGE_BYTES(CAPACITY) (ARM64_SIM_TAG_LIVE_WORD_COUNT(CAPACITY)*KPROG_ARM64_TAG_WORD_BYTES)
+#define ARM64_SIM_L_TAG_LOGICAL_WORD(INDEX) ((__u64)(INDEX)==24ULL ? 0ULL : (__u64)(INDEX)==9ULL ? 1ULL : (__u64)(INDEX)==4ULL ? ARM64_SIM_L_TAG_SAVED_ADDRESS_WORD(ARM64_SIM_STACK_BYTES) : (__u64)(INDEX)==5ULL ? ARM64_SIM_L_TAG_SAVED_CONTEXT_WORD(ARM64_SIM_STACK_BYTES) : (__u64)(INDEX)==22ULL ? ARM64_SIM_L_TAG_SAVED_LINK_WORD(ARM64_SIM_STACK_BYTES) : ((__u64)(INDEX)>>2)==5ULL ? ARM64_SIM_L_TAG_EXTRA_WORD(ARM64_SIM_STACK_BYTES) : 2ULL+((__u64)(INDEX)>>3))
+#define ARM64_SIM_L_TAG_WORD_NUMBER(INDEX) ARM64_SIM_TAG_LIVE_WORD_RANK(ARM64_SIM_L_TAG_LOGICAL_WORD(INDEX))
+#define ARM64_SIM_L_TAG_WORD_PTR(INDEX) ((kprog_arm64_tag_word *)(void *)&__a64_stack_tag[ARM64_SIM_L_TAG_WORD_NUMBER(INDEX)*KPROG_ARM64_TAG_WORD_BYTES])
+#define ARM64_SIM_L_TAG_GET_INTO(OUTPUT, INDEX) do { __u64 __ti=(INDEX); __u32 __ts=(__ti==24ULL || __ti==9ULL || __ti==4ULL || __ti==5ULL || __ti==22ULL) ? 0U : (__ti & ((__ti>>3)==2ULL ? 3U : 7U))*4U; (OUTPUT)=0; if (ARM64_SIM_TAG_LIVE_WORD_PRESENT(ARM64_SIM_L_TAG_LOGICAL_WORD(__ti))) (OUTPUT)=(__u8)((*ARM64_SIM_L_TAG_WORD_PTR(__ti)>>__ts)&15U); } while (0)
 /* Constant tag-word indexes use one fixed access. Dynamic indexes select
  * one fixed-offset word before reading it; unrelated words are untouched.
  * Each update preserves every sibling nibble, including the return tag. */
@@ -248,16 +263,17 @@ typedef __u64 x86_sim_saved_tag_word;
 /* Dispatch the dedicated saved-address, context and link cells from their native slot indexes.
  * Other dynamic tag writes leave that independent cell untouched. */
 #define ARM64_SIM_L_TAG_SET(INDEX, TAG) \
-    do { __u64 __ti=(INDEX); \
+    do { __u64 __ti=(INDEX); __u8 __tt=(TAG); \
+         if (!ARM64_SIM_TAG_LIVE_WORD_PRESENT(ARM64_SIM_L_TAG_LOGICAL_WORD(__ti))) break; \
          if (__ti == 4ULL) { \
-             volatile arm64_sim_tag_word *__tp=ARM64_SIM_L_TAG_WORD_PTR(4ULL); \
-             *__tp=(*__tp & ~15ULL) | (__u64)(__u8)(TAG); \
+             volatile kprog_arm64_tag_word *__tp=ARM64_SIM_L_TAG_WORD_PTR(4ULL); \
+             *__tp=(*__tp & ~15ULL) | (__u64)__tt; \
          } else if (__ti == 5ULL) { \
-             volatile arm64_sim_tag_word *__tp=ARM64_SIM_L_TAG_WORD_PTR(5ULL); \
-             *__tp=(*__tp & ~15ULL) | (__u64)(__u8)(TAG); \
+             volatile kprog_arm64_tag_word *__tp=ARM64_SIM_L_TAG_WORD_PTR(5ULL); \
+             *__tp=(*__tp & ~15ULL) | (__u64)__tt; \
          } else if (__ti == 22ULL) { \
-             volatile arm64_sim_tag_word *__tp=ARM64_SIM_L_TAG_WORD_PTR(22ULL); \
-             *__tp=(*__tp & ~15ULL) | (__u64)(__u8)(TAG); \
+             volatile kprog_arm64_tag_word *__tp=ARM64_SIM_L_TAG_WORD_PTR(22ULL); \
+             *__tp=(*__tp & ~15ULL) | (__u64)__tt; \
          } else { \
          __u64 __t9=ARM64_SIM_L_TAG_ZERO_MASK(__ti ^ 9ULL); \
          __u64 __tr=ARM64_SIM_L_TAG_ZERO_MASK(__ti ^ 24ULL) | __t9; \
@@ -270,18 +286,19 @@ typedef __u64 x86_sim_saved_tag_word;
              (ARM64_SIM_L_TAG_EXTRA_WORD(ARM64_SIM_STACK_BYTES) & __tf)) & ~__tr; \
          __tn |= __t9 & 1ULL; \
          __tn=(__tn & ~__ta) | (ARM64_SIM_L_TAG_SAVED_ADDRESS_WORD(ARM64_SIM_STACK_BYTES) & __ta); \
-         __u64 __tb=(__u64)(__u8)(TAG)<<__ts; \
+         __tn=ARM64_SIM_TAG_LIVE_WORD_RANK(__tn); \
+         __u64 __tb=(__u64)__tt<<__ts; \
          __u64 __tc=ARM64_SIM_L_TAG_LANE_MASK(__tl); \
          if (__builtin_constant_p(__tn) && \
-             __tn < ARM64_SIM_TAG_STORAGE_BYTES(ARM64_SIM_STACK_BYTES)/8U) { \
-             volatile arm64_sim_tag_word *__tp=(arm64_sim_tag_word *)(void *)&__a64_stack_tag[__tn*8U]; \
+             __tn < ARM64_SIM_TAG_STORAGE_BYTES(ARM64_SIM_STACK_BYTES)/KPROG_ARM64_TAG_WORD_BYTES) { \
+             volatile kprog_arm64_tag_word *__tp=(kprog_arm64_tag_word *)(void *)&__a64_stack_tag[__tn*KPROG_ARM64_TAG_WORD_BYTES]; \
              __u64 __tv=*__tp; \
              *__tp=(__tv & ~__tc) | __tb; \
          } else { \
          _Pragma("unroll") \
-         for (__u32 __tw=0; __tw<ARM64_SIM_TAG_STORAGE_BYTES(ARM64_SIM_STACK_BYTES)/8U; ++__tw) { \
-             if (__tw != ARM64_SIM_L_TAG_SAVED_ADDRESS_WORD(ARM64_SIM_STACK_BYTES) && __tw != ARM64_SIM_L_TAG_SAVED_CONTEXT_WORD(ARM64_SIM_STACK_BYTES) && __tw != ARM64_SIM_L_TAG_SAVED_LINK_WORD(ARM64_SIM_STACK_BYTES) && __tn == __tw) { \
-                 volatile arm64_sim_tag_word *__tp=(arm64_sim_tag_word *)(void *)&__a64_stack_tag[__tw*8U]; \
+         for (__u32 __tw=0; __tw<ARM64_SIM_TAG_STORAGE_BYTES(ARM64_SIM_STACK_BYTES)/KPROG_ARM64_TAG_WORD_BYTES; ++__tw) { \
+             if ((!ARM64_SIM_TAG_LIVE_WORD_PRESENT(ARM64_SIM_L_TAG_SAVED_ADDRESS_WORD(ARM64_SIM_STACK_BYTES)) || __tw != ARM64_SIM_TAG_LIVE_WORD_RANK(ARM64_SIM_L_TAG_SAVED_ADDRESS_WORD(ARM64_SIM_STACK_BYTES))) && (!ARM64_SIM_TAG_LIVE_WORD_PRESENT(ARM64_SIM_L_TAG_SAVED_CONTEXT_WORD(ARM64_SIM_STACK_BYTES)) || __tw != ARM64_SIM_TAG_LIVE_WORD_RANK(ARM64_SIM_L_TAG_SAVED_CONTEXT_WORD(ARM64_SIM_STACK_BYTES))) && (!ARM64_SIM_TAG_LIVE_WORD_PRESENT(ARM64_SIM_L_TAG_SAVED_LINK_WORD(ARM64_SIM_STACK_BYTES)) || __tw != ARM64_SIM_TAG_LIVE_WORD_RANK(ARM64_SIM_L_TAG_SAVED_LINK_WORD(ARM64_SIM_STACK_BYTES))) && __tn == __tw) { \
+                 volatile kprog_arm64_tag_word *__tp=(kprog_arm64_tag_word *)(void *)&__a64_stack_tag[__tw*KPROG_ARM64_TAG_WORD_BYTES]; \
                  __u64 __tv=*__tp; \
                  *__tp=(__tv & ~__tc) | __tb; \
              } \
@@ -289,6 +306,42 @@ typedef __u64 x86_sim_saved_tag_word;
          } \
          } \
     } while (0)
+#ifdef ARM64_SIM_TAG_PACKED_BINDINGS
+#undef ARM64_SIM_TAG_STORAGE_BYTES
+#define ARM64_SIM_TAG_STORAGE_BYTES(CAPACITY) (ARM64_SIM_TAG_PACKED_WORDS*8U)
+#define KPROG_ARM64_PACKED_TAG_READ_AT(N, W, S) \
+    if (index == (N)) return (__u8)((*(kprog_arm64_tag_word *)(void *)&tags[(W)*8U] >> (S)) & 15ULL);
+static inline __attribute__((always_inline)) __u8
+kprog_arm64_packed_tag_read(__u8 *tags, __u64 index)
+{
+    ARM64_SIM_TAG_PACKED_BINDINGS(KPROG_ARM64_PACKED_TAG_READ_AT)
+    return 0;
+}
+#define KPROG_ARM64_PACKED_TAG_WRITE_AT(N, W, S) \
+    if (index == (N)) { \
+        volatile kprog_arm64_tag_word *word=(kprog_arm64_tag_word *)(void *)&tags[(W)*8U]; \
+        *word=(*word & ~(15ULL << (S))) | ((__u64)(tag & 15U) << (S)); \
+        return; \
+    }
+static inline __attribute__((always_inline)) void
+kprog_arm64_packed_tag_write(__u8 *tags, __u64 index, __u8 tag)
+{
+    ARM64_SIM_TAG_PACKED_BINDINGS(KPROG_ARM64_PACKED_TAG_WRITE_AT)
+}
+#define KPROG_ARM64_PACKED_TAG_WORD_AT(N, W, S) if (__pt_i == (N)) __pt_w=(W);
+#undef ARM64_SIM_L_TAG_WORD_PTR
+#define ARM64_SIM_L_TAG_WORD_PTR(INDEX) \
+    ({ __u64 __pt_i=(INDEX), __pt_w=0; \
+       ARM64_SIM_TAG_PACKED_BINDINGS(KPROG_ARM64_PACKED_TAG_WORD_AT) \
+       (kprog_arm64_tag_word *)(void *)&__a64_stack_tag[__pt_w*8U]; })
+#undef ARM64_SIM_L_TAG_GET_INTO
+#define ARM64_SIM_L_TAG_GET_INTO(OUTPUT, INDEX) \
+    do { (OUTPUT)=kprog_arm64_packed_tag_read(__a64_stack_tag, (INDEX)); } while (0)
+#undef ARM64_SIM_L_TAG_SET
+#define ARM64_SIM_L_TAG_SET(INDEX, TAG) \
+    do { __u64 __pt_index=(INDEX); __u8 __pt_tag=(TAG); \
+         kprog_arm64_packed_tag_write(__a64_stack_tag, __pt_index, __pt_tag); } while (0)
+#endif
 /* Architectural bytes live in a private verification map. Typed pointer
  * representatives remain local so the stock verifier retains their types.
  * Code addresses (saved link registers) keep a local representative too, so
@@ -319,9 +372,9 @@ static volatile union {
 #define ARM64_SIM_L_STACK_POINTER_DECLARE(I) ARM64_SIM_STACK_POINTER_TYPE(I) ARM64_SIM_L_STACK_POINTER_NAME(I) = 0;
 #define ARM64_SIM_L_DECLARE_STACK_POINTERS() ARM64_SIM_STACK_POINTER_WORDS(ARM64_SIM_L_STACK_POINTER_DECLARE)
 #define ARM64_SIM_L_STACK_POINTER_SAVE_AT(I, CELL) \
-    if (__a64_sv_at == (I)) *(volatile __typeof__(ARM64_SIM_L_STACK_POINTER_NAME(CELL)) *)&ARM64_SIM_L_STACK_POINTER_NAME(CELL) = __a64_sv_value;
+    case (I): *(volatile __typeof__(ARM64_SIM_L_STACK_POINTER_NAME(CELL)) *)&ARM64_SIM_L_STACK_POINTER_NAME(CELL) = __a64_sv_value; break;
 #define ARM64_SIM_L_STACK_POINTER_READ_AT(I, CELL) \
-    if (__a64_sv_at == (I)) { __a64_sv_value = ARM64_SIM_L_STACK_POINTER_NAME(CELL); __a64_sv_bound = 1; }
+    case (I): __a64_sv_value = *(volatile __typeof__(ARM64_SIM_L_STACK_POINTER_NAME(CELL)) *)&ARM64_SIM_L_STACK_POINTER_NAME(CELL); __a64_sv_bound = 1; break;
 #ifdef ARM64_SIM_STACK_POINTER_BINDINGS
 #ifndef ARM64_SIM_STACK_POINTER_WRITE_BINDINGS
 #define ARM64_SIM_STACK_POINTER_WRITE_BINDINGS(M) ARM64_SIM_STACK_POINTER_BINDINGS(M)
@@ -339,11 +392,11 @@ static volatile union {
 #endif
 #define ARM64_SIM_L_STACK_POINTER_SAVE(INDEX, VALUE) \
     do { __u64 __a64_sv_at = (INDEX), __a64_sv_value = (VALUE); \
-         ARM64_SIM_L_STACK_POINTER_SAVES() } while (0)
+         switch (__a64_sv_at) { ARM64_SIM_L_STACK_POINTER_SAVES() default: break; } } while (0)
 /* Resolve a typed representative before reading the scalar fallback. */
 #define ARM64_SIM_L_STACK_POINTER_READ_INTO(OUTPUT, INDEX) \
     do { __u64 __a64_sv_at = (INDEX), __a64_sv_value = 0; int __a64_sv_bound = 0; \
-         ARM64_SIM_L_STACK_POINTER_READS() \
+         switch (__a64_sv_at) { ARM64_SIM_L_STACK_POINTER_READS() default: break; } \
          if (!__a64_sv_bound) __a64_sv_value = __a64_stack.q[__a64_sv_at]; \
          (OUTPUT) = __a64_sv_value; } while (0)
 #else
@@ -359,6 +412,9 @@ static volatile union {
 #endif
 #ifndef ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT
 #define ARM64_SIM_STACK_SCALAR32_WRITE_PRESENT(INDEX) 1
+#endif
+#ifndef ARM64_SIM_STACK_SAVED_SCALAR_PRESENT
+#define ARM64_SIM_STACK_SAVED_SCALAR_PRESENT(INDEX) 1
 #endif
 /* A low-word scalar representative retains its range. Its tag never
  * applies to a wider read, which continues to use architectural bytes. */
@@ -381,6 +437,9 @@ static volatile union {
 #define ARM64_SIM_L_DECLARE_STACK_POINTERS()
 #define ARM64_SIM_STACK_SAVED_SCALAR ARM64_SIM_TAG_SCALAR
 #define ARM64_SIM_STACK_SAVED_SCALAR32 ARM64_SIM_TAG_SCALAR
+#ifndef ARM64_SIM_STACK_SAVED_SCALAR_PRESENT
+#define ARM64_SIM_STACK_SAVED_SCALAR_PRESENT(INDEX) 1
+#endif
 #define ARM64_SIM_L_STACK_SCALAR32_READ(VALUE, INDEX, WIDTH) ((void)0)
 #define ARM64_SIM_L_STACK_SCALAR32_WRITE(INDEX, WIDTH, VALUE) ((void)0)
 #define ARM64_SIM_L_STACK_POINTER_TAG(TAG) 0
@@ -405,8 +464,8 @@ static volatile union {
  * Architectural bytes and representatives remain intact. */
 #define ARM64_SIM_L_SCALAR_STACK_INVALIDATE() \
     do { _Pragma("unroll") \
-         for (__u32 __a64_sc_i = 0; __a64_sc_i < ARM64_SIM_TAG_STORAGE_BYTES(ARM64_SIM_STACK_BYTES); __a64_sc_i += 8) { \
-             volatile arm64_sim_tag_word *__a64_sc_p = ((arm64_sim_tag_word *)(void *)&__a64_stack_tag[__a64_sc_i]); \
+         for (__u32 __a64_sc_i = 0; __a64_sc_i < ARM64_SIM_TAG_STORAGE_BYTES(ARM64_SIM_STACK_BYTES); __a64_sc_i += KPROG_ARM64_TAG_WORD_BYTES) { \
+             volatile kprog_arm64_tag_word *__a64_sc_p = ((kprog_arm64_tag_word *)(void *)&__a64_stack_tag[__a64_sc_i]); \
              __u64 __a64_sc_v = *__a64_sc_p; \
              __u64 __a64_sc_x = __a64_sc_v ^ (0x1111111111111111ULL * ARM64_SIM_STACK_SAVED_SCALAR); \
              __u64 __a64_sc_z = ~(((__a64_sc_x & 0x7777777777777777ULL) + 0x7777777777777777ULL) | __a64_sc_x | 0x7777777777777777ULL); \
@@ -415,6 +474,22 @@ static volatile union {
              __a64_sc_z = (__a64_sc_z >> 3) * 15ULL; \
              *__a64_sc_p = __a64_sc_v & ~__a64_sc_z; \
          } } while (0)
+#ifdef ARM64_SIM_TAG_PACKED_BINDINGS
+/* Fixed masks retain the known bits of unrelated native tags. */
+#define KPROG_ARM64_PACKED_TAG_INVALIDATE_AT(N, W, S) \
+    do { volatile kprog_arm64_tag_word *word=(kprog_arm64_tag_word *)(void *)&tags[(W)*8U]; \
+         __u64 value=*word; __u8 tag=(__u8)((value >> (S)) & 15ULL); \
+         if (tag == ARM64_SIM_STACK_SAVED_SCALAR || tag == ARM64_SIM_STACK_SAVED_SCALAR32) \
+             *word=value & ~(15ULL << (S)); } while (0);
+static inline __attribute__((always_inline)) void
+kprog_arm64_packed_tag_invalidate(__u8 *tags)
+{
+    ARM64_SIM_TAG_PACKED_BINDINGS(KPROG_ARM64_PACKED_TAG_INVALIDATE_AT)
+}
+#undef ARM64_SIM_L_SCALAR_STACK_INVALIDATE
+#define ARM64_SIM_L_SCALAR_STACK_INVALIDATE() \
+    kprog_arm64_packed_tag_invalidate(__a64_stack_tag)
+#endif
 #else
 #define ARM64_SIM_L_SCALAR_STACK_INVALIDATE() ((void)0)
 #endif

@@ -5,10 +5,88 @@ import re
 from verifier_shaping import machine_blocks
 
 
-def pack_frame_webs(document):
+def _live_byte_definition_states(blocks, parents, ops, definitions, roots, live_after, size):
+    """Solve each byte's union graph after its last local write kills input."""
+    result = {n: [0] * size for n in blocks}
+    live_lanes = 0
+    for lanes in live_after.values():
+        live_lanes |= lanes
+    for lane in range(size):
+        # An everywhere-dead byte has the initial zero result in every block.
+        # It has no variable component and needs no graph construction.
+        if not live_lanes & (1 << lane):
+            continue
+        fixed = {n: 0 for n in blocks if not live_after[n] & (1 << lane)}
+        for n, seq in ops.items():
+            if n in fixed:
+                continue
+            for i, store, offset, width in seq:
+                if store and offset <= lane < offset + width:
+                    fixed[n] = 1 << definitions[n, i]
+        variable = blocks.keys() - fixed.keys()
+        # Only blocks without a local write depend on their predecessors.
+        # Condense their cycles once, rather than revisiting a loop for each
+        # newly arriving definition bit.
+        seen, order = set(), []
+        for start in variable:
+            if start in seen:
+                continue
+            pending = [(start, False)]
+            while pending:
+                n, finished = pending.pop()
+                if finished:
+                    order.append(n)
+                elif n not in seen:
+                    seen.add(n)
+                    pending.append((n, True))
+                    pending.extend((target, False) for target in blocks[n]['successors']
+                                   if target in variable and target not in seen)
+        component = {}
+        for start in reversed(order):
+            if start in component:
+                continue
+            pending = [start]
+            while pending:
+                n = pending.pop()
+                if n in component:
+                    continue
+                component[n] = start
+                pending.extend(parent for parent in parents[n]
+                               if parent in variable and parent not in component)
+        values = dict.fromkeys(component.values(), 0)
+        incoming = {c: set() for c in values}
+        outgoing = {c: set() for c in values}
+        for n in variable:
+            c = component[n]
+            if n in roots:
+                values[c] |= 1
+            for parent in parents[n]:
+                if parent in fixed:
+                    values[c] |= fixed[parent]
+                elif component[parent] != c:
+                    incoming[c].add(component[parent])
+                    outgoing[component[parent]].add(c)
+        pending = deque(c for c in values if not incoming[c])
+        while pending:
+            c = pending.popleft()
+            for target in outgoing[c]:
+                values[target] |= values[c]
+                incoming[target].remove(c)
+                if not incoming[target]:
+                    pending.append(target)
+        for n in blocks:
+            result[n][lane] = fixed[n] if n in fixed else values[component[n]]
+    return {n: tuple(value) for n, value in result.items()}
+
+
+def pack_frame_webs(document, *, preserve_access_widths=False, live_byte_ranges=False,
+                    separate_discriminator_slots=False, shared_fields=None):
+    # ARM64 may retain the native-width scalar spills when frame pressure
+    # requires compact cells. Accesses and interference stay unchanged.
     original_document = document
     widened = []
     head, body = document.split('body:             |', 1)
+    original_body = body
     declarations = {int(m[1]): m[0] for m in re.finditer(
         r'^  - \{ id: (\d+),[^\n]*type: (?:default|spill-slot), offset: 0, size: [1248], alignment: [1248],[^\n]*\n(?:[^\n]*\n)*?[^\n]*\}\n', head, re.M)}
     sizes = {s: int(re.search(r'size: (\d+)', d)[1]) for s, d in declarations.items()}
@@ -17,9 +95,10 @@ def pack_frame_webs(document):
     events = {s: {} for s in declarations}
     eligible = set(declarations)
     # Frame addresses and aliases remain in their original cells.
-    load = re.compile(r'= (LDD|LDW32|LDH32|LDB32) %stack\.(\d+), (\d+)(?:,|$)')
+    byte_load = '|LDB' if preserve_access_widths else ''
+    load = re.compile(r'= (LDD|LDW32|LDH32|LDB32' + byte_load + r') %stack\.(\d+), (\d+)(?:,|$)')
     store = re.compile(r'\b(STD|STW32|STH32|STB32|STD_imm|STW_imm|STH_imm|STB_imm) (?:killed )?(?:\$[rw]\d+|-?\d+), %stack\.(\d+), (\d+)(?:,|$)')
-    widths = dict(LDD=8, LDW32=4, LDH32=2, LDB32=1,
+    widths = dict(LDD=8, LDW32=4, LDH32=2, LDB32=1, LDB=1,
                   STD=8, STW32=4, STH32=2, STB32=1,
                   STD_imm=8, STW_imm=4, STH_imm=2, STB_imm=1)
     for n, block in blocks.items():
@@ -40,12 +119,13 @@ def pack_frame_webs(document):
                 eligible -= refs
                 continue
             events[slot].setdefault(n, []).append((i, op.startswith('ST'), off, widths[op]))
-    recipes = frame_address_recipes(blocks)
+    recipes = frame_address_recipes(blocks, word_aliases=separate_discriminator_slots)
     rematerialized = 0
     removed_slots = set()
     entry = next(iter(blocks))
     rewritten = {}
     webs = []
+    web_groups = []
     reports = []
     for slot in sorted(eligible):
         ops = events[slot]
@@ -110,6 +190,16 @@ def pack_frame_webs(document):
                 roots_set = {n for n in blocks if n == entry or not parents[n]}
                 queue = deque(n for n in blocks if n in roots_set or n in last_def)
                 queued = set(queue)
+                if live_byte_ranges:
+                    # Complete cell accesses form the same union graph with
+                    # one atomic lane; a local store replaces that whole lane.
+                    word_ops = {n: [(i, st, 0, 1) for i, st, _, _ in seq]
+                                for n, seq in ops.items()}
+                    states = _live_byte_definition_states(
+                        blocks, parents, word_ops, definitions, roots_set,
+                        dict.fromkeys(blocks, 1), 1)
+                    outgoing = {n: value[0] for n, value in states.items()}
+                    queue.clear()
                 while queue:
                     n = queue.popleft()
                     queued.remove(n)
@@ -143,6 +233,39 @@ def pack_frame_webs(document):
                 unknown = (1,) * sz
                 outgoing = dict.fromkeys(blocks, zero)
                 roots_set = {n for n in blocks if n == entry or not parents[n]}
+                live_after = None
+                if live_byte_ranges:
+                    used, written = {}, {}
+                    for n, seq in ops.items():
+                        read = write = 0
+                        for _, st, off, width in seq:
+                            lanes = ((1 << width) - 1) << off
+                            if st:
+                                write |= lanes
+                            else:
+                                read |= lanes & ~write
+                        used[n], written[n] = read, write
+                    live_before = dict.fromkeys(blocks, 0)
+                    pending = deque(n for n, mask in used.items() if mask)
+                    scheduled = set(pending)
+                    while pending:
+                        n = pending.popleft()
+                        scheduled.remove(n)
+                        after = 0
+                        for target in blocks[n]['successors']:
+                            after |= live_before[target]
+                        value = used.get(n, 0) | (after & ~written.get(n, 0))
+                        if value != live_before[n]:
+                            live_before[n] = value
+                            for parent in parents[n] - scheduled:
+                                pending.append(parent)
+                                scheduled.add(parent)
+                    live_after = {}
+                    for n in blocks:
+                        lanes = 0
+                        for target in blocks[n]['successors']:
+                            lanes |= live_before[target]
+                        live_after[n] = lanes
                 queue = deque(n for n in blocks if n in roots_set or n in ops)
                 queued = set(queue)
                 def incoming(n):
@@ -150,6 +273,10 @@ def pack_frame_webs(document):
                     for p in parents[n]:
                         value = [a | b for a, b in zip(value, outgoing[p])]
                     return value
+                if live_after is not None:
+                    outgoing = _live_byte_definition_states(
+                        blocks, parents, ops, definitions, roots_set, live_after, sz)
+                    queue.clear()
                 while queue:
                     n = queue.popleft()
                     queued.remove(n)
@@ -200,8 +327,9 @@ def pack_frame_webs(document):
                             op.format(reg='$' + dest) for op in stores[0])
                 rematerialized += 1
                 continue
-            values = private_tag_values(blocks, parents, slot, group)
-            if (values and len(values) > 1) or private_word_sources_zero_extended(blocks, parents, group):
+            values = None if preserve_access_widths else private_tag_values(blocks, parents, slot, group)
+            if not preserve_access_widths and ((values and len(values) > 1) or
+                    private_word_sources_zero_extended(blocks, parents, group)):
                 for n, i, st, off, width in group:
                     line = blocks[n]['lines'][i].split(' :: ', 1)[0]
                     line = re.sub(r'\$w(\d+)', r'$r\1', line)
@@ -219,13 +347,51 @@ def pack_frame_webs(document):
             low = low // alignment * alignment
             web = len(webs)
             webs.append(dict(slot=slot, size=high - low, alignment=alignment, low=low))
+            web_groups.append(group)
             for n, i, st, off, width in group:
                 rewritten[n, i] = (web, st, off - low, width)
         if not kept_groups:
             removed_slots.add(slot)
         reports.append(dict(slot=slot, webs=kept_groups))
+    shared_records, snapshot_stores = [], {}
+    if shared_fields and webs:
+        from arm64.frame_extracts import shared_extract_plans, extract_reload
+        first_slot = max(map(int, re.findall(r'^  - \{ id: (\d+),', head, re.M))) + 1
+        plans, snapshot_stores, shared_records = shared_extract_plans(
+            blocks, web_groups, first_slot, shared_fields)
+        if plans:
+            old_slots = {webs[w]['slot'] for w in plans}
+            for w, (snapshot, operations) in plans.items():
+                for n, i, written, _, _ in web_groups[w]:
+                    blocks[n]['lines'][i] = '' if written else extract_reload(
+                        blocks[n]['lines'][i], snapshot, operations)
+            keep = {old: new for new, old in enumerate(i for i in range(len(webs)) if i not in plans)}
+            rewritten = {(n, i): (keep[w], written, off, width)
+                         for (n, i), (w, written, off, width) in rewritten.items() if w in keep}
+            webs = [w for i, w in enumerate(webs) if i in keep]
+            removed_slots.update(old_slots - {w['slot'] for w in webs})
+            for snapshot, _ in snapshot_stores.values():
+                declaration = (f"  - {{ id: {snapshot}, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8,\n"
+                               '      stack-id: default }\n')
+                head = head.replace('stack:\n', 'stack:\n' + declaration, 1)
+            rematerialized += len(plans)
+
     for slot in removed_slots:
         head = head.replace(declarations[slot], '', 1)
+    if shared_records:
+        for (n, i), (snapshot, reg) in snapshot_stores.items():
+            blocks[n]['lines'][i] += f'\n    STD $r{reg}, %stack.{snapshot}, 0'
+        captured = head + 'body:             |\n' + '\n'.join(
+            b['label'] + '\n' + '\n'.join(b['lines']) for b in blocks.values()) + '\n'
+        # Captures participate in the same interference graph as other private
+        # values. Reparse their inserted stores and reloads before coloring.
+        packed, report = pack_frame_webs(
+            captured, preserve_access_widths=preserve_access_widths,
+            live_byte_ranges=live_byte_ranges,
+            separate_discriminator_slots=separate_discriminator_slots)
+        report['rematerialized'] = report.get('rematerialized', 0) + rematerialized
+        report['shared_fields'] = shared_records
+        return packed, report
     if rematerialized:
         body = '\n'.join(b['label'] + '\n' + '\n'.join(b['lines']) for b in blocks.values())
         document = head + 'body:             |\n' + body + '\n' 
@@ -339,11 +505,16 @@ def pack_frame_webs(document):
                 peak = cur_bytes
     from verifier_shaping import register_effects
     from scalar_payload_layout import low_byte_discriminator_loads
-    disc_lines = low_byte_discriminator_loads(body, machine_blocks, register_effects)
+    # Independent discriminator lifetimes need independent verifier spill
+    # granules even when their architectural accesses stay four bytes wide.
+    discriminator_body = original_body if shared_fields else body
+    disc_lines = set() if preserve_access_widths and not separate_discriminator_slots else low_byte_discriminator_loads(
+        discriminator_body, machine_blocks, register_effects,
+        include_byte_loads=separate_discriminator_slots)
     if disc_lines:
         line_to_ni = {}
         cur_b, pos_b = None, 0
-        for idx_l, raw_l in enumerate(body.splitlines()):
+        for idx_l, raw_l in enumerate(discriminator_body.splitlines()):
             ml = re.match(r'  bb\.(\d+)[^:]*:', raw_l)
             if ml:
                 cur_b, pos_b = int(ml[1]), 0
@@ -361,7 +532,8 @@ def pack_frame_webs(document):
                 webs[w]['alignment'] = 8
     extent, positions = place_frame_webs(webs, neighbors)
     selected = {w['slot'] for w in webs}
-    if (extent + 7) // 8 * 8 >= sum(sizes[s] for s in selected):
+    if ((extent + 7) // 8 * 8 >= sum(sizes[s] for s in selected)
+            and not (separate_discriminator_slots and disc_lines)):
         return original_document if widened else document, dict(web_count=len(webs), extent=extent, live_bytes=peak, rematerialized=rematerialized, widened=widened, unchanged=True)
     # One aggregate frame preserves each typed access's required alignment.
     first = max(map(int, re.findall(r'^  - \{ id: (\d+),', head, re.M))) + 1
@@ -419,9 +591,10 @@ def pack_frame_webs(document):
         blocks[n]['lines'][i] = re.sub(r'%stack\.\d+, \d+',
             f'%stack.{first}, {positions[w] + off}', blocks[n]['lines'][i])
     body = '\n'.join(b['label'] + '\n' + '\n'.join(b['lines']) for b in blocks.values())
-    return head + 'body:             |\n' + body + '\n', dict(
+    report = dict(
         slots=reports, widened=widened, web_count=len(webs), extent=extent, live_bytes=peak, rematerialized=rematerialized, embedded=embedded,
         placement=[dict(**w, offset=positions[i]) for i, w in enumerate(webs)])
+    return head + 'body:             |\n' + body + '\n', report
 
 
 def place_frame_webs(webs, neighbors):
@@ -491,13 +664,19 @@ def place_frame_webs(webs, neighbors):
     return best
 
 
-def frame_address_recipes(blocks):
+def frame_address_recipes(blocks, *, word_aliases=False):
     """Track pure constant and global-address expressions within a block."""
     stores = {}
     for n, block in blocks.items():
         values = {}
         for i, line in enumerate(block['lines']):
             code = line.split(' :: ', 1)[0]
+            if word_aliases:
+                immediate = re.search(
+                    r'\b(STD_imm|STW_imm) (-?\d+), %stack\.\d+, 0(?:,|$)', code)
+                if immediate:
+                    opcode = 'MOV_ri' if immediate[1] == 'STD_imm' else 'MOV_ri_32'
+                    stores[n, i] = (f'{opcode} {immediate[2]}',)
             store = re.search(r'\b(?:STD|STW32) (?:killed )?(\$[rw]\d+), %stack\.\d+, 0(?:,|$)', code)
             if store and store[1] in values:
                 stores[n, i] = values[store[1]]
@@ -505,6 +684,8 @@ def frame_address_recipes(blocks):
             recipe = None
             if assign:
                 op = assign[2].split(', debug-location', 1)[0]
+                if word_aliases and assign[1].startswith('$w'):
+                    op = re.sub(r', implicit-def \$r' + assign[1][2:] + r'\b', '', op)
                 if (re.fullmatch(r'LD_imm64 @[A-Za-z_.$][A-Za-z_0-9.$]*', op)
                         or re.fullmatch(r'(?:LD_imm64|MOV_ri) -?\d+', op)):
                     recipe = (op,)
@@ -523,11 +704,19 @@ def frame_address_recipes(blocks):
             lhs = re.search(r'(\$[rw]\d+) =', code)
             if lhs:
                 defs.append(lhs[1])
+            if word_aliases and re.search(r'\b(?:JALX?|CALL)\b', code):
+                defs.extend('$r' + str(reg) for reg in range(6))
             for reg in defs:
                 values.pop('$r' + reg[2:], None)
                 values.pop('$w' + reg[2:], None)
             if assign and recipe is not None:
                 values[assign[1]] = recipe
+                if word_aliases and assign[1].startswith('$w') and len(recipe) == 1:
+                    constant = re.fullmatch(r'MOV_ri_32 (-?\d+)', recipe[0])
+                    if constant:
+                        value = int(constant[1]) & 0xffffffff
+                        opcode = 'MOV_ri' if value < 1 << 31 else 'LD_imm64'
+                        values['$r' + assign[1][2:]] = (f'{opcode} {value}',)
     # A physical register can carry the same constant across several blocks
     # before its private spill. Follow its reaching definitions, including
     # copies, rather than requiring the immediate and spill in one block.

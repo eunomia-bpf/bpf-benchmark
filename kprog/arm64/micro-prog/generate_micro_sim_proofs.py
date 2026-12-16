@@ -22,9 +22,10 @@ from generated_arm64_helper_idents import HELPER_IDENTS
 REPO_ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO_ROOT / "kprog"))
 from arm64_abi import collect_layout
+from arm64_tag_layout import live_tag_word_definitions
 from verifier_shaping import Arm64CallReturnShaping
 from verifier_shaping import (readonly_copy_declarations, arm64_stack_aliases_excluded, Arm64RangeProvenance, append_bounded_copy, color_stack_words,
-                              memory_map_bindings, memory_map_declarations, arm64_counted_region_plan)
+                              memory_map_bindings, memory_map_declarations, arm64_counted_region_plan, arm64_dead_state_at_joins)
 calls = Arm64CallReturnShaping(sys.modules[__name__])
 OUT_DIR = Path(__file__).resolve().parent
 MICRO_PROGRAMS = REPO_ROOT / "micro" / "programs"
@@ -699,6 +700,7 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
     if uses_stack:
         stack_bias = ((-min(0, stack_min) + 7) // 8) * 8
         stack_bytes = max(8, ((stack_bias + max(0, stack_max) + 7) // 8) * 8)
+        lines.extend(live_tag_word_definitions(stack_bytes, stack_bias, stack_reads, packed=True))
         read_offsets = {i * 8 - stack_bias for i in range((stack_bytes + 7) // 8)
                         if None in stack_reads or i * 8 - stack_bias in stack_reads}
         stack_live_after = {}
@@ -710,6 +712,31 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
             narrow = " || ".join(f"((I) == {cell})" for cell in sorted(scalar32_cells))
             lines.append("#define ARM64_SIM_STACK_POINTER_TYPE(I) " +
                          f"__typeof__(__builtin_choose_expr({narrow}, (__u32)0, (__u64)0))")
+        probe_helpers = {
+            "bpf_probe_read", "bpf_probe_read_user", "bpf_probe_read_kernel",
+            "bpf_probe_read_str", "bpf_probe_read_user_str", "bpf_probe_read_kernel_str",
+            "bpf_copy_from_user",
+        }
+        states_by_pc = {}
+        for state_key, st in source_states.items():
+            states_by_pc.setdefault(state_key[1], []).append(st)
+        probe_target_words = set()
+        for ins in all_insns:
+            if ins.mnemonic == "bl" and ins.reloc_symbol in probe_helpers:
+                for st in states_by_pc.get(ins.addr, ()):
+                    dst = st.aliases[0]
+                    sz = st.maxima[1]
+                    offs = dst.offsets if hasattr(dst, "offsets") else ({dst} if type(dst) is int else set())
+                    for o in offs:
+                        if sz is not None:
+                            for w in range((o // 8) * 8, ((o + sz + 7) // 8) * 8, 8):
+                                if 0 <= w + stack_bias < stack_bytes:
+                                    probe_target_words.add((w + stack_bias) // 8)
+                        elif o % 8 == 0 and 0 <= o + stack_bias < stack_bytes:
+                            probe_target_words.add((o + stack_bias) // 8)
+        if probe_target_words:
+            excluded = " || ".join(f"(__a64_ss_idx == {w}ULL)" for w in sorted(probe_target_words))
+            lines.append(f"#define ARM64_SIM_STACK_SAVED_SCALAR_PRESENT(INDEX) ({{ __u64 __a64_ss_idx = (__u64)(INDEX); !({excluded}); }})")
         lines.extend(["#define ARM64_SIM_ENABLE_STACK 1",
                       f"#define ARM64_SIM_STACK_BIAS {stack_bias}LL",
                       f"#define ARM64_SIM_STACK_BYTES {stack_bytes}U",
@@ -816,11 +843,20 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
             bindings=trusted_map_bindings, source_states=source_states, rodata_blobs=rodata16)
         for addr in sorted(ranges.loads):
             lines.append(f"\t__u64 __a64_guard_data_{addr:x};")
+        dead_joins = arm64_dead_state_at_joins(
+            insns, isa=sys.modules[__name__], returns_by_addr=returns_by_addr,
+            targets_by_addr=targets_by_addr, linked_exit=linked_exit)
         fused = set()
+        counted_bpf_depth = 0
         for item in arm64_counted_region_plan(insns, isa=sys.modules[__name__],
                                                incoming=incoming, predecessors=headlen_incoming):
             if isinstance(item, str):
-                if item == '#else':
+                if item == '#if defined(__bpf__) || defined(__BPF__)':
+                    counted_bpf_depth += 1
+                elif item == '#endif':
+                    if counted_bpf_depth > 0:
+                        counted_bpf_depth -= 1
+                elif item == '#else':
                     fused.clear()
                 lines.append(item)
                 continue
@@ -832,6 +868,14 @@ def render_program(name: str, symbol: str, functions: OrderedDict[str, list[Nati
                 continue
             start, already_fused = len(lines), set(fused)
             lines.append(f"{label(insn.addr)}:")
+            if counted_bpf_depth == 0 and insn.addr in dead_joins:
+                dead_regs, clear_flags = dead_joins[insn.addr]
+                lines.append("#if defined(__bpf__) || defined(__BPF__)")
+                for rnum in dead_regs:
+                    lines.append(f"\tARM64_SIM_L_CLEAR_DEAD_REG(ARM64_X{rnum});")
+                if clear_flags:
+                    lines.append("\tARM64_SIM_L_CLEAR_DEAD_FLAGS();")
+                lines.append("#endif")
             if header_line:
                 lines.append(header_line)
             if replacement:

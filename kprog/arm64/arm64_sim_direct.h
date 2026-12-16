@@ -112,6 +112,7 @@ do { \
 const __u8 __a64_l_width = ARM64_SIM_L_EFFECTIVE_WIDTH(FLAGS); \
 (void)__a64_l_width; \
 __u64 __a64_l_lhs = ARM64_SIM_L_READ_REG(SRC); \
+if (ARM64_SIM_L_REG_TAG(SRC) == ARM64_SIM_TAG_MAP_VALUE) __a64_l_lhs = ARM64_SIM_L_XDP_NUMERIC(__a64_l_lhs); \
 			ARM64_SIM_L_VALUE(__u64, __a64_l_rhs, KPROG_ARM64_FLAG_RHS, (OP), (IMM), \
 				ARM64_SIM_L_MOD_VALUE((SRC2), ARM64_SIM_L_MOD(AUX), ARM64_SIM_L_SHIFT(AUX), __a64_l_width)); \
 			__u64 __a64_l_result = 0; \

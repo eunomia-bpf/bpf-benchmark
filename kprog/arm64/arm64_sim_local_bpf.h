@@ -209,10 +209,21 @@ _Static_assert(__builtin_offsetof(struct arm64_sim_skb_abi, data_end) ==
         int __a64_fault_result = 0; \
         if ((BASE) != ARM64_SP) { \
             __u8 __a64_fault_tag; ARM64_SIM_L_REG_TAG_INTO(__a64_fault_tag, (BASE)); \
+            __u8 __a64_fault_idx_tag = ARM64_SIM_TAG_SCALAR; \
+            if (__a64_fault_tag == ARM64_SIM_TAG_SCALAR && \
+                KPROG_ARM64_MEM_INDEX_PRESENT(INDEX) && \
+                ARM64_SIM_L_MOD(AUX) == ARM64_MOD_NONE && ARM64_SIM_L_SHIFT(AUX) == 0 && \
+                !KPROG_ARM64_MEM_PREPOST_SUPPRESS(AUX) && (IMM) == 0) \
+                ARM64_SIM_L_REG_TAG_INTO(__a64_fault_idx_tag, (INDEX)); \
             if (__a64_fault_tag == ARM64_SIM_TAG_MAP_VALUE) { \
                 void *__a64_fault_pointer; \
                 ARM64_SIM_L_READ_REG_PTR_INTO(__a64_fault_pointer, (BASE)); \
                 /* Observe the computed pointer before LLVM reassociates a null test. */ \
+                ARM64_SIM_L_ADDRESS_OPACITY(__a64_fault_pointer); \
+                __a64_fault_result = __a64_fault_pointer == (void *)0; \
+            } else if (__a64_fault_idx_tag == ARM64_SIM_TAG_MAP_VALUE) { \
+                void *__a64_fault_pointer; \
+                ARM64_SIM_L_READ_REG_PTR_INTO(__a64_fault_pointer, (INDEX)); \
                 ARM64_SIM_L_ADDRESS_OPACITY(__a64_fault_pointer); \
                 __a64_fault_result = __a64_fault_pointer == (void *)0; \
             } else if (((BASE) == ARM64_SIM_L_KNOWN_NONSTACK_BASE || __a64_fault_tag != ARM64_SIM_TAG_STACK) && \
@@ -500,7 +511,7 @@ do { \
     __u8 __a64_read_tag; \
     ARM64_SIM_L_READ_REG_RAW_INTO(__a64_read_value, REG); \
     ARM64_SIM_L_REG_TAG_INTO(__a64_read_tag, REG); \
-    if ((REG) == ARM64_SIM_L_KNOWN_NONSTACK_BASE) { (OUTPUT) = __a64_read_value; } \
+    if (ARM64_SIM_L_KNOWN_NONSTACK_REG(REG)) { (OUTPUT) = __a64_read_value; } \
     else { ARM64_SIM_L_MATERIALIZE_INTO(OUTPUT, __a64_read_value, __a64_read_tag); } \
 } while (0)
 
@@ -509,6 +520,16 @@ do { \
    ARM64_SIM_L_READ_REG_INTO(__a64_read_result, REG); \
    __a64_read_result; })
 
+
+#define ARM64_SIM_L_CLEAR_DEAD_REG(REG) \
+	do { const __u64 __a64_cd_reg = (REG); \
+	     if (__a64_cd_reg < KPROG_ARM64_GPR_COUNT && KPROG_ARM64_REG_WRITABLE(__a64_cd_reg)) { \
+	       __a64_cells[KPROG_ARM64_GPR_CELL(__a64_cd_reg)]->x = 0ULL; \
+	       *__a64_tag_cells[KPROG_ARM64_GPR_CELL(__a64_cd_reg)] = ARM64_SIM_TAG_SCALAR; \
+	     } \
+	} while (0)
+#define ARM64_SIM_L_CLEAR_DEAD_FLAGS() \
+	do { __a64_n = 0; __a64_z = 0; __a64_c = 0; __a64_v = 0; } while (0)
 
 #define ARM64_SIM_L_WRITE_REG_WIDTH(REG, VALUE, WIDTH) \
 	do { __s64 __a64_write_old_sp=__a64_sp;  const __u64 __a64_l_reg = (REG); \
@@ -801,6 +822,31 @@ do { \
 #define ARM64_SIM_L_STACK_INDEX(OFF)                                       \
 	KPROG_ARM64_STACK_INDEX(OFF, ARM64_SIM_STACK_BIAS)
 
+/* Keep non-SP dynamic stack-base addressing inside its TAG_STACK branch so
+ * LLVM LICM cannot hoist `&__a64_stack + base` onto a map_value pointer. */
+#if defined(__bpf__) || defined(__BPF__)
+#define ARM64_SIM_L_STACK_BASE_BARRIER(BASE_VAR) \
+    asm volatile("%0 = %0" : "+r"(BASE_VAR))
+#else
+#define ARM64_SIM_L_STACK_BASE_BARRIER(BASE_VAR) ((void)(BASE_VAR))
+#endif
+
+/* Keep dynamic stack-word alignment masking inside its TAG_STACK branch so
+ * LLVM LICM cannot hoist `&= 7` onto a non-stack (e.g. map_value) pointer. */
+#if defined(__bpf__) || defined(__BPF__)
+#define ARM64_SIM_L_STACK_WORD_ALIGNED(INDEX)                              \
+    (__builtin_constant_p(INDEX)                                           \
+         ? KPROG_ARM64_STACK_WORD_ALIGNED(INDEX)                           \
+         : ({                                                              \
+               __u64 __a64_wa = (__u64)(INDEX);                            \
+               asm volatile("%0 &= 7" : "+r"(__a64_wa));                   \
+               __a64_wa == 0ULL;                                           \
+           }))
+#else
+#define ARM64_SIM_L_STACK_WORD_ALIGNED(INDEX)                              \
+    KPROG_ARM64_STACK_WORD_ALIGNED(INDEX)
+#endif
+
 /* Empty tied-register asm keeps invalid/dynamic accesses visible despite C
  * array UB. Known in-range indexes need no opacity; retaining their constants
  * lets LLVM scalarize the private ghost payload without changing BPF values.
@@ -822,15 +868,54 @@ do { \
 #ifndef ARM64_SIM_L_STACK_SP
 #define ARM64_SIM_L_STACK_SP() (__a64_sp)
 #endif
-#define ARM64_SIM_L_STACK_RELEASE(OLD) \
-    do { __s64 __a64_release_old=(OLD), __a64_release_new=ARM64_SIM_L_STACK_SP(); \
-      if (__a64_release_new>__a64_release_old) { \
+#if (defined(__bpf__) || defined(__BPF__)) && defined(bpf_for)
+#define ARM64_SIM_L_STACK_RELEASE_BYTES_LOOP(OLD_VAR, NEW_VAR) \
+    do { \
+        __s64 __a64_rel_lo = (OLD_VAR) + (__s64)ARM64_SIM_STACK_BIAS; \
+        __s64 __a64_rel_hi = (NEW_VAR) + (__s64)ARM64_SIM_STACK_BIAS; \
+        if (__a64_rel_lo < 0) __a64_rel_lo = 0; \
+        if (__a64_rel_hi > (__s64)ARM64_SIM_STACK_BYTES) __a64_rel_hi = (__s64)ARM64_SIM_STACK_BYTES; \
+        if (__a64_rel_hi > __a64_rel_lo) { \
+            int __a64_rel_i; \
+            bpf_for(__a64_rel_i, (__s32)__a64_rel_lo, (__s32)__a64_rel_hi) { \
+                __u64 __a64_rel_idx = (__u32)__a64_rel_i; \
+                asm volatile("" : "+r"(__a64_rel_idx)); \
+                if (__a64_rel_idx < (__u64)ARM64_SIM_STACK_BYTES) \
+                    __a64_stack.b[__a64_rel_idx] = (__u8)ARM64_SIM_L_UNSPECIFIED(); \
+            } \
+        } \
+    } while (0)
+#define ARM64_SIM_L_STACK_RELEASE_BYTES(OLD_VAR, NEW_VAR) \
+    do { \
+        if ((((OLD_VAR) | (NEW_VAR)) & 7LL) == 0 && (ARM64_SIM_STACK_BIAS & 7U) == 0 && \
+            (ARM64_SIM_STACK_BYTES & 7U) == 0) { \
+            _Pragma("unroll") \
+            for (__u32 __a64_rw_w = 0; __a64_rw_w < KPROG_ARM64_STACK_WORDS(ARM64_SIM_STACK_BYTES); ++__a64_rw_w) { \
+                __s64 __a64_rw_off = (__s64)(__a64_rw_w * 8U) - (__s64)ARM64_SIM_STACK_BIAS; \
+                if (__a64_rw_off >= (OLD_VAR) && __a64_rw_off < (NEW_VAR)) \
+                    __a64_stack.q[__a64_rw_w] = ARM64_SIM_L_UNSPECIFIED(); \
+            } \
+        } else { \
+            ARM64_SIM_L_STACK_RELEASE_BYTES_LOOP((OLD_VAR), (NEW_VAR)); \
+        } \
+    } while (0)
+#else
+#define ARM64_SIM_L_STACK_RELEASE_BYTES_LOOP(OLD_VAR, NEW_VAR) \
+    do { \
         _Pragma("unroll") \
         for (__u32 __a64_release_i=0; __a64_release_i<ARM64_SIM_STACK_BYTES; ++__a64_release_i) { \
           __s64 __a64_release_off=(__s64)__a64_release_i-(__s64)ARM64_SIM_STACK_BIAS; \
-          if (__a64_release_off>=__a64_release_old && __a64_release_off<__a64_release_new) \
+          if (__a64_release_off>=(OLD_VAR) && __a64_release_off<(NEW_VAR)) \
             __a64_stack.b[__a64_release_i]=(__u8)ARM64_SIM_L_UNSPECIFIED(); \
         } \
+    } while (0)
+#define ARM64_SIM_L_STACK_RELEASE_BYTES(OLD_VAR, NEW_VAR) \
+    ARM64_SIM_L_STACK_RELEASE_BYTES_LOOP((OLD_VAR), (NEW_VAR))
+#endif
+#define ARM64_SIM_L_STACK_RELEASE(OLD) \
+    do { __s64 __a64_release_old=(OLD), __a64_release_new=ARM64_SIM_L_STACK_SP(); \
+      if (__a64_release_new>__a64_release_old) { \
+        ARM64_SIM_L_STACK_RELEASE_BYTES(__a64_release_old, __a64_release_new); \
         _Pragma("unroll") \
         for (__u32 __a64_release_w=0; __a64_release_w<KPROG_ARM64_STACK_WORDS(ARM64_SIM_STACK_BYTES); ++__a64_release_w) \
           if ((__s64)(__a64_release_w*8U)-(__s64)ARM64_SIM_STACK_BIAS<__a64_release_new && \
@@ -859,7 +944,7 @@ do { \
 		if (KPROG_ARM64_STACK_ARM(                         \
 			    __a64_str_width ==                            \
 				    ARM64_WIDTH_64,                       \
-			    KPROG_ARM64_STACK_WORD_ALIGNED(               \
+			    ARM64_SIM_L_STACK_WORD_ALIGNED(               \
 				    __a64_str_index))) {                  \
 			__u8 __a64_str_tag; \
 			ARM64_SIM_L_TAG_GET_INTO(__a64_str_tag, KPROG_ARM64_STACK_WORD_INDEX(__a64_str_index)); \
@@ -901,7 +986,7 @@ do { \
 		const __u8 __a64_srt_source =                                   \
 			KPROG_ARM64_STACK_READ_TAG_SOURCE(                \
 				__a64_srt_width == ARM64_WIDTH_64,        \
-				KPROG_ARM64_STACK_WORD_ALIGNED(__a64_srt_index));\
+				ARM64_SIM_L_STACK_WORD_ALIGNED(__a64_srt_index));\
 		__u8 __a64_srt_tag = ARM64_SIM_TAG_SCALAR;                \
 		if ((__s64)(OFF)>=ARM64_SIM_L_STACK_SP() && __a64_srt_source ==                                   \
 		    KPROG_ARM64_STACK_READ_TAG_SOURCE_STACK_TAG_ARRAY) {  \
@@ -938,19 +1023,20 @@ do { \
 		__u64 __a64_stw_value = KPROG_ARM64_APPLY_WIDTH((VALUE), __a64_stw_width);\
 		const __u8 __a64_stw_action = KPROG_ARM64_STACK_WRITE_TAG_ACTION(\
 			__a64_stw_width == ARM64_WIDTH_64,                \
-			KPROG_ARM64_STACK_WORD_ALIGNED(__a64_stw_index));  \
+			ARM64_SIM_L_STACK_WORD_ALIGNED(__a64_stw_index));  \
 		if (__a64_stw_action ==                              \
 		    KPROG_ARM64_STACK_WRITE_TAG_ACTION_WRITE_WORD_AND_TAG) {\
 			__a64_stack.q[KPROG_ARM64_STACK_WORD_INDEX(__a64_stw_index)] = __a64_stw_value;\
-			const __u8 __a64_stw_tag = (TAG) == ARM64_SIM_TAG_SCALAR ? ARM64_SIM_STACK_SAVED_SCALAR : (TAG); \
+			const __u64 __a64_stw_word = KPROG_ARM64_STACK_WORD_INDEX(__a64_stw_tag_index); \
+			const __u8 __a64_stw_tag = (TAG) == ARM64_SIM_TAG_SCALAR ? (ARM64_SIM_STACK_SAVED_SCALAR_PRESENT(__a64_stw_word) ? ARM64_SIM_STACK_SAVED_SCALAR : ARM64_SIM_TAG_SCALAR) : (TAG); \
 			if (ARM64_SIM_L_STACK_POINTER_TAG(__a64_stw_tag)) \
-				ARM64_SIM_L_STACK_POINTER_SAVE(KPROG_ARM64_STACK_WORD_INDEX(__a64_stw_tag_index), __a64_stw_value); \
+				ARM64_SIM_L_STACK_POINTER_SAVE(__a64_stw_word, __a64_stw_value); \
 			if ((TAG) == ARM64_SIM_TAG_STACK || (TAG) == ARM64_SIM_TAG_RETURN) { \
 				__u64 __a64_stw_payload; \
 				ARM64_SIM_L_UNMATERIALIZE_INTO(__a64_stw_payload, __a64_stw_value, (TAG)); \
-				ARM64_SIM_L_STACK_PAYLOAD_STORE(KPROG_ARM64_STACK_WORD_INDEX(__a64_stw_tag_index), __a64_stw_payload); \
+				ARM64_SIM_L_STACK_PAYLOAD_STORE(__a64_stw_word, __a64_stw_payload); \
 			}\
-			ARM64_SIM_L_TAG_SET(KPROG_ARM64_STACK_WORD_INDEX(__a64_stw_tag_index), __a64_stw_tag);\
+			ARM64_SIM_L_TAG_SET(__a64_stw_word, __a64_stw_tag);\
 		} else {                                                   \
 			ARM64_SIM_L_TAG_SET(KPROG_ARM64_STACK_WORD_INDEX(__a64_stw_tag_index), (ARM64_SIM_TAG_SCALAR));\
 			__u64 __a64_stw_last = __a64_stw_tag_index + KPROG_ARM64_STACK_WRITE_LANE_COUNT(__a64_stw_width) - 1U; \
@@ -1381,6 +1467,7 @@ static inline void *bpf_cast_to_kern_ctx(void *ctx) { return ctx; }
  * relocation-offset rejection and ordinary native-width loads. */
 /* Set only for a native access whose source layout excludes stack storage. */
 #define ARM64_SIM_L_KNOWN_NONSTACK_BASE (-1)
+#define ARM64_SIM_L_KNOWN_NONSTACK_REG(REG) ((REG) == ARM64_SIM_L_KNOWN_NONSTACK_BASE)
 
 #define ARM64_SIM_L_MEM_READ_DISPATCH_INTO(OUTPUT, BASE, OFF, WIDTH, TAG, SOURCE) \
     do { \
@@ -1391,7 +1478,7 @@ static inline void *bpf_cast_to_kern_ctx(void *ctx) { return ctx; }
             if (KPROG_ARM64_MEM_BASE_SRC((BASE) == ARM64_SP) == KPROG_ARM64_MEM_BASE_SRC_SP_REGISTER) \
                 __a64_mrd_base = __a64_sp; \
             else { void *__a64_mrd_pointer; ARM64_SIM_L_READ_REG_PTR_INTO(__a64_mrd_pointer, (BASE)); \
-                __a64_mrd_base = (__s64)(long)__a64_mrd_pointer; } \
+                __a64_mrd_base = (__s64)(long)__a64_mrd_pointer; ARM64_SIM_L_STACK_BASE_BARRIER(__a64_mrd_base); } \
             ARM64_SIM_L_STACK_READ_INTO(__a64_mrd_value, __a64_mrd_base + (OFF), (WIDTH)); \
         } else if ((BASE) != ARM64_SP && __a64_mrd_tag == ARM64_SIM_TAG_ABI && (WIDTH) == ARM64_WIDTH_64) { \
             void *__a64_mrd_pointer, *__a64_mrd_loaded; \
@@ -1598,7 +1685,7 @@ arm64_sim_bpf_probe_load_into(
 	   case ARM64_SIM_TAG_STACK: case ARM64_SIM_TAG_RETURN: { \
 		__s64 __a64_mp_base; \
         if (KPROG_ARM64_MEM_BASE_SRC((BASE) == ARM64_SP) == KPROG_ARM64_MEM_BASE_SRC_SP_REGISTER) __a64_mp_base = __a64_sp; \
-        else { void *__a64_mp_pointer; ARM64_SIM_L_READ_REG_PTR_INTO(__a64_mp_pointer, (BASE)); __a64_mp_base = (__s64)(long)__a64_mp_pointer; }        \
+        else { void *__a64_mp_pointer; ARM64_SIM_L_READ_REG_PTR_INTO(__a64_mp_pointer, (BASE)); __a64_mp_base = (__s64)(long)__a64_mp_pointer; ARM64_SIM_L_STACK_BASE_BARRIER(__a64_mp_base); } \
 		__s64 __a64_mp_off; \
         ARM64_SIM_L_MEM_BASE_OFF_INTO(__a64_mp_off, (AUX), (INDEX), (IMM)); __a64_mp_off += (EXTRA); \
 		__u64 __a64_mp_at = ARM64_SIM_L_STACK_INDEX(__a64_mp_base + __a64_mp_off); \
@@ -1637,7 +1724,7 @@ arm64_sim_bpf_probe_load_into(
 		__s64 __a64_mwr_base = __a64_sp; \
         if (__a64_mwr_bsrc != KPROG_ARM64_MEM_BASE_SRC_SP_REGISTER) { \
             void *__a64_mwr_pointer; ARM64_SIM_L_READ_REG_PTR_INTO(__a64_mwr_pointer, (BASE)); \
-            __a64_mwr_base = (__s64)(long)__a64_mwr_pointer; }\
+            __a64_mwr_base = (__s64)(long)__a64_mwr_pointer; ARM64_SIM_L_STACK_BASE_BARRIER(__a64_mwr_base); }\
 			ARM64_SIM_L_STACK_WRITE_TAG(__a64_mwr_base + __a64_mwr_off,\
 						    (WIDTH), (VALUE), (TAG));\
 		} else {                                                   \
@@ -2178,6 +2265,7 @@ do { \
 			ARM64_SIM_L_WRITE_REG_WIDTH((DST), __a64_l_result, __a64_l_width);\
 		} else if (KPROG_ARM64_ADDS_HANDLED(OP)) {                          \
 			__u64 __a64_l_lhs = ARM64_SIM_L_READ_REG(SRC);      \
+if (ARM64_SIM_L_REG_TAG(SRC) == ARM64_SIM_TAG_MAP_VALUE) __a64_l_lhs = ARM64_SIM_L_XDP_NUMERIC(__a64_l_lhs); \
 			ARM64_SIM_L_VALUE(__u64, __a64_l_rhs, KPROG_ARM64_FLAG_RHS, (OP), (IMM),\
 				ARM64_SIM_L_MOD_VALUE((SRC2), ARM64_SIM_L_MOD(AUX), ARM64_SIM_L_SHIFT(AUX), __a64_l_width));\
 			__u64 __a64_l_result = 0;                         \
