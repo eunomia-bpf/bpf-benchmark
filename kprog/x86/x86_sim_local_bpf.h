@@ -1033,7 +1033,7 @@ x86_sim_bpf_probe_read_indexed(const void *base, __s64 off, __u8 width)
     return observed;
 }
 #define X86_SIM_L_INDEXED_MAP_PROBE(BASE, OFF, WIDTH, TAG) \
-    ((TAG)==X86_SIM_TAG_MAP_VALUE && \
+    (((TAG)==X86_SIM_TAG_MAP_VALUE || (TAG)==X86_SIM_TAG_ABI) && \
      __x86_sim_abi_kind != KPROG_ABI_KIND_SKB && !X86_SIM_L_LIVE_XDP())
 #else
 #define X86_SIM_L_TAG_KERNEL_MEMORY(TAG) 0

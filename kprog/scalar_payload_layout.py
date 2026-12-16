@@ -9,20 +9,23 @@ _RE_COPY = re.compile(r'\s*(?:renamable )?\$[rw](\d+) = (?:COPY|KILL|MOV_rr(?:_3
 _RE_STORE0 = re.compile(r'\s*(?:STD|STW32) (?:(?:killed|undef|renamable) )*\$[rw](\d+), %stack\.(\d+), 0(?:,| ::|$)')
 _RE_CALL = re.compile(r'\b(?:JALX?|CALL)\b')
 _RE_BRANCH = re.compile(
-    r'\s*J(?:(?:EQ|NE)_ri(?:_32)? (?:(?:killed|undef|renamable) )*\$[rw](\d+), (?:4|7|9|10|13)|'
-    r'(?:UGT|ULE)_ri(?:_32)? (?:killed )?\$[rw](\d+), 8|'
-    r'(?:ULT|UGE)_ri(?:_32)? (?:killed )?\$[rw](\d+), 10),')
+    r'\s*J(?:(?:EQ|NE)_ri(?:_32)? (?:(?:killed|undef|renamable) )*\$[rw](\d+), (?:4|6|7|9|10|13)|'
+    r'(?:UGT|ULE)_ri(?:_32)? (?:(?:killed|undef|renamable) )*\$[rw](\d+), 8|'
+    r'(?:ULT|UGE)_ri(?:_32)? (?:(?:killed|undef|renamable) )*\$[rw](\d+), (?:6|10)),')
 _RE_SCALAR_BRANCH = re.compile(r'\s*J(?:EQ|NE)_ri(?:_32)? (?:killed )?\$[rw](\d+), 0,')
 _RE_INLINEASM_COPY = re.compile(
     r'INLINEASM &"(?:\$0 = \$0|)",[^\n]*'
     r'/\* regdef:GPR(?:32)? \*/, def (?:dead )?\$[rw](\d+),[^\n]*'
     r'/\* reguse tiedto:\$0 \*/, (?:killed )?\$[rw](\d+)\(tied-def \d+\)')
 _RE_SHIFT_BIAS = re.compile(
-    r'\s*\$[rw](\d+) = (?:SRL_ri(?:_32)? (?:killed )?\$[rw](\d+), (?:4|8|12|16|20|24|28|32|36|40|44|48|52|56|60)|'
-    r'ADD_ri_32 (?:killed )?\$w(\d+), -1)(?:,| ::|$)')
+    r'\s*(?:renamable )?\$[rw](\d+) = (?:(?:nuw|nsw|exact|disjoint|nneg) )*'
+    r'(?:(?:SRL|SLL)_ri(?:_32)? (?:(?:killed|undef|renamable) )*\$[rw](\d+), (?:4|8|12|16|20|24|28|32|36|40|44|48|52|56|60)|'
+    r'ADD_ri_32 (?:(?:killed|undef|renamable) )*\$w(\d+), -1)(?:,| ::|$)')
 _RE_MASK = re.compile(r'\s*\$[rw](\d+) = AND_ri(?:_32)? (?:killed )?\$[rw](\d+), (-?\d+)(?:,| ::|$)')
 _RE_BIT_UPDATE = re.compile(
-    r'\s*\$[rw](\d+) = (?:AND|OR)_(?:ri|rr)(?:_32)? (?:killed )?\$[rw](\d+), (?:(?:killed )?\$[rw](\d+)|-?\d+)(?:,| ::|$)')
+    r'\s*(?:renamable )?\$[rw](\d+) = (?:(?:nuw|nsw|exact|disjoint|nneg) )*'
+    r'(?:AND|OR)_(?:ri|rr)(?:_32)? (?:(?:killed|undef|renamable) )*\$[rw](\d+), '
+    r'(?:(?:(?:killed|undef|renamable) )*\$[rw](\d+)|-?\d+)(?:,| ::|$)')
 _RE_LOAD_ANY = re.compile(r'\s*(?:dead )?\$[rw](\d+) = (?:LDD|LDW32) %stack\.(\d+), (\d+)(?:,| ::|$)')
 _RE_STORE_ANY = re.compile(r'\s*(?:STD|STW32) (?:killed )?\$[rw](\d+), %stack\.(\d+), (\d+)(?:,| ::|$)')
 _RE_SUBREG = re.compile(r'\s*\$r(\d+) = SUBREG_TO_REG 0, (?:killed )?\$w(\d+),')

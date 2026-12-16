@@ -100,14 +100,16 @@ static __always_inline __u64 arm64_sim_bpf_copy_scalar8(
 #if defined(X86_SIM_LOCAL_BPF_H) && !defined(KPROG_X86_LOOP_SHAPING_H)
 #define KPROG_X86_LOOP_SHAPING_H
 #if defined(__bpf__) || defined(__BPF__)
-struct x86_sim_bpf_byte_span { __u8 byte[4095]; };
+struct x86_sim_bpf_byte_span { __u8 byte[4096]; };
 /* Pass 2 proves the native count; each byte uses the same recovered load.
  * The helper clears the byte on error. Keep the native first-zero exit and
  * the stock numeric iterator with the same native induction values. */
 static __attribute__((always_inline)) inline __u64 x86_sim_bpf_copy_bytes(
     struct x86_sim_bpf_byte_span *dest, __u64 source, __u64 bound)
 {
-    __u32 limit = (__u32)bound & 4095U;
+    __u32 limit = (__u32)bound & 8191U;
+    if (limit > 4096U)
+        limit = 4096U;
     struct bpf_iter_num iterator __attribute__((aligned(8),
         cleanup(bpf_iter_num_destroy)));
     bpf_iter_num_new(&iterator, 0, limit);
@@ -150,7 +152,7 @@ static __attribute__((always_inline)) inline __u64 x86_sim_bpf_copy_bytes(
 #endif
 #define X86_SIM_L_COPY_SCALAR8_INTO(HANDLED, RESULT, BOUND, SOURCE, DEST) \
     do { \
-        __u64 __x86_copy_limit = (BOUND) & 4095ULL; \
+        __u64 __x86_copy_limit = (BOUND) & 8191ULL; \
         int __x86_copy_contract = \
             (X86_SIM_L_REG_TAG(SOURCE) == X86_SIM_TAG_SCALAR || \
              X86_SIM_L_REG_TAG(SOURCE) == X86_SIM_TAG_MAP_VALUE || \

@@ -86,7 +86,7 @@ class CellTags:
 
 def check_definedness(insns, targets, exit_addr, decode, return_sites=None, stack_value_offsets=None,
                       return_sites_by_pc=None, incoming_states=None, cfg_edges=None, packet_abi=True, stack_value_reads=None,
-                      pure_scalar_probe_offsets=None, scalar_cell_offsets=None):
+                      pure_scalar_probe_offsets=None, scalar_cell_offsets=None, probe_scalar_exclude_offsets=None):
     # The tags a stack cell may hold are a property of the whole program; rerun
     # the dataflow until the tags stored anywhere stop growing.
     stored = CellTags()
@@ -97,7 +97,7 @@ def check_definedness(insns, targets, exit_addr, decode, return_sites=None, stac
                                     stack_value_offsets, return_sites_by_pc, incoming_states, cfg_edges, packet_abi, stack_value_reads,
                                     narrow_offsets=narrow_offsets)
         if grown.key() == stored.key():
-            if pure_scalar_probe_offsets is not None and incoming_states is not None:
+            if (pure_scalar_probe_offsets is not None or probe_scalar_exclude_offsets is not None) and incoming_states is not None:
                 regs_all = (*dict.fromkeys((r[0] for r in decode.REGS.values())), 'X86_XMM0')
                 rdi_i = regs_all.index('X86_RDI')
                 by_pc = {}
@@ -106,13 +106,23 @@ def check_definedness(insns, targets, exit_addr, decode, return_sites=None, stac
                     by_pc.setdefault(pc_st, []).extend(v_st if isinstance(v_st, (list, set, tuple)) else [v_st])
                 narrow_imm = set()
                 probe_dsts = set()
-                for ins in insns:
+                for idx, ins in enumerate(insns):
                     op_l = ins.mnemonic.lower()
-                    if op_l == 'call' and ins.reloc_symbol and 'probe_read' in ins.reloc_symbol:
+                    if op_l == 'call' and ins.reloc_symbol and ('probe_read' in ins.reloc_symbol or 'copy_from_user' in ins.reloc_symbol):
+                        sz = None
+                        for k in range(max(0, idx - 8), idx):
+                            prev = insns[k]
+                            if prev.mnemonic.lower() in ('mov', 'movl', 'movabs') and len(prev.operands) == 2 and ('esi' in prev.operands[0].lower() or 'rsi' in prev.operands[0].lower()) and decode.is_int(prev.operands[1]):
+                                sz = decode.parse_int(prev.operands[1])
+                        span = sz if (isinstance(sz, int) and 0 < sz <= 256) else 8
                         for st in by_pc.get(ins.addr, ()):
                             a = st.aliases[rdi_i]
-                            if type(a) is int and a % 8 == 0:
-                                probe_dsts.add(a)
+                            if type(a) is int:
+                                if a % 8 == 0 and 'probe_read' in ins.reloc_symbol:
+                                    probe_dsts.add(a)
+                                if probe_scalar_exclude_offsets is not None:
+                                    for off_w in range(a & ~7, a + span, 8):
+                                        probe_scalar_exclude_offsets.add(off_w)
                     elif op_l in {'mov', 'movabs'} and len(ins.operands) == 2 and decode.is_mem(ins.operands[0]) and decode.is_int(ins.operands[1]):
                         w_op = decode.operand_width(ins.operands[0])
                         if w_op < 64:
@@ -133,7 +143,7 @@ def check_definedness(insns, targets, exit_addr, decode, return_sites=None, stac
                                     i_stk = (ix_i is not None and (st.aliases[ix_i] is not False or (st.tags[ix_i] & TAG_STACK)))
                                     if b_stk or i_stk:
                                         narrow_imm.add(None)
-                if None not in narrow_imm:
+                if pure_scalar_probe_offsets is not None and None not in narrow_imm:
                     for off in probe_dsts:
                         if off not in narrow_imm and stored.read(off) in (0, TAG_SCALAR):
                             pure_scalar_probe_offsets.add(off)

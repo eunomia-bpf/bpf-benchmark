@@ -4196,19 +4196,23 @@ def x86_copy_iterator_region(text, zero, index, back, end, offset, maximum=None,
             + cap_clamp +
             f'\t__u8 {st} = X86_SIM_L_REG_TAG({source});\n'
             f'\t__u8 {dt} = X86_SIM_L_REG_TAG({dest});\n'
-            f'\tif ({nr} >= 1U && {nr} <= {cap_words}U && '
-            f'{dt} == X86_SIM_TAG_MAP_VALUE && '
+            f'\tif ({dt} == X86_SIM_TAG_MAP_VALUE && '
             f'(X86_SIM_L_TAG_KERNEL_MEMORY({st}) || {st} == X86_SIM_TAG_MAP_VALUE)) {{\n'
-            f'\t\t__u32 {dn} = {nr} << 3;\n'
-            f'\t\t__u64 {lo} = (__u64)({nr} - 1U) << 3;\n'
+            f'\t\t__u32 {lo} = {nr} - 1U;\n'
+            f'\t\t__asm__ volatile("" : "+r"({lo}) :: "memory");\n'
+            f'\t\tif ({lo} < {cap_words}U) {{\n'
+            f'\t\t__asm__ volatile("" : "+r"({lo}) :: "memory");\n'
+            f'\t\t__u32 {dn} = ({lo} + 1U) << 3;\n'
             f'\t\tvoid *{ds} = X86_SIM_L_REG_VALUE({dest});\n'
+            f'\t\tX86_SIM_L_BARRIER_VAR({ds});\n'
             f'\t\tbpf_probe_read_kernel({ds}, {dn}, X86_SIM_L_REG_VALUE({source}));\n'
             f'\t\tX86_SIM_L_WRITE_REG_WIDTH({value}, '
-            f'*(const volatile __u64 *)((const __u8 *){ds} + {lo}), X86_WIDTH_64);\n'
+            f'*(const volatile __u64 *)((const __u8 *){ds} + (__u64)({dn} - 8U)), X86_WIDTH_64);\n'
             f'\t\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT({offset}, {dn}, X86_WIDTH_32, 0);\n'
             f'\t\tX86_SIM_L_WRITE_REG_WIDTH({cursor}, (__u64){dn} + 8ULL, X86_WIDTH_64);\n'
             f'\t\tX86_SIM_RUN_OP(X86_OP_CMP_REG, {cursor}, {maximum}, X86_WIDTH_64, 0, 0);\n'
             f'\t\tgoto x86_l_{end.addr:x};\n'
+            '\t\t}\n'
             '\t}\n'
             '}\n#endif'
         )
@@ -4228,6 +4232,247 @@ def x86_copy_iterator_region(text, zero, index, back, end, offset, maximum=None,
                '\t}\n}\n'
                f'goto x86_l_{end.addr:x};\n#else\n\t' + branch + '\n#endif')
     return text.replace(header, opening, 1).replace(branch, closing, 1)
+
+
+def x86_ku_probe_jns_barriers(text, bodies, *, isa, incoming):
+    """Break verifier sign-bit range splitting on x86 kernel-vs-user pointer branches.
+
+    Native x86 tracing programs test bit 63 (`test r64, r64; jns/js` or
+    `add r64, imm; jns/js`) to branch between kernel memory dereference and
+    bpf_probe_read_user.  When compiled directly to `if rPtr s> -1` / `if rPtr s< 0`,
+    the verifier stamps smax=-1 / smin=0 onto the pointer register and its
+    aliases, preventing state pruning at the merge point and multiplying
+    verifier states exponentially.
+
+    When the tested register carries a SCALAR or STACK tag, materialize the 0/1
+    sign flag through a real BPF `&= 1` inline asm so packet_bounds_ir's
+    tied_identity pass cannot strip it and LLVM cannot fold it back into a
+    signed pointer comparison; for pointer-tagged registers (e.g. MAP_VALUE),
+    keep the direct flag branch so LLVM never emits a prohibited pointer shift.
+    """
+    target_of = lambda i: (i.reloc_target if i.reloc_target is not None
+                           else isa.branch_target(i.operands[0]))
+    _NON_FLAG_OPS = frozenset(('mov', 'movabs', 'lea', 'movzx', 'movsx', 'movsxd', 'nop', 'endbr64'))
+
+    def _reg64_from_flag_setter(ins):
+        m = ins.mnemonic.lower()
+        if m == 'test' and len(ins.operands) == 2 and ins.operands[0] == ins.operands[1]:
+            ri = isa.reg_info(ins.operands[0])
+            if ri and ri[1] == 64:
+                return ri[0]
+        if m in ('add', 'sub', 'and', 'or', 'xor') and len(ins.operands) == 2:
+            ri = isa.reg_info(ins.operands[0])
+            if ri and ri[1] == 64:
+                return ri[0]
+        return None
+
+    def _replace_jcc(src, cc_name, addr, tgt, cond_setup):
+        for macro in ('X86_SIM_X86_JCC', 'X86_SIM_X86_SUB_JCC'):
+            old = f'{macro}({cc_name}, 0x{addr:x}, 0x{tgt:x}, x86_l_{tgt:x});'
+            if old in src:
+                jmp = 'X86_SIM_X86_JMP' if macro == 'X86_SIM_X86_JCC' else 'X86_SIM_X86_SUB_JMP'
+                rep = (
+                    '#if defined(__BPF__)\n'
+                    f'\tdo {{ {cond_setup} if (__x86_ku_cond) {{ {jmp}(0x{addr:x}, 0x{tgt:x}, x86_l_{tgt:x}); }} '
+                    f'KPROG_C_MEMORY_BARRIER(); }} while (0);\n'
+                    '#else\n'
+                    f'\t{old}\n'
+                    '#endif'
+                )
+                return src.replace(old, rep, 1), True
+        return src, False
+
+    def _has_probe_user(body, start_idx, limit=14):
+        for k in range(start_idx, min(len(body), start_idx + limit)):
+            ti = body[k]
+            if ti.mnemonic.lower() == 'call':
+                sym = getattr(ti, 'reloc_symbol', None) or ''
+                if sym in ('bpf_probe_read_user', 'bpf_probe_read_user_str', 'bpf_copy_from_user'):
+                    return True
+                break
+            if ti.mnemonic.lower() in ('jmp', 'ret'):
+                break
+        return False
+
+    def _has_kderef(body, start_idx, reg, limit=14):
+        aliases = {reg}
+        for k in range(start_idx, min(len(body), start_idx + limit)):
+            nxt = body[k]
+            m = nxt.mnemonic.lower()
+            if m in ('mov', 'movzx', 'movsx', 'movsxd') and len(nxt.operands) == 2:
+                if '[' in nxt.operands[1]:
+                    base, _, _, _ = isa.parse_mem_terms(nxt.operands[1])
+                    if base in aliases:
+                        return True
+                else:
+                    di = isa.reg_info(nxt.operands[0])
+                    si = isa.reg_info(nxt.operands[1])
+                    if di and si and di[1] == 64 and si[1] == 64 and si[0] in aliases:
+                        aliases.add(di[0])
+                    elif di:
+                        aliases.discard(di[0])
+            elif m in ('jmp', 'ret'):
+                break
+        return False
+
+    _bpf_mask = '__asm__ volatile("%0 &= 1" : "+r"({v}))'
+
+    for body in bodies:
+        addr_to_idx = {ins.addr: i for i, ins in enumerate(body)}
+        handled = set()
+        for idx, insn in enumerate(body):
+            if idx in handled:
+                continue
+            mnem = insn.mnemonic.lower()
+            if mnem not in ('jns', 'js') or not insn.operands or not isa.has_direct_branch_target(insn.operands[0]):
+                continue
+            tgt = target_of(insn)
+            tidx = addr_to_idx.get(tgt)
+            if tidx is None:
+                continue
+
+            # Scan backward over non-flag-setting instructions to find the 64-bit reg tested.
+            reg1_eff = None
+            clobbered_before = set()
+            for b in range(idx - 1, max(-1, idx - 12), -1):
+                bi = body[b]
+                r = _reg64_from_flag_setter(bi)
+                if r is not None:
+                    if r not in clobbered_before:
+                        reg1_eff = r
+                    break
+                bm = bi.mnemonic.lower()
+                if bm not in _NON_FLAG_OPS:
+                    break
+                # Only register destinations clobber a register; memory stores (`mov [rsp+..], reg`) do not.
+                if bi.operands and '[' not in bi.operands[0]:
+                    di = isa.reg_info(bi.operands[0])
+                    if di:
+                        clobbered_before.add(di[0])
+
+            if reg1_eff is None:
+                continue
+            reg1_macro = reg1_eff if reg1_eff.startswith('X86_') else f'X86_{reg1_eff.upper()}'
+            is_rax = (reg1_macro == 'X86_RAX')
+
+            if mnem == 'jns':
+                is_probe = _has_probe_user(body, tidx)
+                is_kderef = _has_kderef(body, idx + 1, reg1_eff)
+                if not is_probe and not is_kderef and is_rax:
+                    continue
+
+                # Check if this jns -> probe_read_user is immediately followed by a
+                # redundant `test r64, r64; jns T2` testing the same 64-bit value.
+                pair_jns2 = None
+                same_reg = False
+                if is_probe:
+                    test_reg2 = None
+                    reg1_aliases = {reg1_eff}
+                    for k in range(idx + 1, min(len(body), idx + 6)):
+                        nxt = body[k]
+                        if nxt.addr in incoming:
+                            break
+                        m = nxt.mnemonic.lower()
+                        if m == 'test' and len(nxt.operands) == 2 and nxt.operands[0] == nxt.operands[1]:
+                            ri = isa.reg_info(nxt.operands[0])
+                            if ri and ri[1] == 64:
+                                test_reg2 = ri[0]
+                        elif m == 'jns' and nxt.operands and isa.has_direct_branch_target(nxt.operands[0]):
+                            if test_reg2 is not None and target_of(nxt) > nxt.addr:
+                                pair_jns2 = k
+                                same_reg = (test_reg2 in reg1_aliases)
+                            break
+                        elif m in ('mov', 'movabs', 'lea'):
+                            if nxt.operands and '[' not in nxt.operands[0]:
+                                di = isa.reg_info(nxt.operands[0])
+                                if di:
+                                    dreg = di[0]
+                                    si = (isa.reg_info(nxt.operands[1])
+                                          if m == 'mov' and len(nxt.operands) == 2 else None)
+                                    if si and si[1] == 64 and di[1] == 64 and si[0] in reg1_aliases:
+                                        reg1_aliases.add(dreg)
+                                    else:
+                                        reg1_aliases.discard(dreg)
+                        else:
+                            break
+
+                if pair_jns2 is not None and same_reg:
+                    sf_var = f'__x86_ku_sf_{insn.addr:x}'
+                    jns2 = body[pair_jns2]
+                    tgt2 = target_of(jns2)
+                    for macro1 in ('X86_SIM_X86_JCC', 'X86_SIM_X86_SUB_JCC'):
+                        old1 = f'{macro1}(X86_CC_NS, 0x{insn.addr:x}, 0x{tgt:x}, x86_l_{tgt:x});'
+                        if old1 in text:
+                            jmp1 = 'X86_SIM_X86_JMP' if macro1 == 'X86_SIM_X86_JCC' else 'X86_SIM_X86_SUB_JMP'
+                            rep1 = (
+                                '#if defined(__BPF__)\n'
+                                f'\t__u64 {sf_var} = 1ULL; {{ '
+                                f'__u8 __ku_t = X86_SIM_L_REG_TAG({reg1_macro}); '
+                                f'if (__ku_t == X86_SIM_TAG_SCALAR || __ku_t == X86_SIM_TAG_STACK) {{ '
+                                f'{sf_var} = (__u64)(__x86_sf); '
+                                + _bpf_mask.format(v=sf_var) + '; '
+                                f'if (!{sf_var}) {{ {jmp1}(0x{insn.addr:x}, 0x{tgt:x}, x86_l_{tgt:x}); }} '
+                                f'}} else {{ if (!__x86_sf) {{ {jmp1}(0x{insn.addr:x}, 0x{tgt:x}, x86_l_{tgt:x}); }} }} '
+                                f'}} KPROG_C_MEMORY_BARRIER();\n'
+                                '#else\n'
+                                f'\t{old1}\n'
+                                '#endif'
+                            )
+                            text2, ok2 = _replace_jcc(
+                                text.replace(old1, rep1, 1),
+                                'X86_CC_NS', jns2.addr, tgt2,
+                                f'__u64 __x86_ku_cond = (__u64)(!{sf_var});'
+                            )
+                            if ok2:
+                                text = text2
+                                handled.add(pair_jns2)
+                            break
+                else:
+                    for macro1 in ('X86_SIM_X86_JCC', 'X86_SIM_X86_SUB_JCC'):
+                        old1 = f'{macro1}(X86_CC_NS, 0x{insn.addr:x}, 0x{tgt:x}, x86_l_{tgt:x});'
+                        if old1 in text:
+                            jmp1 = 'X86_SIM_X86_JMP' if macro1 == 'X86_SIM_X86_JCC' else 'X86_SIM_X86_SUB_JMP'
+                            rep1 = (
+                                '#if defined(__BPF__)\n'
+                                f'\tdo {{ __u8 __ku_t = X86_SIM_L_REG_TAG({reg1_macro}); '
+                                f'if (__ku_t == X86_SIM_TAG_SCALAR || __ku_t == X86_SIM_TAG_STACK) {{ '
+                                f'__u64 __x86_ku_cond = (__u64)(!__x86_sf); '
+                                + _bpf_mask.format(v='__x86_ku_cond') + '; '
+                                f'if (__x86_ku_cond) {{ {jmp1}(0x{insn.addr:x}, 0x{tgt:x}, x86_l_{tgt:x}); }} '
+                                f'}} else {{ if (!__x86_sf) {{ {jmp1}(0x{insn.addr:x}, 0x{tgt:x}, x86_l_{tgt:x}); }} }} '
+                                f'KPROG_C_MEMORY_BARRIER(); }} while (0);\n'
+                                '#else\n'
+                                f'\t{old1}\n'
+                                '#endif'
+                            )
+                            text = text.replace(old1, rep1, 1)
+                            break
+            else:
+                # mnem == 'js': jumps on negative (kernel addr), falls through on non-negative (user addr).
+                is_probe = _has_probe_user(body, idx + 1)
+                is_kderef = _has_kderef(body, tidx, reg1_eff)
+                if not is_probe and not is_kderef and is_rax:
+                    continue
+                for macro1 in ('X86_SIM_X86_JCC', 'X86_SIM_X86_SUB_JCC'):
+                    old1 = f'{macro1}(X86_CC_S, 0x{insn.addr:x}, 0x{tgt:x}, x86_l_{tgt:x});'
+                    if old1 in text:
+                        jmp1 = 'X86_SIM_X86_JMP' if macro1 == 'X86_SIM_X86_JCC' else 'X86_SIM_X86_SUB_JMP'
+                        rep1 = (
+                            '#if defined(__BPF__)\n'
+                            f'\tdo {{ __u8 __ku_t = X86_SIM_L_REG_TAG({reg1_macro}); '
+                            f'if (__ku_t == X86_SIM_TAG_SCALAR || __ku_t == X86_SIM_TAG_STACK) {{ '
+                            f'__u64 __x86_ku_cond = (__u64)(__x86_sf); '
+                            + _bpf_mask.format(v='__x86_ku_cond') + '; '
+                            f'if (__x86_ku_cond) {{ {jmp1}(0x{insn.addr:x}, 0x{tgt:x}, x86_l_{tgt:x}); }} '
+                            f'}} else {{ if (__x86_sf) {{ {jmp1}(0x{insn.addr:x}, 0x{tgt:x}, x86_l_{tgt:x}); }} }} '
+                            f'KPROG_C_MEMORY_BARRIER(); }} while (0);\n'
+                            '#else\n'
+                            f'\t{old1}\n'
+                            '#endif'
+                        )
+                        text = text.replace(old1, rep1, 1)
+                        break
+    return text
 
 def x86_copy_offset_induction(text, bodies, *, isa, incoming):
     """Reconstruct the exact offset at an eight-byte copy loop's exit."""
@@ -4534,33 +4779,34 @@ def x86_copy_offset_induction(text, bodies, *, isa, incoming):
                     continue
                 text = text.replace(small_label, small_label +
                                     f'\n\tif ({name} < 8U) goto x86_l_{end.addr:x};', 1)
-            text = text.replace(entry_label, entry_label + capture, 1)
-            restore = (f'\n\tif ({name} <= 0xffffffefU{exact}) '
-                       f'X86_SIM_L_WRITE_REG_WIDTH_SHIFT({offset[0]}, '
-                       f'{name} & 4294967288U, X86_WIDTH_32, 0);')
-            text = text.replace(exit_label, exit_label + restore, 1)
-            tail = x86_copy_tail_offset(body, end, offset[0], source[0], dest[0], bodies, isa=isa)
-            if tail is not None:
-                word_address, address, bits = tail
-                if bits not in written:
-                    tail_name = f'__x86_copy_tail_{zero.addr:x}'
-                    capture_tail = (f'\n\t__u32 {tail_name} = '
-                                    f'({name} & 4294967288U) | '
-                                    f'((__u32)X86_SIM_L_READ_REG({bits}) & 6U);')
-                    text = text.replace(entry_label + capture,
-                                        entry_label + capture + capture_tail, 1)
-                    restore_word = (f'\n\tif ({name} <= 0xffffffefU{exact}) '
-                                    f'X86_SIM_L_WRITE_REG_WIDTH_SHIFT({offset[0]}, '
-                                    f'{tail_name} & 4294967293U, X86_WIDTH_32, 0);')
-                    text = text.replace(f'x86_l_{word_address:x}:',
-                                        f'x86_l_{word_address:x}:' + restore_word, 1)
-                    restore_tail = (f'\n\tif ({name} <= 0xffffffefU{exact}) '
-                                    f'X86_SIM_L_WRITE_REG_WIDTH_SHIFT({offset[0]}, '
-                                    f'{tail_name}, X86_WIDTH_32, 0);')
-                    text = text.replace(f'x86_l_{address:x}:',
-                                        f'x86_l_{address:x}:' + restore_tail, 1)
             use_probe = ('X86_SIM_L_DECLARE_SKB(' not in text and
                          'X86_SIM_L_DECLARE_XDP(' not in text)
+            text = text.replace(entry_label, entry_label + capture, 1)
+            if not (use_probe and count_slot is not None):
+                restore = (f'\n\tif ({name} <= 0xffffffefU{exact}) '
+                           f'X86_SIM_L_WRITE_REG_WIDTH_SHIFT({offset[0]}, '
+                           f'{name} & 4294967288U, X86_WIDTH_32, 0);')
+                text = text.replace(exit_label, exit_label + restore, 1)
+                tail = x86_copy_tail_offset(body, end, offset[0], source[0], dest[0], bodies, isa=isa)
+                if tail is not None:
+                    word_address, address, bits = tail
+                    if bits not in written:
+                        tail_name = f'__x86_copy_tail_{zero.addr:x}'
+                        capture_tail = (f'\n\t__u32 {tail_name} = '
+                                        f'({name} & 4294967288U) | '
+                                        f'((__u32)X86_SIM_L_READ_REG({bits}) & 6U);')
+                        text = text.replace(entry_label + capture,
+                                            entry_label + capture + capture_tail, 1)
+                        restore_word = (f'\n\tif ({name} <= 0xffffffefU{exact}) '
+                                        f'X86_SIM_L_WRITE_REG_WIDTH_SHIFT({offset[0]}, '
+                                        f'{tail_name} & 4294967293U, X86_WIDTH_32, 0);')
+                        text = text.replace(f'x86_l_{word_address:x}:',
+                                            f'x86_l_{word_address:x}:' + restore_word, 1)
+                        restore_tail = (f'\n\tif ({name} <= 0xffffffefU{exact}) '
+                                        f'X86_SIM_L_WRITE_REG_WIDTH_SHIFT({offset[0]}, '
+                                        f'{tail_name}, X86_WIDTH_32, 0);')
+                        text = text.replace(f'x86_l_{address:x}:',
+                                            f'x86_l_{address:x}:' + restore_tail, 1)
             if use_probe:
                 nr = f'__nr_{zero.addr:x}'
                 dn = f'__dn_{zero.addr:x}'
@@ -4575,21 +4821,24 @@ def x86_copy_offset_induction(text, bodies, *, isa, incoming):
                     f'\tX86_SIM_L_BARRIER_VAR({nr});\n'
                     f'\t__u8 {st} = X86_SIM_L_REG_TAG({source[0]});\n'
                     f'\t__u8 {dt} = X86_SIM_L_REG_TAG({dest[0]});\n'
-                    f'\tif ({nr} >= 1U && {nr} <= 0x0fffffffU && '
-                    f'{dt} == X86_SIM_TAG_MAP_VALUE && '
+                    f'\tif ({dt} == X86_SIM_TAG_MAP_VALUE && '
                     f'(X86_SIM_L_TAG_KERNEL_MEMORY({st}) || {st} == X86_SIM_TAG_MAP_VALUE)) {{\n'
-                    f'\t\t__u32 {dn} = {nr} << 3;\n'
-                    f'\t\t__u64 {lo} = (__u64)({nr} - 1U) << 3;\n'
+                    f'\t\t__u32 {lo} = {nr} - 1U;\n'
+                    f'\t\t__asm__ volatile("" : "+r"({lo}) :: "memory");\n'
+                    f'\t\tif ({lo} < 0x0fffffffU) {{\n'
+                    f'\t\t__asm__ volatile("" : "+r"({lo}) :: "memory");\n'
+                    f'\t\t__u32 {dn} = ({lo} + 1U) << 3;\n'
                     f'\t\tvoid *{ds} = X86_SIM_L_REG_VALUE({dest[0]});\n'
-                    + (f'\t\tX86_SIM_L_BARRIER_VAR({ds});\n' if count_slot is not None else '') +
+                    f'\t\tX86_SIM_L_BARRIER_VAR({ds});\n'
                     f'\t\tbpf_probe_read_kernel({ds}, {dn}, X86_SIM_L_REG_VALUE({source[0]}));\n'
                     f'\t\tX86_SIM_L_WRITE_REG_WIDTH({value[0]}, '
-                    f'*(const volatile __u64 *)((const __u8 *){ds} + {lo}), X86_WIDTH_64);\n'
+                    f'*(const volatile __u64 *)((const __u8 *){ds} + (__u64)({dn} - 8U)), X86_WIDTH_64);\n'
                     f'\t\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT({offset[0]}, {dn}, X86_WIDTH_32, 0);\n'
                     f'\t\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT({cur[0]}, {dn} + 8U, X86_WIDTH_32, 0);\n'
                     f'\t\t{count_compare}\n'
                     f'\t\tX86_SIM_L_WRITE_REG_WIDTH_SHIFT({cur[0]}, {dn}, X86_WIDTH_32, 0);\n'
                     f'\t\tgoto x86_l_{end.addr:x};\n'
+                    '\t\t}\n'
                     '\t}\n'
                     '}\n#endif'
                 )
@@ -6759,12 +7008,40 @@ def _x86_qword_copy_loops(text, bodies, *, isa, branch_sources):
                     f'\t\tX86_SIM_L_WRITE_REG_WIDTH({ctr_reg}, (__u64)__wc_end_{tag}, X86_WIDTH_32);\n'
                 )
             fb_body = orig_body.replace(f'x86_l_{hdr.addr:x})', f'__wc_fb_{tag})')
+            val_reg = ld_dst[0]
+            val_write = (
+                '' if val_reg in (ctr_reg, idx_reg) else
+                f'\t\t\t\tX86_SIM_L_WRITE_REG_WIDTH({val_reg}, *(const volatile __u64 *)((const __u8 *)__wc_ds_{tag} + (__u64)(__wc_dn_{tag} - 8U)), X86_WIDTH_64);\n'
+            )
+            wc_fast = (
+                '#ifdef X86_SIM_TAG_MAP_VALUE\n'
+                f'\t\t__u8 __wc_st_{tag} = X86_SIM_L_REG_TAG({src_base});\n'
+                f'\t\t__u8 __wc_dt_{tag} = X86_SIM_L_REG_TAG({dst_base});\n'
+                f'\t\tif (__x86_sim_abi_kind != KPROG_ABI_KIND_SKB && !X86_SIM_L_LIVE_XDP() && '
+                f'__wc_dt_{tag} == X86_SIM_TAG_MAP_VALUE && '
+                f'(X86_SIM_L_TAG_KERNEL_MEMORY(__wc_st_{tag}) || __wc_st_{tag} == X86_SIM_TAG_MAP_VALUE)) {{\n'
+                f'\t\t\t__u32 __wc_lo_{tag} = __wc_n_{tag} - 1U;\n'
+                f'\t\t\t__asm__ volatile("" : "+r"(__wc_lo_{tag}) :: "memory");\n'
+                f'\t\t\tif (__wc_lo_{tag} < 8192U) {{\n'
+                f'\t\t\t\t__asm__ volatile("" : "+r"(__wc_lo_{tag}) :: "memory");\n'
+                f'\t\t\t\t__u32 __wc_dn_{tag} = (__wc_lo_{tag} + 1U) << 3;\n'
+                f'\t\t\t\tvoid *__wc_ds_{tag} = X86_SIM_L_REG_VALUE({dst_base});\n'
+                f'\t\t\t\tX86_SIM_L_BARRIER_VAR(__wc_ds_{tag});\n'
+                f'\t\t\t\tbpf_probe_read_kernel(__wc_ds_{tag}, __wc_dn_{tag}, X86_SIM_L_REG_VALUE({src_base}));\n'
+                + val_write
+                + post_state +
+                f'\t\t\t\tgoto x86_l_{body[after_idx].addr:x};\n'
+                '\t\t\t}\n'
+                '\t\t}\n'
+                '#endif\n'
+            )
             replacement = (
                 '\n#if defined(__bpf__) || defined(__BPF__)\n'
                 '{\n'
                 f'\t__u64 __wc_lim_{tag} = (__u64)({lim_read});\n'
                 f'\tif ((__wc_lim_{tag} >> 16) == 0ULL) {{\n'
                 f'\t\t__u32 __wc_n_{tag} = (__wc_lim_{tag} >= 8ULL) ? (__u32)(__wc_lim_{tag} >> 3) : 1U;\n'
+                + wc_fast +
                 f'\t\tint __wc_it_{tag} = 0;\n'
                 f'\t\tbpf_for(__wc_it_{tag}, 0, __wc_n_{tag}) {{\n'
                 f'\t\t\tif ((__u32)__wc_it_{tag} >= __wc_n_{tag}) break;\n'
@@ -6824,6 +7101,7 @@ def x86_affine_ranges(text, bodies, *, isa, rodata_blobs=None):
     text = _x86_rodata_table_loads(text, bodies, isa=isa, rodata_blobs=rodata_blobs)
     text = x86_copy_offset_induction(text, bodies, isa=isa, incoming=incoming)
     text = x86_counted_iterator_loops(text, bodies, isa=isa)
+    text = x86_ku_probe_jns_barriers(text, bodies, isa=isa, incoming=incoming)
     for body in bodies:
         for lea, cmp, branch in zip(body, body[1:], body[2:]):
             if (lea.mnemonic != 'lea' or len(lea.operands) != 2 or
@@ -9259,7 +9537,7 @@ def x86_scalar_copy_loops(insns, *, isa):
             save = ('stack', *restore.operands)
         if header + len(window) >= len(insns): continue
         extent = (constant, constant) if fixed else ranges(init.addr,bound[0])
-        if extent is None or not 0 <= extent[0] <= extent[1] <= 4095: continue
+        if extent is None or not 0 <= extent[0] <= extent[1] <= 4096: continue
         copies[compare.addr] = (window, constant if fixed else bound[0],counter[0],temp[0],byte[0],sb,db,save if stack_restored else (save[0] if save else None),insns[header + len(window)].addr)
     return copies
 
@@ -9275,7 +9553,8 @@ def append_x86_scalar_copy(lines, copy, *, isa, dead_flags=(False, False)):
         # Keep the unhandled result live across a private handled-storage join.
         '\t\tasm volatile("" : "+r"(__x86_copy_result));',
         '		if (__x86_copy_handled) {',
-        '			__u64 __x86_count = (__x86_copy_result >> 8) & 4095ULL;',
+        '			__u64 __x86_count = (__x86_copy_result >> 8) & 8191ULL;',
+        '			if (__x86_count > 4096ULL) __x86_count = 4096ULL;',
         '			__u64 __x86_byte = __x86_copy_result & 255ULL;',
         f'			X86_SIM_L_WRITE_REG_WIDTH({counter}, __x86_count, X86_WIDTH_64);',
         '			if (__x86_count) {'])
@@ -9312,7 +9591,7 @@ def append_x86_scalar_copy(lines, copy, *, isa, dead_flags=(False, False)):
                       '\t\t\tint __x86_position;',
                       '\t\t\t__u64 __x86_count = 0, __x86_byte = 0;',
                       f'\t\t\tbpf_for(__x86_position, 0, {bound}) {{',
-                      '\t\t\t\t__x86_count = (__u32)__x86_position % 4095U;',
+                      '\t\t\t\t__x86_count = (__u32)__x86_position & 4095U;',
                       '\t\t\t\t__x86_byte = KPROG_X86_MEM_LOAD(__x86_src + __x86_count, X86_WIDTH_8);',
                       '\t\t\t\tKPROG_X86_MEM_STORE(__x86_dst + __x86_count, X86_WIDTH_8, __x86_byte);',
                       '\t\t\t\t++__x86_count;',

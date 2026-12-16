@@ -86,10 +86,17 @@ typedef __u64 x86_sim_saved_tag_word;
 #define X86_SIM_L_STACK_VALUES_ERASE_BYTES(INDEX, BYTES) \
     do { X86_SIM_L_SV_RANGE(INDEX, BYTES) \
          if (__x86_sv_width) { X86_SIM_L_SV_EACH(X86_SIM_L_SV_ERASE_ONE) } } while(0)
+#ifndef X86_SIM_STACK_SAVED_SCALAR_PRESENT
+#define X86_SIM_STACK_SAVED_SCALAR_PRESENT(INDEX) 1
+#endif
 #define X86_SIM_L_SV_SAVE_ONE(I) \
     do { if (__x86_sv_at==(__u64)(I)*8U) { \
-        X86_SIM_L_SV_PTR(I)=__x86_sv_pointer; \
-        X86_SIM_L_SV_TAG_SET(I, __x86_sv_tag); } } while(0);
+        if (X86_SIM_STACK_SAVED_SCALAR_PRESENT(I) || __x86_sv_tag!=X86_SIM_TAG_SPILLED_SCALAR) { \
+            X86_SIM_L_SV_PTR(I)=__x86_sv_pointer; \
+            X86_SIM_L_SV_TAG_SET(I, __x86_sv_tag); } \
+        else { \
+            X86_SIM_L_SV_PTR(I)=(void *)0; \
+            X86_SIM_L_SV_TAG_SET(I, X86_SIM_TAG_SCALAR); } } } while(0);
 #define X86_SIM_L_STACK_VALUES_SAVE(INDEX, WIDTH, POINTER, TAG) \
     do { __u64 __x86_sv_at=(INDEX); __u8 __x86_sv_tag=(TAG); \
          if (__x86_sv_tag==X86_SIM_TAG_SCALAR) __x86_sv_tag=X86_SIM_TAG_SPILLED_SCALAR; \
@@ -109,7 +116,7 @@ typedef __u64 x86_sim_saved_tag_word;
          if (__x86_sv_narrow==X86_SIM_TAG_SCALAR ? \
              ((unsigned)__x86_sv_rd_tag-1U<X86_SIM_TAG_SPILLED_U8-1U || \
               __x86_sv_rd_tag==X86_SIM_TAG_RODATA) : \
-             __x86_sv_rd_tag==__x86_sv_narrow) { \
+             (__x86_sv_rd_tag==__x86_sv_narrow || __x86_sv_rd_tag==X86_SIM_TAG_SPILLED_U8-1U)) { \
              __x86_sv_result.tag=__x86_sv_rd_tag; \
              __x86_sv_result.pointer=X86_SIM_L_SV_PTR(I); } } } while(0);
 #define X86_SIM_L_STACK_VALUES_READ_DECL(INDEX, WIDTH) \
@@ -121,7 +128,10 @@ typedef __u64 x86_sim_saved_tag_word;
          (OUTPUT)=__x86_sv_result; } while (0)
 /* A narrow cell holds the constant the store wrote: the load returns it, extended as the load extends. */
 #define X86_SIM_L_SAVED_NARROW_INTO(VALUE, SAVED, OP, WIDTH) \
-    do { if ((SAVED).tag>=X86_SIM_TAG_SPILLED_U8 && (SAVED).tag<=X86_SIM_TAG_SPILLED_U32) { \
+    do { if ((SAVED).tag==X86_SIM_TAG_SPILLED_SCALAR && (WIDTH)!=X86_WIDTH_64) { \
+             (VALUE)=(__u64)(long)(SAVED).pointer & ((WIDTH)==X86_WIDTH_32 ? 0xffffffffULL : (WIDTH)==X86_WIDTH_16 ? 0xffffULL : 0xffULL); \
+             if ((OP)==X86_OP_MOVSX_LOAD) (VALUE)=x86_sign_extend((VALUE), (WIDTH)); \
+         } else if ((SAVED).tag>=X86_SIM_TAG_SPILLED_U8 && (SAVED).tag<=X86_SIM_TAG_SPILLED_U32) { \
              (VALUE)=(__u64)(long)(SAVED).pointer; \
              if ((OP)==X86_OP_MOVSX_LOAD) (VALUE)=x86_sign_extend((VALUE), (WIDTH)); } } while (0)
 /* Full-width value reads share MOV's saved representative, including its

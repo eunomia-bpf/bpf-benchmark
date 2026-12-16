@@ -1734,12 +1734,14 @@ def render_program(name: str, insns: list[NativeInsn],
     stack_value_reads = set()
     pure_scalar_probe_offsets = set()
     scalar_cell_offsets = set()
+    probe_scalar_exclude_offsets = set()
     source_states = {}
     stack_bytes = check_definedness(all_insns, targets, exit_addr,
         sys.modules[__name__], return_sites=native_return_sites,
         stack_value_offsets=stack_value_offsets, return_sites_by_pc=return_sites_by_pc,
         packet_abi=kind != "raw", stack_value_reads=stack_value_reads, incoming_states=source_states,
-        pure_scalar_probe_offsets=pure_scalar_probe_offsets, scalar_cell_offsets=scalar_cell_offsets)
+        pure_scalar_probe_offsets=pure_scalar_probe_offsets, scalar_cell_offsets=scalar_cell_offsets,
+        probe_scalar_exclude_offsets=probe_scalar_exclude_offsets)
     if kind == "raw":
         if not program_section:
             raise ValueError("raw context requires its real BPF program section")
@@ -1823,6 +1825,13 @@ def render_program(name: str, insns: list[NativeInsn],
                  ' '.join(f'M({i})' for i in stack_value_words))
     if scalar_value_words != list(stack_value_words):
         lines.append('#endif')
+    probe_excluded_words = sorted({
+        (off + stack_storage) // 8 for off in probe_scalar_exclude_offsets
+        if -stack_storage <= off <= -8 and off % 8 == 0
+    } & set(stack_value_words))
+    if probe_excluded_words:
+        cond = ' && '.join(f'((I) != {i})' for i in probe_excluded_words)
+        lines.append(f'#define X86_SIM_STACK_SAVED_SCALAR_PRESENT(I) ({cond})')
     if original_source is not None:
         lines.extend(['#define LICENSE __x86_original_license',
                       f'#include {json.dumps(str(original_source.resolve()))}',
@@ -1980,7 +1989,7 @@ def render_program(name: str, insns: list[NativeInsn],
             '#endif',
             '',
         ]
-    copies = x86_scalar_copy_loops(insns, isa=sys.modules[__name__]) if not subfunctions else {}
+    copies = x86_scalar_copy_loops(insns, isa=sys.modules[__name__])
     zero_tails = x86_stack_string_zero_tails(insns, copies, source_states, isa=sys.modules[__name__])
     dead_copy_flags = x86_dead_copy_flags(insns, copies, isa=sys.modules[__name__])
     components = x86_component_remainders(insns, copies, isa=sys.modules[__name__])
