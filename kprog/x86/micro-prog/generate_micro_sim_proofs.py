@@ -1633,6 +1633,10 @@ def fixed_partial_stack_store(insn, states, stack_storage):
         lines.extend([
             f'{indent}X86_SIM_L_STACK_VALUES_ERASE({offset + stack_storage}ULL, {WIDTH_CONST[width]});',
             f'{indent}X86_SIM_L_STACK_WRITE_OWNED({offset}LL, {WIDTH_CONST[width]}, {value});'])
+        if width == 32 and not source[2] and (offset + stack_storage) % 8 == 0:
+            lines.append(
+                f'{indent}X86_SIM_L_STACK_VALUES_SAVE({offset + stack_storage}ULL, X86_WIDTH_32, '
+                f'X86_SIM_L_REG_VALUE({source[0]}), X86_SIM_L_REG_TAG({source[0]}));')
         if len(origins) > 1:
             lines.append('\t}')
     return lines
@@ -2123,7 +2127,15 @@ def render_program(name: str, insns: list[NativeInsn],
         named = {int(i) for i in re.findall(r"\bX86_SIM_L_SV_(?:TAG_GET|TAG|PTR)\((\d+)\)", "\n".join(active_lines))}
         kept = sorted(set(scalar_value_words) | (named & set(stack_value_words)))
         at = lines.index('#ifdef KPROG_X86_SCALAR_CELL_STORAGE') + 1
-        lines[at] = '#define X86_SIM_STACK_VALUE_WORDS(M) ' + ' '.join(f'M({i})' for i in kept)
+        dense_defs = [
+            '#define X86_SIM_STACK_VALUE_WORDS(M) ' + ' '.join(f'M({i})' for i in kept),
+            '#define X86_SIM_L_SV_DENSE_SLOTS 1',
+            f'#define X86_SIM_L_SV_TAGWORDS {max(1, (len(kept) + 15) // 16)}U',
+            *(f'#define X86_SIM_L_SV_SLOT_{w} {idx}U' for idx, w in enumerate(kept)),
+        ]
+        lines[at:at + 1] = dense_defs
+        if at < instruction_declarations:
+            instruction_declarations += len(dense_defs) - 1
     opcodes = sorted(set(re.findall(r"\bX86_SIM_RUN_OP(?:_SUB)?\(\s*(X86_OP_\w+)", "\n".join(lines))))
     lines[instruction_declarations:instruction_declarations] = [
         f"X86_SIM_DECLARE_INSTRUCTION(__x86_instruction_{op}, {op})" for op in opcodes

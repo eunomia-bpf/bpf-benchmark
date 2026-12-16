@@ -12087,12 +12087,22 @@ def _arm64_indexed_qword_loops(plan, insns, *, isa, incoming, predecessors):
                                 imm_idx = op_idx + 1
                                 c_reg = isa.reg_const(c_i.operands[op_idx])
                                 c_narrow = c_i.operands[op_idx].startswith('w')
-                                if c_reg == clamped_reg and (not c_narrow or lw) and c_i.operands[imm_idx].startswith('#'):
-                                    lim = isa.parse_shifted_imm(c_i.operands, imm_idx)
-                                    if csel_cond in {'cc', 'lo', 'cs', 'hs'} and 1 <= lim < (1 << 23):
-                                        clamped[clamped_arm] = lim - 1
-                                    elif csel_cond in {'ls', 'hi'} and 0 <= lim < (1 << 23):
-                                        clamped[clamped_arm] = lim
+                                if c_reg == clamped_reg and (not c_narrow or lw):
+                                    lim = None
+                                    rhs_op = c_i.operands[imm_idx]
+                                    if rhs_op.startswith('#'):
+                                        lim = isa.parse_shifted_imm(c_i.operands, imm_idx)
+                                    elif (len(c_i.operands) == imm_idx + 1 and
+                                          rhs_op not in {'wzr', 'xzr'} and
+                                          re.fullmatch(r'[xw]\d+', rhs_op)):
+                                        v = upper_before(c_i.addr, isa.reg_const(rhs_op), seen, rhs_op.startswith('w'))
+                                        if v is not None and v is not _cycle_invariant:
+                                            lim = v
+                                    if lim is not None:
+                                        if csel_cond in {'cc', 'lo', 'cs', 'hs'} and 1 <= lim < (1 << 23):
+                                            clamped[clamped_arm] = lim - 1
+                                        elif csel_cond in {'ls', 'hi'} and 0 <= lim < (1 << 23):
+                                            clamped[clamped_arm] = lim
                                 break
                             if (c_i.mnemonic in {'adds', 'subs', 'ands', 'bics', 'adcs', 'sbcs', 'ngcs', 'cmp', 'cmn', 'tst', 'ccmp', 'ccmn', 'b', 'bl', 'blr', 'br', 'ret', 'cbz', 'cbnz', 'tbz', 'tbnz'} or c_i.mnemonic.startswith('b.') or writes(c_i, clamped_reg)):
                                 break

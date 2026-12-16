@@ -79,7 +79,7 @@ class CellTags:
                 if abs(offset - location) < 8:
                     result |= tags
             return result
-        if isinstance(location, PointerAlternatives) and not location.external:
+        if isinstance(location, PointerAlternatives):
             result = TAG_SCALAR
             for offset in location.offsets:
                 result |= self.read(offset)
@@ -154,9 +154,61 @@ def check_definedness(insns, targets, exit_addr, decode, return_sites=None, stac
             # storage. Storage placement does not change B's values; the
             # checker decides whether it still proves B.
             if scalar_cell_offsets is not None:
+                # Keep 64-bit scalar spills whose reload feeds a memory index
+                # operand [base + reg*scale + disp] so their verifier range
+                # survives across the stack spill.
+                index_scalar_offs = set()
+                if incoming_states is not None:
+                    regs_idx = (*dict.fromkeys((r[0] for r in decode.REGS.values())), 'X86_XMM0')
+                    rsp_idx = regs_idx.index('X86_RSP')
+                    by_pc_st = {}
+                    for (_, pc_k), st_k in incoming_states.items():
+                        by_pc_st.setdefault(pc_k, []).append(st_k)
+                    for i_pos, ins_k in enumerate(insns):
+                        if ins_k.mnemonic == 'mov' and len(ins_k.operands) == 2 and decode.is_mem(ins_k.operands[1]):
+                            d_r = decode.reg_info(ins_k.operands[0])
+                            if not d_r or d_r[1] != 64:
+                                continue
+                            mb, mix, _, mdisp = decode.parse_mem_terms(ins_k.operands[1])
+                            if mb != 'X86_RSP' or mix != 'X86_REG_NONE':
+                                continue
+                            load_offs = {st_k.aliases[rsp_idx] + mdisp for st_k in by_pc_st.get(ins_k.addr, ())
+                                         if type(st_k.aliases[rsp_idx]) is int and (st_k.aliases[rsp_idx] + mdisp) % 8 == 0}
+                            if not load_offs:
+                                continue
+                            tracked = {d_r[0]}
+                            used_as_idx = False
+                            for nxt in insns[i_pos + 1:i_pos + 14]:
+                                if nxt.mnemonic in {'call', 'ret', 'jmp'} or nxt.mnemonic.startswith('j'):
+                                    break
+                                for mop in nxt.operands:
+                                    if decode.is_mem(mop):
+                                        nb, nix, _, _ = decode.parse_mem_terms(mop)
+                                        if nix in tracked or (nb in tracked and nix != 'X86_REG_NONE'):
+                                            used_as_idx = True
+                                            break
+                                if used_as_idx:
+                                    break
+                                if nxt.mnemonic == 'mov' and len(nxt.operands) == 2:
+                                    nd = decode.reg_info(nxt.operands[0])
+                                    ns = decode.reg_info(nxt.operands[1]) if not decode.is_mem(nxt.operands[1]) else None
+                                    if nd and ns and ns[0] in tracked:
+                                        tracked.add(nd[0])
+                                    elif nd and nd[0] in tracked:
+                                        tracked.discard(nd[0])
+                                        if not tracked:
+                                            break
+                                elif nxt.mnemonic in {'shl', 'and', 'lea'} and len(nxt.operands) >= 2:
+                                    nd = decode.reg_info(nxt.operands[0])
+                                    if nd and nd[0] in tracked and nxt.mnemonic == 'lea':
+                                        tracked.discard(nd[0])
+                                        if not tracked:
+                                            break
+                            if used_as_idx:
+                                index_scalar_offs.update(load_offs)
                 cand_offs = set(stored.by_offset) | {o for o in (stack_value_offsets or ()) if type(o) is int}
                 for off in cand_offs:
-                    if type(off) is not int or off % 8 != 0:
+                    if type(off) is not int or off % 8 != 0 or off in index_scalar_offs:
                         continue
                     exact = 0
                     for other, tags in stored.by_offset.items():
@@ -448,10 +500,10 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
                 elif isinstance(location, PointerAlternatives):
                     stack_value_offsets.update(location.offsets)
                 if narrow_offsets is not None:
-                    if type(location) is int:
-                        narrow_offsets.add(location & ~7)
+                    if type(location) is int and location % 8 == 0:
+                        narrow_offsets.add(location)
                     elif isinstance(location, PointerAlternatives):
-                        narrow_offsets.update(o & ~7 for o in location.offsets)
+                        narrow_offsets.update(o for o in location.offsets if o % 8 == 0)
             if stack_value_offsets is not None and width == 64 and not immediate_store:
                 if type(location) is int:
                     stack_value_offsets.add(location)
@@ -826,10 +878,13 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
             elif op == 'xor' and len(args) == 2 and args[0] == args[1]:
                 tg[dst[0]] = TAG_SCALAR
             elif op in {'and', 'or', 'xor', 'add', 'sub', 'adc', 'sbb', 'shl', 'shr', 'sar', 'inc', 'dec', 'neg', 'not'}:
-                new = old
-                for arg in args[1:]:
-                    new |= loaded_tags(arg) if decode.is_mem(arg) else tag_of(arg) if ri(arg) else TAG_SCALAR
-                tg[dst[0]] = new
+                if dst[1] == 32:
+                    tg[dst[0]] = TAG_SCALAR
+                else:
+                    new = old
+                    for arg in args[1:]:
+                        new |= loaded_tags(arg) if decode.is_mem(arg) else tag_of(arg) if ri(arg) else TAG_SCALAR
+                    tg[dst[0]] = new
             elif op == 'lea' and len(args) == 2:
                 # A 64-bit lea keeps the tag of its base or index register; a
                 # narrower one is a scalar value write.
@@ -846,6 +901,15 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
                 tg[dst[0]] = TAG_SCALAR if dst[1] >= 32 else old | TAG_SCALAR
             elif op.startswith('set') and op in decode.CC_AUX:
                 tg[dst[0]] = old | TAG_SCALAR
+            elif op.startswith('cmov') and len(args) == 2:
+                src = ri(args[1])
+                if dst[1] == 64:
+                    new = incoming.tags[src[0]] if src else loaded_tags(args[1]) if decode.is_mem(args[1]) else TAG_ALL
+                    tg[dst[0]] = old | new
+                else:
+                    tg[dst[0]] = old | TAG_SCALAR
+            elif op in {'rol', 'ror', 'bswap', 'bsf', 'bsr', 'lzcnt', 'tzcnt'}:
+                tg[dst[0]] = TAG_SCALAR if dst[1] >= 32 else old | TAG_SCALAR
         state = State(tuple(bits), tuple(alias), flags, opaque, pointers, tuple(constants), tuple(tg), cell_tags)
         next_pc = following.get(addr)
         direct = insn.reloc_target if insn.reloc_target is not None else decode.branch_target(args[0]) if args else None

@@ -39,10 +39,17 @@ struct x86_sim_stack_value { void *pointer; __u8 tag; };
          __x86_nb_w &= ~(15ULL << (((I) & 15U) * 4U)); \
          __x86_nb_w |= (__u64)((T) & 15U) << (((I) & 15U) * 4U); \
          (WORD) = __x86_nb_w; } while (0)
+#ifdef X86_SIM_L_SV_DENSE_SLOTS
+#define X86_SIM_L_SV_SLOT_(I) X86_SIM_L_SV_SLOT_##I
+#define X86_SIM_L_SV_SLOT(I) X86_SIM_L_SV_SLOT_(I)
+#else
+#define X86_SIM_L_SV_SLOT(I) (I)
 #define X86_SIM_L_SV_TAGWORDS ((KPROG_X86_STACK_WORDS(X86_SIM_STACK_BYTES) + 15U) / 16U)
+#endif
+#define X86_SIM_L_SV_TAGS_PER_WORD 16U
 #define X86_SIM_L_SV_TAGWORD(K) (__x86_stack_value_tagw[(K)])
-#define X86_SIM_L_SV_TAG_GET(I) X86_SIM_L_NIBBLE_GET(X86_SIM_L_SV_TAGWORD((I) >> 4), (I))
-#define X86_SIM_L_SV_TAG_SET(I, T) X86_SIM_L_NIBBLE_SET(X86_SIM_L_SV_TAGWORD((I) >> 4), (I), (T))
+#define X86_SIM_L_SV_TAG_GET(I) X86_SIM_L_NIBBLE_GET(X86_SIM_L_SV_TAGWORD(X86_SIM_L_SV_SLOT(I) >> 4), X86_SIM_L_SV_SLOT(I))
+#define X86_SIM_L_SV_TAG_SET(I, T) X86_SIM_L_NIBBLE_SET(X86_SIM_L_SV_TAGWORD(X86_SIM_L_SV_SLOT(I) >> 4), X86_SIM_L_SV_SLOT(I), (T))
 #else
 #define X86_SIM_L_NIBBLE_GET(WORD, I) ((__u8)(((WORD) >> (((I) & 7U) * 4U)) & 15U))
 #define X86_SIM_L_NIBBLE_SET(WORD, I, T) \
@@ -51,6 +58,7 @@ struct x86_sim_stack_value { void *pointer; __u8 tag; };
          __x86_nb_w |= (__u64)((T) & 15U) << (((I) & 7U) * 4U); \
          (WORD) = __x86_nb_w; } while (0)
 #define X86_SIM_L_SV_TAGWORDS ((KPROG_X86_STACK_WORDS(X86_SIM_STACK_BYTES) + 7U) / 8U)
+#define X86_SIM_L_SV_TAGS_PER_WORD 8U
 #define X86_SIM_L_SV_TAGWORD(K) (__x86_stack_value_tagw[(K)])
 #define X86_SIM_L_SV_TAG_GET(I) X86_SIM_L_NIBBLE_GET(X86_SIM_L_SV_TAGWORD((I) >> 3), (I))
 #define X86_SIM_L_SV_TAG_SET(I, T) X86_SIM_L_NIBBLE_SET(X86_SIM_L_SV_TAGWORD((I) >> 3), (I), (T))
@@ -110,11 +118,19 @@ typedef __u64 x86_sim_saved_tag_word;
         else { \
             X86_SIM_L_SV_PTR(I)=(void *)0; \
             X86_SIM_L_SV_TAG_SET(I, X86_SIM_TAG_SCALAR); } } } while(0);
+#define X86_SIM_L_SV_SAVE_U32_ONE(I) \
+    do { if (__x86_sv_at==(__u64)(I)*8U && X86_SIM_STACK_SAVED_SCALAR_PRESENT(I)) { \
+             X86_SIM_L_SV_PTR(I)=__x86_sv_pointer; \
+             X86_SIM_L_SV_TAG_SET(I, X86_SIM_TAG_SPILLED_U32); } } while(0);
 #define X86_SIM_L_STACK_VALUES_SAVE(INDEX, WIDTH, POINTER, TAG) \
     do { __u64 __x86_sv_at=(INDEX); __u8 __x86_sv_tag=(TAG); \
          if (__x86_sv_tag==X86_SIM_TAG_SCALAR) __x86_sv_tag=X86_SIM_TAG_SPILLED_SCALAR; \
-         if ((__s64)__x86_sv_at-(__s64)X86_SIM_STACK_BYTES>=X86_SIM_L_STACK_SP() && X86_SIM_L_EFFECTIVE_WIDTH(WIDTH)==X86_WIDTH_64) { \
-             void *__x86_sv_pointer=(POINTER); X86_SIM_L_SV_EACH(X86_SIM_L_SV_SAVE_ONE) } } while(0)
+         if ((__s64)__x86_sv_at-(__s64)X86_SIM_STACK_BYTES>=X86_SIM_L_STACK_SP()) { \
+             if (X86_SIM_L_EFFECTIVE_WIDTH(WIDTH)==X86_WIDTH_64) { \
+                 void *__x86_sv_pointer=(POINTER); X86_SIM_L_SV_EACH(X86_SIM_L_SV_SAVE_ONE) \
+             } else if (X86_SIM_L_EFFECTIVE_WIDTH(WIDTH)==X86_WIDTH_32 && __x86_sv_tag==X86_SIM_TAG_SPILLED_SCALAR) { \
+                 void *__x86_sv_pointer=(void *)(long)(__u64)(__u32)(__u64)(long)(POINTER); \
+                 X86_SIM_L_SV_EACH(X86_SIM_L_SV_SAVE_U32_ONE) } } } while(0)
 /* An immediate store of 1, 2 or 4 bytes keeps its constant in the cell. */
 #define X86_SIM_L_STACK_VALUES_SAVE_IMM(INDEX, WIDTH, VALUE) \
     do { __u64 __x86_sv_at=(INDEX); __u8 __x86_sv_tag=X86_SIM_L_SPILLED_NARROW_TAG(X86_SIM_L_EFFECTIVE_WIDTH(WIDTH)); \
@@ -162,7 +178,7 @@ typedef __u64 x86_sim_saved_tag_word;
 #define X86_SIM_L_SV_BELOW_SP_ONE(I) \
     do { if ((__s64)((__u64)(I)*8U)-(__s64)X86_SIM_STACK_BYTES<__x86_sv_sp) \
              X86_SIM_L_SV_CLEAR_ONE(I) } while(0);
-#ifdef X86_SIM_STACK_VALUE_WORDS
+#if defined(X86_SIM_STACK_VALUE_WORDS) && !defined(X86_SIM_L_SV_DENSE_SLOTS)
 /* Retired cells form one prefix of the native frame. Clear each packed tag
  * word once, while preserving the existing per-cell pointer invalidation. */
 #define X86_SIM_L_SV_BELOW_SP_POINTER_ONE(I) \
@@ -175,11 +191,11 @@ typedef __u64 x86_sim_saved_tag_word;
              (__u64)(__x86_sv_sp+(__s64)X86_SIM_STACK_BYTES+7)/8U; \
          _Pragma("unroll") \
          for (__u32 __x86_sv_word=0; __x86_sv_word<X86_SIM_L_SV_TAGWORDS; ++__x86_sv_word) { \
-             if (__x86_sv_cells>=(__u64)(__x86_sv_word+1U)*8U) \
+             if (__x86_sv_cells>=(__u64)(__x86_sv_word+1U)*X86_SIM_L_SV_TAGS_PER_WORD) \
                  X86_SIM_L_SV_TAGWORD(__x86_sv_word)=0; \
-             else if (__x86_sv_cells>(__u64)__x86_sv_word*8U) \
+             else if (__x86_sv_cells>(__u64)__x86_sv_word*X86_SIM_L_SV_TAGS_PER_WORD) \
                  X86_SIM_L_SV_TAGWORD(__x86_sv_word)&= \
-                     ~0ULL << ((__x86_sv_cells-(__u64)__x86_sv_word*8U)*4U); \
+                     ~0ULL << ((__x86_sv_cells-(__u64)__x86_sv_word*X86_SIM_L_SV_TAGS_PER_WORD)*4U); \
          } \
          X86_SIM_L_SV_EACH(X86_SIM_L_SV_BELOW_SP_POINTER_ONE) } while(0)
 #else

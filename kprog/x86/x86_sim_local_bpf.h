@@ -533,9 +533,10 @@ _Static_assert(X86_SIM_ABI_KIND_RAW != KPROG_ABI_KIND_XDP &&
  * is the same 64-bit addition as the C expression, with its control dependence. */
 #if defined(__bpf__) || defined(__BPF__)
 #define X86_SIM_L_STACK_MATERIALIZE(OFFSET) \
-    ({ void *__x86_arena_top=X86_SIM_L_STACK_PTR(0); \
-       asm volatile("%0 += %1" : "+r"(__x86_arena_top) : "r"((__s64)(OFFSET))); \
-       __x86_arena_top; })
+    ({ void *__x86_arena_base=(void *)&__x86_stack_mem.b[0]; \
+       __u64 __x86_arena_idx=(__u64)((__s64)(OFFSET) + (__s64)X86_SIM_STACK_BYTES); \
+       asm volatile("%0 += %1" : "+r"(__x86_arena_base) : "r"(__x86_arena_idx)); \
+       __x86_arena_base; })
 #else
 #define X86_SIM_L_STACK_MATERIALIZE(OFFSET) X86_SIM_L_STACK_PTR(OFFSET)
 #endif
@@ -1860,7 +1861,7 @@ static inline void *bpf_cast_to_kern_ctx(void *ctx) { return ctx; }
 				(__s64)(long)__x86_l_base_ptr + __x86_l_disp,\
 				X86_SIM_L_EFFECTIVE_WIDTH(FLAGS),          \
                 __x86_l_value); \
-            if ((OP)==X86_OP_MOV_STORE_REG && __x86_l_width==X86_WIDTH_64 && \
+            if ((OP)==X86_OP_MOV_STORE_REG && (__x86_l_width==X86_WIDTH_64 || __x86_l_width==X86_WIDTH_32) && \
                 KPROG_X86_STORE_SRC_SHIFT(0U,(AUX))==0U) \
                 X86_SIM_L_STACK_VALUES_SAVE( \
                     X86_SIM_L_STACK_INDEX((__s64)(long)__x86_l_base_ptr+__x86_l_meta_disp), \
@@ -1878,7 +1879,7 @@ static inline void *bpf_cast_to_kern_ctx(void *ctx) { return ctx; }
             X86_SIM_L_STORE_ADDR_TAGGED_OFFSET(__x86_l_addr, \
                     __x86_l_width,__x86_l_value,X86_SIM_L_STORE_ADDRESS_TAG(DST,AUX), (__s64)(long)X86_SIM_L_REG_VALUE(DST)+__x86_l_meta_disp);     \
             if (X86_SIM_L_STORE_ADDRESS_TAG(DST,AUX)==X86_SIM_TAG_STACK && (OP)==X86_OP_MOV_STORE_REG && \
-                __x86_l_width==X86_WIDTH_64 && KPROG_X86_STORE_SRC_SHIFT(0U,(AUX))==0U) \
+                (__x86_l_width==X86_WIDTH_64 || __x86_l_width==X86_WIDTH_32) && KPROG_X86_STORE_SRC_SHIFT(0U,(AUX))==0U) \
                 X86_SIM_L_STACK_VALUES_SAVE( \
                     X86_SIM_L_STACK_INDEX((__s64)(long)X86_SIM_L_REG_VALUE(DST)+__x86_l_meta_disp),__x86_l_width, \
                     X86_SIM_L_REG_VALUE(SRC), \

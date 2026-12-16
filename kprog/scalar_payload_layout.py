@@ -350,6 +350,20 @@ def layout_scalar_payloads(documents, machine_blocks, register_effects, *, prese
         if 'body:             |' not in document:
             continue
         head, body = document.split('body:             |', 1)
+        # Materialize IMPLICIT_DEF registers to zero so BPF never rejects a
+        # subsequent spill or move of an uninitialized register (!read_ok).
+        new_body = re.sub(
+            r'^(\s*)\$w(\d+) = IMPLICIT_DEF(?:,)? implicit-def \$r\2\b.*$',
+            r'\1$r\2 = MOV_ri 0', body, flags=re.M)
+        new_body = re.sub(
+            r'^(\s*)\$r(\d+) = IMPLICIT_DEF\b.*$',
+            r'\1$r\2 = MOV_ri 0', new_body, flags=re.M)
+        new_body = re.sub(
+            r'^(\s*)\$w(\d+) = IMPLICIT_DEF\b.*$',
+            r'\1$w\2 = MOV_ri_32 0', new_body, flags=re.M)
+        if new_body != body:
+            body = new_body
+            documents[di] = head + 'body:             |' + body
         declarations = {int(m[1]): m for m in declaration.finditer(head)}
         eligible = set(declarations)
         observed = set()
@@ -646,6 +660,19 @@ def layout_scalar_payloads(documents, machine_blocks, register_effects, *, prese
                 imm = int(sp_branch[2])
                 if (-2048 <= imm <= -8 and imm % 8 == 0) or (1 <= imm <= 16):
                     offset_seeds[position] = offset_seeds.get(position, 0) | (1 << int(sp_branch[1]))
+            sv_end = re.match(
+                r'\s*JSLT_ri (?:(?:killed|undef|renamable) )*\$r(\d+), (\d+),', line)
+            if sv_end:
+                imm = int(sv_end[2])
+                if 9 <= imm <= 4097 and imm % 8 == 1:
+                    offset_seeds[position] = offset_seeds.get(position, 0) | (1 << int(sv_end[1]))
+            jal_m = re.match(r'\s*JAL (\d+),', line)
+            if jal_m:
+                hid = int(jal_m[1])
+                if hid == 25:
+                    offset_seeds[position] = offset_seeds.get(position, 0) | (1 << 5)
+                elif hid in (4, 45, 112, 113, 114, 115, 130, 131):
+                    offset_seeds[position] = offset_seeds.get(position, 0) | (1 << 2)
             ord_rr = re.match(
                 r'\s*J[US](?:LT|LE|GT|GE)_rr(?:_32)? '
                 r'(?:(?:killed|undef|renamable) )*\$[rw](\d+), '
@@ -666,6 +693,41 @@ def layout_scalar_payloads(documents, machine_blocks, register_effects, *, prese
         discriminators = {(e['slot'], root(e['node']))
                           for es in events.values() for e in es
                           if not e['store'] and e['position'] in discriminator_loads}
+        # Preserve 4-byte clamped scalar spills (mixed small-constant and
+        # runtime-scalar stores, e.g. min(len, 32)) as full-width BPF stack
+        # spills so the verifier retains their clamped interval bounds.
+        const_store_pos = set()
+        small_consts = {}
+        for position, line in enumerate(lines):
+            if re.match(r'  bb\.(\d+)[^:]*:', line):
+                small_consts.clear()
+                continue
+            if re.search(r'\b(?:JALX?|CALL)\b', line):
+                for reg in range(6):
+                    small_consts.pop(reg, None)
+            m_st = access.fullmatch(line)
+            if m_st and m_st[1] is not None:
+                if m_st[1] in ('STW32_imm', 'STD_imm'):
+                    if 0 < int(m_st[2]) <= 65536:
+                        const_store_pos.add(position)
+                elif int(m_st[2]) in small_consts:
+                    const_store_pos.add(position)
+            m_mov = re.match(
+                r'\s*(?:(?:dead|renamable) )*\$[rw](\d+) = MOV_ri(?:_32)? (-?\d+)(?:,| ::|$)',
+                line)
+            _, defined = register_effects(line)
+            for reg in defined:
+                small_consts.pop(reg, None)
+            if m_mov:
+                imm = int(m_mov[2])
+                if 0 < imm <= 65536:
+                    small_consts[int(m_mov[1])] = imm
+        for key in selected:
+            es = components[key]
+            if all(e['width'] == 4 for e in es):
+                st = [e['position'] for e in es if e['store']]
+                if len(st) >= 2 and any(pos in const_store_pos for pos in st) and any(pos not in const_store_pos for pos in st):
+                    discriminators.add(key)
         discriminators &= selected
         narrow_discriminators = {key for key in discriminators
                                  if preserve_discriminator_widths and
