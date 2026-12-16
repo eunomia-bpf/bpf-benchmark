@@ -853,6 +853,14 @@ do { \
  * The constant-p predicates eliminate this choice before BPF emission. */
 #if defined(__COMPCERT__)
 #define ARM64_SIM_L_STACK_INDEX_OPACITY(INDEX, WIDTH) ((void)(INDEX))
+#elif defined(__BPF__)
+#define ARM64_SIM_L_STACK_INDEX_OPACITY(INDEX, WIDTH)                      \
+    do {                                                                  \
+        if (!__builtin_constant_p(INDEX) || !__builtin_constant_p(WIDTH) || \
+            (INDEX) > ARM64_SIM_STACK_BYTES ||                            \
+            (WIDTH) > ARM64_SIM_STACK_BYTES - (INDEX))                     \
+            __asm__ volatile("%0 += 0" : "+r"(INDEX));                    \
+    } while (0)
 #else
 #define ARM64_SIM_L_STACK_INDEX_OPACITY(INDEX, WIDTH)                      \
     do {                                                                  \
@@ -3065,6 +3073,53 @@ ARM64_SIM_CONCAT(__a64_sim_cb_fallthrough_, ID):                             \
 #define ARM64_SIM_A64_CBNZ(REG, CURRENT, TARGET, LABEL)                     \
 	ARM64_SIM_A64_CBZ_IMPL((REG), KPROG_ARM64_BRANCH_CBNZ, (CURRENT), (TARGET), LABEL, __LINE__)
 
+#if defined(__BPF__)
+#define ARM64_SIM_A64_TBZ_IMPL(REG, BIT, KIND, CURRENT, TARGET, LABEL, ID)  \
+	do {                                                               \
+		if ((BIT) == 63) {                                         \
+			__u8 __a64_tb_tag;                                 \
+			ARM64_SIM_L_REG_TAG_INTO(__a64_tb_tag, (REG));     \
+			if (__a64_tb_tag == ARM64_SIM_TAG_SCALAR ||        \
+			    __a64_tb_tag == ARM64_SIM_TAG_STACK) {         \
+				__u64 __a64_tb_t = (__u64)KPROG_ARM64_BRANCH_TEST( \
+					(KIND), ARM64_SIM_L_READ_REG(REG), 63); \
+				__asm__ volatile("%0 &= 1" : "+r"(__a64_tb_t)); \
+				if (KPROG_ARM64_BRANCH_BACKWARD((CURRENT), (TARGET))) { \
+					if (!__a64_tb_t) {         \
+						goto ARM64_SIM_CONCAT(__a64_sim_tb_fallthrough_, ID); \
+					}                          \
+					goto LABEL;                \
+				} else if (__a64_tb_t) {           \
+					goto LABEL;                \
+				}                                  \
+			} else {                                           \
+				int __a64_l_taken = KPROG_ARM64_BRANCH_TEST( \
+					(KIND), ARM64_SIM_L_READ_REG(REG), 63); \
+				if (KPROG_ARM64_BRANCH_BACKWARD((CURRENT), (TARGET))) { \
+					if (!__a64_l_taken) {      \
+						goto ARM64_SIM_CONCAT(__a64_sim_tb_fallthrough_, ID); \
+					}                          \
+					goto LABEL;                \
+				} else if (__a64_l_taken) {        \
+					goto LABEL;                \
+				}                                  \
+			}                                                  \
+ARM64_SIM_CONCAT(__a64_sim_tb_fallthrough_, ID):                           \
+			;                                                  \
+		} else {                                                   \
+			int __a64_l_taken = KPROG_ARM64_BRANCH_TEST(       \
+				(KIND), ARM64_SIM_L_READ_REG(REG), (BIT)); \
+			if (KPROG_ARM64_BRANCH_BACKWARD((CURRENT), (TARGET))) { \
+				if (!__a64_l_taken) {                      \
+					goto ARM64_SIM_CONCAT(__a64_sim_tb_fallthrough_, ID); \
+				}                                          \
+				goto LABEL;                                \
+			} else if (__a64_l_taken) {                        \
+				goto LABEL;                                \
+			}                                                  \
+		}                                                          \
+	} while (0)
+#else
 #define ARM64_SIM_A64_TBZ_IMPL(REG, BIT, KIND, CURRENT, TARGET, LABEL, ID)  \
 	do {                                                               \
 		int __a64_l_taken =                                        \
@@ -3080,6 +3135,7 @@ ARM64_SIM_CONCAT(__a64_sim_tb_fallthrough_, ID):                             \
 			goto LABEL;                                      \
 		}                                                         \
 	} while (0)
+#endif
 
 #define ARM64_SIM_A64_TBZ(REG, BIT, CURRENT, TARGET, LABEL)                 \
 	ARM64_SIM_A64_TBZ_IMPL((REG), (BIT), KPROG_ARM64_BRANCH_TBZ, (CURRENT), (TARGET), LABEL, __LINE__)

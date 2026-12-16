@@ -58,7 +58,7 @@ class CellTags:
     def add(self, location, tags):
         if type(location) is int:
             self.by_offset[location] = self.by_offset.get(location, TAG_SCALAR) | tags
-        elif isinstance(location, PointerAlternatives) and not location.external:
+        elif isinstance(location, PointerAlternatives):
             for offset in location.offsets:
                 self.add(offset, tags)
         elif location is not False:
@@ -71,6 +71,8 @@ class CellTags:
         return result
 
     def read(self, location):
+        if location is False:
+            return TAG_SCALAR
         if type(location) is int:
             result = self.unknown
             for offset, tags in self.by_offset.items():
@@ -152,12 +154,17 @@ def check_definedness(insns, targets, exit_addr, decode, return_sites=None, stac
             # storage. Storage placement does not change B's values; the
             # checker decides whether it still proves B.
             if scalar_cell_offsets is not None:
-                for off in stored.by_offset:
+                cand_offs = set(stored.by_offset) | {o for o in (stack_value_offsets or ()) if type(o) is int}
+                for off in cand_offs:
+                    if type(off) is not int or off % 8 != 0:
+                        continue
                     exact = 0
                     for other, tags in stored.by_offset.items():
                         if type(other) is int and abs(other - off) < 8:
                             exact |= tags
-                    if type(off) is int and off % 8 == 0 and off not in narrow_offsets and exact in (0, TAG_SCALAR):
+                    if exact in (0, TAG_SCALAR) and (
+                            off not in narrow_offsets or exact == 0 or
+                            (probe_scalar_exclude_offsets is not None and off in probe_scalar_exclude_offsets)):
                         scalar_cell_offsets.add(off)
             return extent
         stored = grown
@@ -836,10 +843,7 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
                 width = insn.stack_width or dst[1]
                 tg[dst[0]] = (stored_tags.read(incoming.aliases[rsp]) | TAG_SCALAR) if width == 64 else old | TAG_SCALAR
             elif op in {'imul', 'andn', 'popcnt', 'bzhi', 'shlx', 'shrx', 'sarx', 'rorx'}:
-                new = old
-                for arg in args[1:] if op != 'imul' or len(args) == 2 else args:
-                    new |= loaded_tags(arg) if decode.is_mem(arg) else tag_of(arg) if ri(arg) else TAG_SCALAR
-                tg[dst[0]] = new
+                tg[dst[0]] = TAG_SCALAR if dst[1] >= 32 else old | TAG_SCALAR
             elif op.startswith('set') and op in decode.CC_AUX:
                 tg[dst[0]] = old | TAG_SCALAR
         state = State(tuple(bits), tuple(alias), flags, opaque, pointers, tuple(constants), tuple(tg), cell_tags)
@@ -905,25 +909,26 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
                                         if origin <= p < origin + length:
                                             target = start + p - origin
                                             written[target] = written.get(target, 255) & v
-                                if origins and not (isinstance(source, PointerAlternatives) and source.external):
-                                    # The cells copied out of [origin, origin + length) land in the destination range.
-                                    copied = TAG_SCALAR
-                                    for origin in origins:
-                                        for offset, tags in stored_tags.by_offset.items():
-                                            if origin - 8 < offset < origin + length:
-                                                copied |= tags
-                                    for offset in range(start // 8 * 8, end, 8):
-                                        stored_out.add(offset, copied)
-                                    copy_precise = True
-                                if len(origins) == 1 and (not (isinstance(source, PointerAlternatives) and source.external)):
-                                    origin = next(iter(origins))
-                                    saved.update({start + p - origin: v for p, v in state.pointers.items() if origin <= p and p + 8 <= origin + length})
-                                elif origins:
-                                    for n in range(max(0, length - 7)):
-                                        saved[start + n] = None
-                    if not copy_precise and (name == 'memcpy' or name in HELPER_COPY_SOURCES and
-                            incoming.tags[ri(arg_regs[HELPER_COPY_SOURCES[name]])[0]] & TAG_STACK and
-                            incoming.aliases[ri(arg_regs[HELPER_COPY_SOURCES[name]])[0]] is not False):
+                                if name == 'memcpy':
+                                    if origins and not (isinstance(source, PointerAlternatives) and source.external):
+                                        # The cells copied out of [origin, origin + length) land in the destination range.
+                                        copied = TAG_SCALAR
+                                        for origin in origins:
+                                            for offset, tags in stored_tags.by_offset.items():
+                                                if origin - 8 < offset < origin + length:
+                                                    copied |= tags
+                                        for offset in range(start // 8 * 8, end, 8):
+                                            stored_out.add(offset, copied)
+                                        copy_precise = True
+                                    if len(origins) == 1 and (not (isinstance(source, PointerAlternatives) and source.external)):
+                                        origin = next(iter(origins))
+                                        saved.update({start + p - origin: v for p, v in state.pointers.items() if origin <= p and p + 8 <= origin + length})
+                                    elif origins:
+                                        for n in range(max(0, length - 7)):
+                                            saved[start + n] = None
+                    if not copy_precise and name == 'memcpy' and (
+                            incoming.tags[ri('rdi')[0]] & TAG_STACK and incoming.aliases[ri('rdi')[0]] is not False and
+                            incoming.tags[ri('rsi')[0]] & TAG_STACK and incoming.aliases[ri('rsi')[0]] is not False):
                         # Cells copied out of the stack land at offsets no store named.
                         stored_out.unknown |= stored_out.everything()
                     params = helper_prototypes()[name].arguments if name not in {'memcpy', 'memset'} else 'void *, const void *, unsigned long' if name == 'memcpy' else 'void *, int, unsigned long'
@@ -955,6 +960,9 @@ def _check_definedness(insns, targets, exit_addr, decode, stored_tags, stored_ou
                     if type(start) is int and length is not None:
                         end = start + (length if name in {'memcpy', 'memset'} else length & 4294967295)
                         cell_tags = {p: v for p, v in cell_tags.items() if not (p < end and p + 8 > start)}
+                        if name in HELPER_COPY_SOURCES or name == 'memset':
+                            for off_w in range((start + 7) // 8 * 8, end - 6, 8):
+                                cell_tags[off_w] = TAG_SCALAR
                     elif incoming.tags[dst] & TAG_STACK:
                         cell_tags.clear()
                 for reg in CALLER_SAVED:

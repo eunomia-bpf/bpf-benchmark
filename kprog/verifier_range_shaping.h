@@ -32,6 +32,18 @@ struct x86_sim_stack_value { void *pointer; __u8 tag; };
 /* Eight four-bit saved tags occupy the low half of a 64-bit spill slot.
  * Full-width spills retain scalar facts across reloads; sibling tags in the
  * other eight-cell group remain independent. */
+#ifdef KPROG_X86_SCALAR_CELL_STORAGE
+#define X86_SIM_L_NIBBLE_GET(WORD, I) ((__u8)(((WORD) >> (((I) & 15U) * 4U)) & 15U))
+#define X86_SIM_L_NIBBLE_SET(WORD, I, T) \
+    do { __u64 __x86_nb_w = (WORD); \
+         __x86_nb_w &= ~(15ULL << (((I) & 15U) * 4U)); \
+         __x86_nb_w |= (__u64)((T) & 15U) << (((I) & 15U) * 4U); \
+         (WORD) = __x86_nb_w; } while (0)
+#define X86_SIM_L_SV_TAGWORDS ((KPROG_X86_STACK_WORDS(X86_SIM_STACK_BYTES) + 15U) / 16U)
+#define X86_SIM_L_SV_TAGWORD(K) (__x86_stack_value_tagw[(K)])
+#define X86_SIM_L_SV_TAG_GET(I) X86_SIM_L_NIBBLE_GET(X86_SIM_L_SV_TAGWORD((I) >> 4), (I))
+#define X86_SIM_L_SV_TAG_SET(I, T) X86_SIM_L_NIBBLE_SET(X86_SIM_L_SV_TAGWORD((I) >> 4), (I), (T))
+#else
 #define X86_SIM_L_NIBBLE_GET(WORD, I) ((__u8)(((WORD) >> (((I) & 7U) * 4U)) & 15U))
 #define X86_SIM_L_NIBBLE_SET(WORD, I, T) \
     do { __u64 __x86_nb_w = (WORD); \
@@ -42,6 +54,7 @@ struct x86_sim_stack_value { void *pointer; __u8 tag; };
 #define X86_SIM_L_SV_TAGWORD(K) (__x86_stack_value_tagw[(K)])
 #define X86_SIM_L_SV_TAG_GET(I) X86_SIM_L_NIBBLE_GET(X86_SIM_L_SV_TAGWORD((I) >> 3), (I))
 #define X86_SIM_L_SV_TAG_SET(I, T) X86_SIM_L_NIBBLE_SET(X86_SIM_L_SV_TAGWORD((I) >> 3), (I), (T))
+#endif
 typedef __u64 x86_sim_saved_tag_word;
 #define X86_SIM_L_SV_DECLARE(I) void *volatile X86_SIM_L_SV_PTR(I)=0;
 #define X86_SIM_L_DECLARE_STACK_VALUES() \

@@ -1,0 +1,46 @@
+{
+  "source_commit": "d059c53c7d",
+  "mode": "existing default",
+  "cases": [
+    {
+      "name": "decimal-prefix-unknown-high-half",
+      "input": "---\nname: byte_cell\nstack:\n  - { id: 1, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8,\n      stack-id: default }\n  - { id: 10, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8,\n      stack-id: default }\nbody:             |\n  bb.0:\n    $r1 = MOV_ri 1099511627776\n    STD $r1, %stack.1, 0\n    $r7 = LDD %stack.1, 0\n    $r2 = MOV_ri 9\n    STD $r2, %stack.10, 0\n    $r8 = LDD %stack.10, 0\n    RET\n",
+      "expected": "---\nname: byte_cell\nstack:\n  - { id: 1, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8,\n      stack-id: default }\n  - { id: 10, name: '', type: spill-slot, offset: 0, size: 4, alignment: 8,\n      stack-id: default }\nbody:             |\n  bb.0:\n    $r1 = MOV_ri 1099511627776\n    STD $r1, %stack.1, 0\n    $r7 = LDD %stack.1, 0\n    $r2 = MOV_ri 9\n    STW32 $w2, %stack.10, 0\n    $w8 = LDW32 %stack.10, 0\n    RET\n",
+      "changes": [
+        10
+      ],
+      "output_sha256": "0826bbd6ef7c184ff34a3acaa0f712e55e62e8d96824b0415ba0f9473fc1b579"
+    },
+    {
+      "name": "two-complete-u32-cells",
+      "input": "---\nname: byte_cell\nstack:\n  - { id: 1, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8,\n      stack-id: default }\n  - { id: 10, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8,\n      stack-id: default }\nbody:             |\n  bb.0:\n    $r1 = MOV_ri 7\n    STD $r1, %stack.1, 0\n    $r7 = LDD %stack.1, 0\n    $r2 = MOV_ri 9\n    STD $r2, %stack.10, 0\n    $r8 = LDD %stack.10, 0\n    RET\n",
+      "expected": "---\nname: byte_cell\nstack:\n  - { id: 1, name: '', type: spill-slot, offset: 0, size: 4, alignment: 8,\n      stack-id: default }\n  - { id: 10, name: '', type: spill-slot, offset: 0, size: 4, alignment: 8,\n      stack-id: default }\nbody:             |\n  bb.0:\n    $r1 = MOV_ri 7\n    STW32 $w1, %stack.1, 0\n    $w7 = LDW32 %stack.1, 0\n    $r2 = MOV_ri 9\n    STW32 $w2, %stack.10, 0\n    $w8 = LDW32 %stack.10, 0\n    RET\n",
+      "changes": [
+        1,
+        10
+      ],
+      "output_sha256": "bf5426ae434169851652e45fbe7a1036bc53fb24a1e37f0986cbb823a4eb95d2"
+    },
+    {
+      "name": "address-observed-cell",
+      "input": "---\nname: byte_cell\nstack:\n  - { id: 1, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8,\n      stack-id: default }\n  - { id: 10, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8,\n      stack-id: default }\nbody:             |\n  bb.0:\n    $r1 = MOV_ri 1099511627776\n    STD $r1, %stack.1, 0\n    $r7 = LDD %stack.1, 0\n    $r2 = MOV_ri 9\n    STD $r2, %stack.10, 0\n    $r8 = LDD %stack.10, 0\n    $r3 = FI_ri %stack.10, 0\n    RET\n",
+      "expected": "---\nname: byte_cell\nstack:\n  - { id: 1, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8,\n      stack-id: default }\n  - { id: 10, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8,\n      stack-id: default }\nbody:             |\n  bb.0:\n    $r1 = MOV_ri 1099511627776\n    STD $r1, %stack.1, 0\n    $r7 = LDD %stack.1, 0\n    $r2 = MOV_ri 9\n    STD $r2, %stack.10, 0\n    $r8 = LDD %stack.10, 0\n    $r3 = FI_ri %stack.10, 0\n    RET\n",
+      "changes": [],
+      "output_sha256": "99642f97a296e65487785ac555b9b0d04459e343c8f54bf17afdc452ac5f703c"
+    },
+    {
+      "name": "partial-high-word-write",
+      "input": "---\nname: byte_cell\nstack:\n  - { id: 1, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8,\n      stack-id: default }\n  - { id: 10, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8,\n      stack-id: default }\nbody:             |\n  bb.0:\n    $r1 = MOV_ri 1099511627776\n    STD $r1, %stack.1, 0\n    $r7 = LDD %stack.1, 0\n    $r2 = MOV_ri 9\n    STD $r2, %stack.10, 0\n    STW32 $w3, %stack.10, 4\n    $r8 = LDD %stack.10, 0\n    RET\n",
+      "expected": "---\nname: byte_cell\nstack:\n  - { id: 1, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8,\n      stack-id: default }\n  - { id: 10, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8,\n      stack-id: default }\nbody:             |\n  bb.0:\n    $r1 = MOV_ri 1099511627776\n    STD $r1, %stack.1, 0\n    $r7 = LDD %stack.1, 0\n    $r2 = MOV_ri 9\n    STD $r2, %stack.10, 0\n    STW32 $w3, %stack.10, 4\n    $r8 = LDD %stack.10, 0\n    RET\n",
+      "changes": [],
+      "output_sha256": "485a5707a8febd45d6904b0b4d228c12c633f78e257c9bba3fdc5a61d533301b"
+    },
+    {
+      "name": "annotation-mentions-neighbor",
+      "input": "---\nname: byte_cell\nstack:\n  - { id: 1, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8,\n      stack-id: default }\n  - { id: 10, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8,\n      stack-id: default }\nbody:             |\n  bb.0:\n    $r1 = MOV_ri 1099511627776\n    STD $r1, %stack.1, 0\n    $r7 = LDD %stack.1, 0\n    $r2 = MOV_ri 9\n    STD $r2, %stack.10, 0 :: (store (s64) into %stack.1)\n    $r8 = LDD %stack.10, 0\n    RET\n",
+      "expected": "---\nname: byte_cell\nstack:\n  - { id: 1, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8,\n      stack-id: default }\n  - { id: 10, name: '', type: spill-slot, offset: 0, size: 8, alignment: 8,\n      stack-id: default }\nbody:             |\n  bb.0:\n    $r1 = MOV_ri 1099511627776\n    STD $r1, %stack.1, 0\n    $r7 = LDD %stack.1, 0\n    $r2 = MOV_ri 9\n    STD $r2, %stack.10, 0 :: (store (s64) into %stack.1)\n    $r8 = LDD %stack.10, 0\n    RET\n",
+      "changes": [],
+      "output_sha256": "1057e065c39fb921a758bfd7cdae9e7f67588dcd9c7da99f78bd5277b9033c1e"
+    }
+  ]
+}

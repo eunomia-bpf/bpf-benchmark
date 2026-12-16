@@ -2072,7 +2072,8 @@ def render_program(name: str, insns: list[NativeInsn],
         elif append_x86_fixed_stack_load(fixed_stack, insn, context_states.get(insn.addr, []),
                 isa=sys.modules[__name__], stack_bytes=stack_bytes,
                 scalar_low_word=insn.addr in scalar_low_word,
-                stack_value_words=stack_value_words):
+                stack_value_words=stack_value_words,
+                scalar_value_words=scalar_value_words):
             # The native label and any existing capture precede this operation.
             lines.extend(fixed_stack[1:])
         else:
@@ -2110,8 +2111,16 @@ def render_program(name: str, insns: list[NativeInsn],
             lines.extend(["\tdefault: __x86_sim_unresolved_indirect_target();", "\t}", ""])
     lines.extend(["}", "", "X86_SIM_LICENSE();", ""])
     if scalar_value_words != list(stack_value_words):
-        # Words the body names directly stay declared in the alternative layout.
-        named = {int(i) for i in re.findall(r"\bX86_SIM_L_SV_(?:TAG_GET|TAG|PTR)\((\d+)\)", "\n".join(lines))}
+        # Words named outside #ifndef KPROG_X86_SCALAR_CELL_STORAGE stay declared.
+        active_lines, skip_scalar = [], False
+        for _ln in lines:
+            if _ln == '#ifndef KPROG_X86_SCALAR_CELL_STORAGE':
+                skip_scalar = True
+            elif skip_scalar and _ln in ('#else', '#endif'):
+                skip_scalar = False
+            elif not skip_scalar:
+                active_lines.append(_ln)
+        named = {int(i) for i in re.findall(r"\bX86_SIM_L_SV_(?:TAG_GET|TAG|PTR)\((\d+)\)", "\n".join(active_lines))}
         kept = sorted(set(scalar_value_words) | (named & set(stack_value_words)))
         at = lines.index('#ifdef KPROG_X86_SCALAR_CELL_STORAGE') + 1
         lines[at] = '#define X86_SIM_STACK_VALUE_WORDS(M) ' + ' '.join(f'M({i})' for i in kept)
