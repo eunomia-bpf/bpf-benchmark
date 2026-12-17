@@ -2109,6 +2109,19 @@ static inline void *bpf_cast_to_kern_ctx(void *ctx) { return ctx; }
 		X86_SIM_L_SET_ROR_FLAGS(__x86_ror_result, __x86_ror_count, __x86_ror_width); \
 	} while (0)
 
+#if defined(__bpf__) || defined(__BPF__)
+#define X86_SIM_L_OR_IMM32_TIGHT(LHS, RHS) ({ \
+	__u32 __x86_or_lhs = (__u32)(LHS); \
+	__u32 __x86_or_imm = (__u32)(RHS); \
+	__u32 __x86_or_delta = (__x86_or_lhs & __x86_or_imm) ^ __x86_or_imm; \
+	asm volatile("%0 = %0" : "+w"(__x86_or_delta)); \
+	(__u64)(__u32)(__x86_or_lhs + __x86_or_delta); \
+})
+#else
+#define X86_SIM_L_OR_IMM32_TIGHT(LHS, RHS) \
+	x86_alu_result((LHS), (RHS), X86_ALU_OR, X86_WIDTH_32)
+#endif
+
 #define X86_SIM_L_EXEC_ALU_IMM(DST, FLAGS, ALU, IMM)                        \
 	do {                                                               \
 		const __u8 __x86_l_width = X86_SIM_L_EFFECTIVE_WIDTH(FLAGS);    \
@@ -2154,10 +2167,17 @@ static inline void *bpf_cast_to_kern_ctx(void *ctx) { return ctx; }
 				X86_SIM_L_WRITE_REG_WIDTH_SHIFT((DST), __x86_l_result,\
 					__x86_l_width, __x86_l_dst_shift);           \
 		} else {                                                   \
-			__x86_l_result = x86_alu_result(__x86_l_lhs,       \
-							__x86_l_rhs,       \
-							__x86_l_alu,       \
-							__x86_l_width);    \
+			if (__x86_l_alu == X86_ALU_OR &&                   \
+			    __x86_l_dst_shift == 0 &&                      \
+			    __x86_l_width == X86_WIDTH_32 &&               \
+			    __x86_l_rhs > 0ULL && __x86_l_rhs <= 16ULL)    \
+				__x86_l_result = X86_SIM_L_OR_IMM32_TIGHT( \
+					__x86_l_lhs, __x86_l_rhs);         \
+			else                                               \
+				__x86_l_result = x86_alu_result(__x86_l_lhs, \
+								__x86_l_rhs, \
+								__x86_l_alu, \
+								__x86_l_width); \
 			X86_SIM_L_SET_ALU_FLAGS(__x86_l_lhs, __x86_l_rhs,  \
 						__x86_l_result, __x86_l_alu,\
 						__x86_l_width);        \

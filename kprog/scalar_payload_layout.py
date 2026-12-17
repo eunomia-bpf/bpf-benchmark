@@ -38,6 +38,11 @@ _RE_EQ_RR = re.compile(
     r'\s*J(?:EQ|NE)_rr(?:_32)? '
     r'(?:(?:killed|undef|renamable) )*\$[rw](\d+), '
     r'(?:(?:killed|undef|renamable) )*\$[rw](\d+),')
+_RE_ADD_RR32 = re.compile(
+    r'\s*(?:renamable )?\$[rw](\d+) = (?:(?:nuw|nsw|exact|disjoint|nneg) )*'
+    r'ADD_rr_32 '
+    r'(?:(?:killed|undef|renamable) )*\$[rw](\d+), '
+    r'(?:(?:killed|undef|renamable) )*\$[rw](\d+)(?:,| ::|$)')
 _RE_CMP_RR = re.compile(
     r'\s*JU(?:GT|GE|LT|LE)_rr(?:_32)? '
     r'(?:(?:killed|undef|renamable) )*\$[rw](\d+), '
@@ -270,10 +275,16 @@ def pointer_offset_loads(body, machine_blocks, register_effects, seeds):
                     kind = 3
                     a, b = int(copy[1]), int(copy[2])
                 else:
-                    eq_rr = _RE_EQ_RR.match(line)
-                    if eq_rr:
-                        kind = 4
-                        a, b = int(eq_rr[1]), int(eq_rr[2])
+                    add_rr32 = _RE_ADD_RR32.match(line)
+                    if add_rr32:
+                        kind = 5
+                        a = int(add_rr32[1])
+                        b = (1 << int(add_rr32[2])) | (1 << int(add_rr32[3]))
+                    else:
+                        eq_rr = _RE_EQ_RR.match(line)
+                        if eq_rr:
+                            kind = 4
+                            a, b = int(eq_rr[1]), int(eq_rr[2])
             if seed_mask or kill_mask or kind:
                 ops.append((position, seed_mask, ~kill_mask, kind, a, b))
         ops.reverse()
@@ -311,6 +322,9 @@ def pointer_offset_loads(body, machine_blocks, register_effects, seeds):
                     live |= 1 << b
                 if old_live & (1 << b):
                     live |= 1 << a
+            elif kind == 5:
+                if old_live & (1 << a):
+                    live |= b
         if live != incoming[n]:
             incoming[n] = live
             for parent in parents[n]:

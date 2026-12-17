@@ -108,6 +108,9 @@ def check_definedness(insns, targets, exit_addr, decode, return_sites=None, stac
                     by_pc.setdefault(pc_st, []).extend(v_st if isinstance(v_st, (list, set, tuple)) else [v_st])
                 narrow_imm = set()
                 probe_dsts = set()
+                u32_reg_stores = set()
+                u32_loads = set()
+                rsp_idx = regs_all.index('X86_RSP')
                 for idx, ins in enumerate(insns):
                     op_l = ins.mnemonic.lower()
                     if op_l == 'call' and ins.reloc_symbol and ('probe_read' in ins.reloc_symbol or 'copy_from_user' in ins.reloc_symbol):
@@ -145,6 +148,23 @@ def check_definedness(insns, targets, exit_addr, decode, return_sites=None, stac
                                     i_stk = (ix_i is not None and (st.aliases[ix_i] is not False or (st.tags[ix_i] & TAG_STACK)))
                                     if b_stk or i_stk:
                                         narrow_imm.add(None)
+                    elif op_l == 'mov' and len(ins.operands) == 2:
+                        if decode.is_mem(ins.operands[0]) and not decode.is_int(ins.operands[1]) and decode.operand_width(ins.operands[0]) == 32:
+                            base, ix, _, disp = decode.parse_mem_terms(ins.operands[0])
+                            if base == 'X86_RSP' and ix == 'X86_REG_NONE':
+                                for st in by_pc.get(ins.addr, ()):
+                                    a = st.aliases[rsp_idx]
+                                    if type(a) is int and (a + disp) % 8 == 0:
+                                        u32_reg_stores.add(a + disp)
+                        elif decode.is_mem(ins.operands[1]) and decode.operand_width(ins.operands[1]) == 32:
+                            base, ix, _, disp = decode.parse_mem_terms(ins.operands[1])
+                            if base == 'X86_RSP' and ix == 'X86_REG_NONE':
+                                for st in by_pc.get(ins.addr, ()):
+                                    a = st.aliases[rsp_idx]
+                                    if type(a) is int and (a + disp) % 8 == 0:
+                                        u32_loads.add(a + disp)
+                if probe_scalar_exclude_offsets is not None:
+                    probe_scalar_exclude_offsets -= (u32_reg_stores & u32_loads)
                 if pure_scalar_probe_offsets is not None and None not in narrow_imm:
                     for off in probe_dsts:
                         if off not in narrow_imm and stored.read(off) in (0, TAG_SCALAR):

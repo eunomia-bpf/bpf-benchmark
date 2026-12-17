@@ -1990,6 +1990,27 @@ arm64_sim_bpf_probe_load_into(
     TYPE NAME = KERNEL(__VA_ARGS__)
 #endif
 
+#if defined(__bpf__) || defined(__BPF__)
+#define ARM64_SIM_L_AND_ALIGN8_TIGHT(LHS, RHS, WIDTH) ({ \
+	__u64 __a64_and_lhs = (WIDTH) == ARM64_WIDTH_32 ? (__u64)(__u32)(LHS) : (__u64)(LHS); \
+	__u64 __a64_and_q = (__a64_and_lhs >> 3) & ((__u64)(RHS) >> 3); \
+	__asm__ volatile("%0 += 0" : "+r"(__a64_and_q)); \
+	__a64_and_q << 3; \
+})
+#define ARM64_SIM_L_ORR_IMM_TIGHT(LHS, RHS, WIDTH) ({ \
+	__u64 __a64_orr_lhs = (WIDTH) == ARM64_WIDTH_32 ? (__u64)(__u32)(LHS) : (__u64)(LHS); \
+	__u64 __a64_orr_imm = (__u64)(RHS); \
+	__u64 __a64_orr_delta = (__a64_orr_lhs & __a64_orr_imm) ^ __a64_orr_imm; \
+	__asm__ volatile("%0 += 0" : "+r"(__a64_orr_delta)); \
+	__a64_orr_lhs + __a64_orr_delta; \
+})
+#else
+#define ARM64_SIM_L_AND_ALIGN8_TIGHT(LHS, RHS, WIDTH) \
+	(((WIDTH) == ARM64_WIDTH_32 ? (__u64)(__u32)(LHS) : (__u64)(LHS)) & (__u64)(RHS))
+#define ARM64_SIM_L_ORR_IMM_TIGHT(LHS, RHS, WIDTH) \
+	(((WIDTH) == ARM64_WIDTH_32 ? (__u64)(__u32)(LHS) : (__u64)(LHS)) | (__u64)(RHS))
+#endif
+
 #define ARM64_SIM_L_EXEC_ALU(OP, DST, SRC, SRC2, FLAGS, AUX, IMM)           \
 	do {                                                               \
 		const __u8 __a64_alu_width = (FLAGS);                           \
@@ -2000,9 +2021,21 @@ arm64_sim_bpf_probe_load_into(
 			__a64_alu_width);                                  \
 		const __u8 __a64_alu_op = (AUX) & 0xffU;                        \
 		__u8 __a64_alu_src_tag = ARM64_SIM_L_REG_TAG(SRC);        \
-		ARM64_SIM_L_VALUE(__u64, __a64_alu_result, KPROG_ALU64_RESULT, __a64_alu_op, __a64_alu_lhs,   \
-				__a64_alu_rhs,                            \
-				ARM64_SIM_L_UNSUPPORTED_OPCODE());        \
+		__u64 __a64_alu_result;                                    \
+		if ((OP) == ARM64_OP_ALU_IMM && __a64_alu_op == ARM64_ALU_AND && \
+		    (__a64_alu_rhs & 7ULL) == 0ULL && (__a64_alu_rhs & 8ULL) != 0ULL) \
+			__a64_alu_result = ARM64_SIM_L_AND_ALIGN8_TIGHT(   \
+				__a64_alu_lhs, __a64_alu_rhs, __a64_alu_width); \
+		else if ((OP) == ARM64_OP_ALU_IMM && __a64_alu_op == ARM64_ALU_ORR && \
+		         __a64_alu_rhs > 0ULL && __a64_alu_rhs <= 16ULL)   \
+			__a64_alu_result = ARM64_SIM_L_ORR_IMM_TIGHT(      \
+				__a64_alu_lhs, __a64_alu_rhs, __a64_alu_width); \
+		else {                                                     \
+			ARM64_SIM_L_VALUE(__u64, __a64_alu_result_raw, KPROG_ALU64_RESULT, __a64_alu_op, __a64_alu_lhs, \
+					__a64_alu_rhs,                     \
+					ARM64_SIM_L_UNSUPPORTED_OPCODE()); \
+			__a64_alu_result = __a64_alu_result_raw;           \
+		}                                                          \
         /* SP keeps its arena-relative coordinate through full-width ADD/SUB. */ \
         if (__a64_alu_width==ARM64_WIDTH_64 && (DST)==ARM64_SP && \
             __a64_alu_src_tag==ARM64_SIM_TAG_STACK && \
