@@ -1,0 +1,29 @@
+name: kprog CI
+
+on:
+  push:
+    branches: ["master"]
+    paths:
+      - "kprog/**"
+      - "README.md"
+      - ".github/workflows/kprog-ci.yml"
+  pull_request:
+    paths:
+      - "kprog/**"
+      - "README.md"
+      - ".github/workflows/kprog-ci.yml"
+  workflow_dispatch:
+
+jobs:
+  verify-and-unit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify kprog OSDI paper alignment and links
+        run: python3 kprog/tools/verify_paper_alignment.py
+
+      - name: List kprog app matrix and run unit tests
+        run: |
+          ./kprog/apps/run.sh list
+          ./kprog/apps/run.sh unit
