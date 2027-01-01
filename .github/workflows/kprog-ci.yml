@@ -24,11 +24,29 @@ jobs:
           filter: blob:none
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /*
-            !/vendor/
-            !/corpus/build/
-            !/micro/build/
-            !/docs/tmp/
+            /README.md
+            /.gitmodules
+            /kprog/**
+            /docs/**
+            !/docs/tmp/**
+            /corpus/results/kprog_app_coverage_20261107/**
+            /corpus/results/cilium_x86_config_parity_counterbalanced_20261010/**
+            /kinsn/README.md
+            /kinsn/docs/**
+            /kinsn/lean/README.md
+            /kinsn/paper/atc26/README.md
+            /kinsn/module/Makefile
+            /bpfopt/README.md
+            /micro/programs/Makefile
+            /runner/containers/README.md
+            /rejit/README.md
+            /rejit/docs/**
+            /bpfperf/README.md
+            /analysis/README.md
+            /vendor/libbpf
+
+      - name: Fetch libbpf helper definitions
+        run: git submodule update --init --depth 1 vendor/libbpf
 
       - name: Install Python test dependencies
         run: |
