@@ -30,6 +30,11 @@ jobs:
             !/micro/build/
             !/docs/tmp/
 
+      - name: Install Python test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends python3-pyelftools
+
       - name: Verify kprog OSDI paper alignment and links
         run: python3 kprog/tools/verify_paper_alignment.py
 
