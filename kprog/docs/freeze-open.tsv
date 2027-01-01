@@ -342,3 +342,6 @@ kprog/verifier_shaping.py	2026-12-18	wave6: extend ARM64 csel qword-loop bound c
 kprog/x86/micro-prog/generate_micro_sim_proofs.py	2026-12-18	wave6: emit dense SV tagword slot defs and fixed-offset 32-bit scalar stack saves; post-NJvQpp and post-MtIuQx accepted	wave6
 kprog/x86/micro-prog/x86_abi.py	open	preserve 32-bit reg-store/load cells from probe_scalar_exclude_offsets (post-cFmuAG accepted)	2026-12-17
 kprog/x86/x86_sim_local_bpf.h	open	x86-64 disjoint-add identity for small 32-bit OR immediates (clears post-6yvtCV __do_bytes)	2026-12-17
+kprog/README.md	2027-01-02	Operator 2026-12-31 23:43Z (kprog/docs/user-instruction.md): align kprog docs with NativeBPF OSDI draft (e2fa90eb); verify_paper_alignment.py + 26/26 unit tests pass	osdi-align-20261231
+kprog/apps/README.md	2027-01-02	Operator 2026-12-31 23:43Z (kprog/docs/user-instruction.md): document 6-app catalog vs 4-app OSDI draft cohort scope; verify_paper_alignment.py passes	osdi-align-20261231
+kprog/tools/verify_paper_alignment.py	2027-01-02	Operator 2026-12-31 23:43Z (kprog/docs/user-instruction.md): zero-VM paper-to-evidence alignment verifier for osdi-paper-summary.json; passes with 0 errors	osdi-align-20261231

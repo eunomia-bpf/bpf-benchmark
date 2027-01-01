@@ -7,6 +7,14 @@ implementation layout, build targets, and result locations, see the
 [kprog entry point](README.md). The simulator and formal contracts cover
 workload-derived instruction subsets, not a full x86-64 or AArch64 ISA proof.
 
+> **OSDI draft framing note (2026-12-31):** The current OSDI draft manuscript
+> (`docs/kprog-simulator-in-ebpf/` @ `e2fa90eb`) presents the final **NativeBPF** architecture:
+> load-time specialization + four shared verifier lowering passes + unmodified Linux verifier
+> rules (`+527 / -72` lines of load-handoff hooks around `bpf_check` in `verifier.c`) +
+> shared relocation plan and native ELF linking on the kernel's immutable copy of `P`
+> (no post-verification compiler LTO). All original design discussion and verbatim operator
+> directions below are preserved intact.
+
 > **一句话**:内核扩展今天被"安全 × 高效"的三难逼着二选一 —— 内核模块快但不安全、
 > eBPF 安全但有 codegen 惩罚、Rust-for-Linux 快但安全靠信任编译器而非独立验证。NativeBPF
 > 占住缺失的那一角:**native 性能 + eBPF-verifier 级、对不可信作者也成立的独立安全**,

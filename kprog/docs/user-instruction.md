@@ -557,3 +557,7 @@ Performance stays frozen; the x86 performance version stays d29537538491.
 
 > 是不是要确保性能和代码整理好，x86/arm上面能复现？
 > 别问我啊，去做，先把当时的代码一个个应用整理出来，然后跑
+
+### 2026-12-31 23:43Z — 对齐仓库与最新 OSDI 论文草稿（NativeBPF）
+
+> kprogram 和这个 ASPLOS 的 paper 也一样，你要把仓库和这个最新的论文完成对齐。论文要参考我们在 OSDI 还没真正提交的内容。

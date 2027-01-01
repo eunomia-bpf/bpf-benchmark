@@ -1,0 +1,388 @@
+{
+  "paper": {
+    "system_name": "NativeBPF",
+    "repo_subdir": "kprog/",
+    "manuscript_submodule": "docs/kprog-simulator-in-ebpf",
+    "manuscript_repo": "yunwei37/kprog-simulator-in-ebpf (private draft)",
+    "manuscript_commit": "e2fa90eb",
+    "manuscript_date": "2026-12-08",
+    "venue_status": "OSDI draft (not yet formally submitted)",
+    "aligned_on": "2026-12-31"
+  },
+  "microbenchmarks": {
+    "total_programs": 42,
+    "pure_compute": 29,
+    "helper_and_map": 13,
+    "verifier_pass_x86_64": 42,
+    "verifier_pass_aarch64": 42,
+    "x86_64_pure_compute": {
+      "platform": "KVM on Intel Core Ultra 9 285K",
+      "protocol": "15 samples after 1 warmup, 100000 inner repeats",
+      "geomean_speedup": 1.4653,
+      "paper_reported_speedup": 1.47,
+      "ci95": [
+        1.32,
+        1.63
+      ],
+      "faster_tied_slower": [
+        26,
+        2,
+        1
+      ],
+      "slower_case": "simple_packet (0.86x, 6ns->7ns 1ns integer timer rounding in bpf_prog_test_run)",
+      "code_size_reduction_pct": 46.2,
+      "static_insns_ebpf_to_native": [
+        6952,
+        4443
+      ],
+      "static_insn_reduction_pct": 36.1,
+      "spills_ebpf_to_native": [
+        424,
+        58
+      ],
+      "spill_reduction_pct": 86.3,
+      "standout_programs": {
+        "otel_unwind_scan": 2.707,
+        "bitmap_popcount": 2.392,
+        "cilium_sock_lb": 2.158,
+        "siphash_rot64": 2.0,
+        "rule_bsearch": 1.905,
+        "katran_chash": 1.571,
+        "simple_packet": 0.857
+      },
+      "figure_ref": "fig:micro-29 / tab:micro-rootcause",
+      "bpf_ext_ref_geomean_27_active": 1.242,
+      "bpf_ext_ref_code_reduction_pct": 22.8,
+      "repo_evidence": [
+        "micro/programs/",
+        "corpus/results/kprog_app_coverage_20261107/micro-shared-elf/runtime.json"
+      ]
+    },
+    "aarch64_pure_compute": {
+      "platform": "Bare-metal AWS Graviton2 silicon",
+      "protocol": "3 samples, 100000 inner repeats",
+      "geomean_speedup": 1.777,
+      "paper_reported_speedup": 1.78,
+      "ci95": [
+        1.58,
+        2.01
+      ],
+      "faster_tied_slower": [
+        27,
+        2,
+        0
+      ],
+      "peak_program": {
+        "name": "otel_unwind_scan",
+        "speedup": 3.73
+      },
+      "code_size_reduction_pct": 51.3,
+      "same_host_bpf_ext_overall": 1.208,
+      "same_host_bpf_ext_26_rewritten": 1.23,
+      "same_host_bpf_ext_code_reduction_pct": 14.4,
+      "figure_ref": "fig:perf-apps(b)"
+    },
+    "helper_and_map_13": {
+      "x86_64_speedup_range": [
+        1.4,
+        1.43
+      ],
+      "aarch64_speedup": 1.15,
+      "peak_array_lookup": 1.56
+    }
+  },
+  "production_verifier_coverage": {
+    "figure_ref": "fig:coverage",
+    "table_ref": "tab:refusals",
+    "apps": [
+      "Cilium",
+      "Katran",
+      "Tetragon",
+      "Tracee"
+    ],
+    "x86_64": {
+      "per_app": {
+        "Cilium": {
+          "accepted": 59,
+          "total": 64
+        },
+        "Katran": {
+          "accepted": 1,
+          "total": 1
+        },
+        "Tetragon": {
+          "accepted": 68,
+          "total": 116
+        },
+        "Tracee": {
+          "accepted": 132,
+          "total": 165
+        }
+      },
+      "accepted": 260,
+      "total": 346,
+      "acceptance_pct": 75.1,
+      "rejections_total": 86,
+      "rejections_breakdown": {
+        "bpf_stack_limit_512b": 35,
+        "scalar_memory_or_provenance": 26,
+        "value_interval_or_map_bounds": 15,
+        "verifier_processed_insn_limit": 1,
+        "helper_arg_or_metadata_type": 1,
+        "other_static_checks": 8
+      },
+      "repo_evidence": [
+        "kprog/results/verify-census-x86/20261204T173059Z-refresh3/summary.json",
+        "kprog/verify/"
+      ]
+    },
+    "aarch64": {
+      "per_app": {
+        "Cilium": {
+          "accepted": 27,
+          "total": 27
+        },
+        "Katran": {
+          "accepted": 1,
+          "total": 1
+        },
+        "Tetragon": {
+          "accepted": 66,
+          "total": 114
+        },
+        "Tracee": {
+          "accepted": 120,
+          "total": 154
+        }
+      },
+      "accepted": 214,
+      "total": 296,
+      "acceptance_pct": 72.3,
+      "rejections_total": 82,
+      "rejections_breakdown": {
+        "bpf_stack_limit_512b": 30,
+        "scalar_memory_or_provenance": 0,
+        "value_interval_or_map_bounds": 29,
+        "verifier_processed_insn_limit": 21,
+        "helper_arg_or_metadata_type": 2,
+        "other_static_checks": 0
+      },
+      "repo_evidence": [
+        "kprog/results/verify-census-arm64/20261204T091305Z-refresh/README.md",
+        "kprog/verify/"
+      ]
+    },
+    "post_paper_master_note": "On master after 2026-12-08 (commits 61119906..ac59fa9a), verifier shaping advanced further (e.g., kprog/apps/README.md records 6-app catalog counts and bcf0f7d5 pushed ARM64 Tracee to 100%); those newer runs do not overwrite the 2026-12-08 OSDI draft cohort above."
+  },
+  "production_performance": {
+    "figure_ref": "fig:perf-apps(a)",
+    "protocol": "3 x 180s samples per config; per-call uses BPF stats on (>=100 calls); throughput uses BPF stats off",
+    "x86_64_kvm": {
+      "platform": "KVM on Intel Core Ultra 9 285K (image d29537538491)",
+      "per_app": {
+        "Cilium": {
+          "per_call_speedup": 1.297,
+          "throughput_speedup": 1.289,
+          "entry_code_reduction_pct": 23.0
+        },
+        "Tetragon": {
+          "per_call_speedup": 1.299,
+          "throughput_speedup": 1.129,
+          "kprobe_code_reduction_pct": 24.5
+        },
+        "Katran": {
+          "per_call_speedup": 1.202,
+          "throughput_speedup": 1.033,
+          "code_reduction_pct": 25.8
+        },
+        "Tracee": {
+          "per_call_speedup": 2.476,
+          "throughput_speedup": 2.26,
+          "hot_code_reduction_pct": 11.0
+        }
+      },
+      "geomean_per_call": 1.496,
+      "paper_reported_per_call": 1.5,
+      "geomean_throughput": 1.358,
+      "paper_reported_throughput": 1.36,
+      "repo_evidence": [
+        "kprog/results/timing-summary-20261129/README.md",
+        "kprog/results/x86-rotate-20261129-d295",
+        "kprog/results/x86-tetragon-repeat-20261129"
+      ]
+    },
+    "cilium_controlled_48phase_x86_64": {
+      "platform": "8 vCPU, 64 GiB KVM guests on dedicated physical cores",
+      "packets_forwarded_billions": 4.06,
+      "packet_loss": 0,
+      "median_throughput_speedup": 1.1938,
+      "paper_reported_throughput": 1.19,
+      "restart_noise_ratio": 1.04,
+      "median_entry_latency_ns_jit_to_native": [
+        659.2,
+        463.9
+      ],
+      "median_paired_latency_speedup": 1.4,
+      "repo_evidence": [
+        "corpus/results/cilium_x86_config_parity_counterbalanced_20261010/SUMMARY.md",
+        "corpus/results/cilium_x86_config_parity_counterbalanced_20261010/analysis.json"
+      ]
+    },
+    "aarch64_dgx_spark_kvm": {
+      "platform": "Physical NVIDIA DGX Spark, 4 vCPU 8 GiB KVM guests pinned to homogeneous Cortex-X925 cores",
+      "per_app": {
+        "Cilium": {
+          "per_call_speedup": 1.059,
+          "throughput_speedup": 1.022,
+          "source_run": "kprog/results/arm64-spark-run19-20261202/README.md"
+        },
+        "Tetragon": {
+          "per_call_speedup": 1.444,
+          "throughput_speedup": 1.359,
+          "kprobe_code_reduction_pct": 39.4,
+          "source_run": "kprog/results/arm64-spark-run9-20261129/README.md"
+        },
+        "Katran": {
+          "per_call_speedup": 1.001,
+          "throughput_speedup": 1.028,
+          "code_reduction_pct": 29.9,
+          "source_run": "kprog/results/arm64-spark-run9-20261129/README.md"
+        },
+        "Tracee": {
+          "per_call_speedup": 1.645,
+          "throughput_speedup": 1.512,
+          "hot_code_reduction_pct": 11.0,
+          "source_run": "kprog/results/arm64-spark-run8-20261126/README.md"
+        }
+      },
+      "geomean_per_call": 1.26,
+      "paper_reported_per_call": 1.26,
+      "geomean_throughput": 1.212,
+      "paper_reported_throughput": 1.21
+    }
+  },
+  "safety_and_fidelity": {
+    "linux_failure_selftests": {
+      "x86_64_rejected_of_compiled": [
+        99,
+        101
+      ],
+      "aarch64_rejected_of_compiled": [
+        84,
+        87
+      ],
+      "unsafe_accepted": 0,
+      "note": "Manual disassembly of the 2 x86-64 and 3 AArch64 passing binaries confirms Clang narrowed/removed the invalid access before emission.",
+      "repo_evidence": [
+        "kprog/results/kprog_selftests_20261108/README.md",
+        "kprog/results/five-step-selftests-20261130/README.md"
+      ]
+    },
+    "native_hazard_suites": {
+      "hazard_programs": 95,
+      "division_tests": 16,
+      "unsafe_rejection_pct": 100.0
+    },
+    "differential_fidelity": {
+      "x86_64_silicon": {
+        "host": "Intel Core Ultra 9 285K",
+        "cases_gt": 1200000,
+        "instruction_forms": 1144,
+        "division_fault_forms": 30,
+        "agreement_pct": 100.0,
+        "repo_evidence": [
+          "kprog/results/kprog_fidelity_20261107/differential/x86-cmp-signed-current/README.md",
+          "kprog/results/kprog_fidelity_20261107/differential/x86-divide-published"
+        ]
+      },
+      "aarch64_silicon_and_qemu": {
+        "spark_host": "NVIDIA DGX Spark",
+        "spark_cases": 509000,
+        "spark_forms": 497,
+        "qemu_cases": 926000,
+        "qemu_forms": 807,
+        "qemu_flag_branch_sequences": 97,
+        "agreement_pct": 100.0,
+        "repo_evidence": [
+          "kprog/results/kprog_fidelity_20261107/differential/arm64-current-core/README.md",
+          "kprog/fidelity/run-arm64.sh"
+        ]
+      }
+    }
+  },
+  "formal_verification": {
+    "table_ref": "tab:mechanization",
+    "paper_snapshot_route": "Generated-contract Lean 4 route (2026-11-09 commits 98122928d / 099a096fb, retained in Git history prior to 2026-11-16 ClightRefinement migration)",
+    "paper_snapshot_commits": [
+      "98122928d8",
+      "099a096fb8"
+    ],
+    "shared_isa_specs": 138,
+    "lean4_modules": {
+      "total": 306,
+      "aarch64": 70,
+      "x86_64": 86,
+      "shared": 150
+    },
+    "complete_theorems": {
+      "total": 2065,
+      "aarch64": 813,
+      "x86_64": 1150,
+      "shared": 102,
+      "lean_kernel_axioms_only": 1442,
+      "ofReduceBool": 623,
+      "native_decide": 488,
+      "sorry_admit_axiom_opaque_unsafe_partial": 0
+    },
+    "c_reference_tests": 248,
+    "c_reference_total_cases": 124531802,
+    "compile_time_assertions": 1049,
+    "clang_bytecode_validated_units": 124,
+    "external_isa_crosscheck": {
+      "armv9_4_asl_sail_comparisons": 5016,
+      "armv9_4_operations": 74,
+      "x86_64_sail_and_acl2_forms": 63
+    },
+    "current_master_route": {
+      "route": "Direct ClightRefinement over exported C simulator bodies against external x86lean and LNSym bindings",
+      "entry": "kprog/formal/README.md",
+      "migration_and_retirement_record": "kprog/formal/results/legacy-retirement/README.md",
+      "history_record": "kprog/formal/HISTORY.md"
+    }
+  },
+  "tcb_and_load_cost": {
+    "tcb_table_ref": "tab:tcb",
+    "verifier_c_delta_lines": {
+      "added": 527,
+      "removed": 72,
+      "verifier_rules_changed": 0
+    },
+    "kernel_load_module_loc": 1191,
+    "native_linker_loc": 8073,
+    "x86_64_simulator_headers_loc": 5060,
+    "aarch64_simulator_headers_loc": 3387,
+    "specializer_and_lowering_loc": 6720,
+    "operation_tokens": {
+      "x86_64": 72,
+      "aarch64": 74
+    },
+    "load_cost_figure_ref": "fig:load-cost",
+    "load_cost_29_micro_x86_64_ms": {
+      "standard_ebpf_median_ms": 1.869,
+      "simulator_verifier_check_median_ms": 2.529,
+      "total_native_install_median_ms": 116.192,
+      "repo_evidence": "corpus/results/kprog_app_coverage_20261107/micro-shared-elf/runtime.json"
+    },
+    "synthetic_scaling": {
+      "binaries_tested": 8,
+      "sizes_insns": [
+        100,
+        1000
+      ],
+      "all_passed_exact": true,
+      "max_1000_insn_pointer_dense_ebpf_insns": 3047,
+      "max_verify_latency_ms_lt": 1.0,
+      "repo_evidence": "kprog/fidelity/scale_probe.c"
+    }
+  }
+}

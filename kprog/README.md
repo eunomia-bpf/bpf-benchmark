@@ -1,37 +1,30 @@
-# kprog native simulator and loader
+# kprog (NativeBPF): Simulator-Verified Native Kernel Extensions
 
-This directory holds the kprog native loader/linker, proof-producing
-simulators, and formal contracts. Start with the current
-[design](docs/design.md) and [evaluation](docs/evaluation.md).
+This directory holds the **kprog / NativeBPF** implementation: dual-ISA x86-64 and AArch64
+CPU simulators, load-time specializer and four verifier lowering passes, trusted native
+loader/linker, formal Lean 4 proofs, hardware differential fidelity suite, and per-application
+reproduction harness.
 
-The goal is deliberately narrow: use a real eBPF program as a verifier-facing simulator
-for a native-like instruction stream, then execute it through
-`BPF_PROG_TEST_RUN`. Current x86 proof artifacts hardcode the guest instruction
-stream in the `.bpf.c` source so the verifier sees a fixed program, while packet
-input supplies only the benchmark data.
+Start here:
+- **OSDI draft paper alignment & full results:** [docs/evaluation.md](docs/evaluation.md) and structured ledger [results/osdi-paper-summary.json](results/osdi-paper-summary.json) (verify without a VM via `python3 kprog/tools/verify_paper_alignment.py`)
+- **Design & trust boundary:** [docs/design.md](docs/design.md)
+- **Build, verify, and benchmark commands:** [docs/README.md](docs/README.md)
+- **Per-application source catalog & reproduction runner:** [apps/README.md](apps/README.md) (`./kprog/apps/run.sh`)
+- **Formal verification (`ClightRefinement` & OSDI snapshot provenance):** [formal/README.md](formal/README.md)
 
 Current layout:
 
-- `loader/`: shared Rust loader that opens a BPF object and runs
-  `BPF_PROG_TEST_RUN`. The planned next shape is to keep it as a very thin
-  bytecode linker for JSON-generated proof artifacts, not a semantic optimizer:
-  C supplies verifier-visible simulator/helper bytecode, Python emits concrete
-  proof fragments, and the loader only links/fixes/loads them.
-- `x86/`: simulator for the x86-64 instruction subset emitted by the current
-  native micro and application kernels.
-- `arm64/`: simulator for the AArch64 instruction subset emitted by the same
-  workload-derived kernels. Neither directory implements the complete target
-  ISA.
-- `formal/`: a Lean 4 model and machine-checked refinement theorem for the
-  shared register-transfer/tag-policy fragment. Its scope is intentionally
-  smaller than either C simulator implementation.
-- `libnativeloader/`: shared native loader and linker integration used by the
-  benchmark paths.
+- `x86/`: x86-64 simulator headers, specializer, and verifier lowering passes (`72` operation tokens).
+- `arm64/`: AArch64 simulator headers, specializer, and verifier lowering passes (`74` operation tokens).
+- `verify/`: per-program unmodified Linux verifier census and guest verification harnesses (`requests.py`, `gen.py`, `run_guest.sh`, `run_guest_arm64.sh`).
+- `apps/`: per-application catalog, manifests, and unified reproduction runner (`./kprog/apps/run.sh`) for Katran, BCC, OpenTelemetry eBPF Profiler, Cilium, Tetragon, and Tracee.
+- `formal/`: Lean 4 verification tree (current `ClightRefinement` against `x86lean` and `LNSym`, plus provenance pointer to the 2026-11-09 `2,065`-theorem OSDI draft snapshot).
+- `fidelity/`: hardware differential suites and synthetic scaling probes (`scale_probe.c`, `run-arm64.sh`).
+- `libnativeloader/` & `trusted_loader.cpp`: native linker (`native-link`), shared loader library, and kernel-backed trusted specialization daemon (`trusted_service.py`, `trusted_generation.py`).
+- `tools/`: zero-VM paper alignment checker ([`verify_paper_alignment.py`](tools/verify_paper_alignment.py)).
 - `test/`: workload-derived native and BPF test programs.
 
-Build and smoke targets, plus the raw result locations, are listed in the
-[kprog entry point](docs/README.md). The framework stores raw benchmark
-results under `micro/results/` and `corpus/results/`.
+Raw benchmark results live under `micro/results/`, `corpus/results/`, and `kprog/results/`.
 
 ### Readonly object identity at the proof/native boundary
 
@@ -94,7 +87,7 @@ complete mismatch streams. Counts describe the enumerated forms in that report.
 | [x86 CMP, header 4fe6817](results/kprog_fidelity_20261107/differential/x86-cmp-signed-current/README.md) | 1144 / 1,171,456 | Real CPU/C/canonical: zero differences, zero unavailable forms |
 | [x86 RORX, header 47fb5565](results/kprog_fidelity_20261107/differential/x86-rorx-current/README.md) | 4 / 4096 | Real CPU/C/canonical: zero differences, zero unavailable forms |
 | [x86 numeric tokens, header 47fb5565 / memory 3ba4bc78](results/kprog_fidelity_20261107/differential/x86-numeric-tokens/README.md) | 32 route/forms / 32,768 | Four tokens, raw/direct entries, real CPU/C/canonical: zero differences |
-| [ARM core, header c21833de](results/kprog_fidelity_20261107/differential/arm64-current-core/README.md) | 807 / 826,368 | QEMU/C/canonical: zero differences, zero unavailable forms; real ARM execution pending |
+| [ARM core, header c21833de](results/kprog_fidelity_20261107/differential/arm64-current-core/README.md) | 807 / 826,368 | QEMU/C/canonical: zero differences, zero unavailable forms (later expanded to 926K QEMU cases + 509K / 497 forms on physical NVIDIA DGX Spark silicon in the OSDI draft; see [docs/evaluation.md](docs/evaluation.md)) |
 
 The focused RORX result checks the four existing register/memory forms at
 32/64-bit widths and immediate 7. It does not relabel the older 1144-form CMP

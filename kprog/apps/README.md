@@ -14,6 +14,17 @@ Each application directory records its pinned upstream submodule commit, native 
 
 Geomean frozen baselines across all six applications: **x86-64 `1.330x`**, **AArch64 `1.600x`**.
 
+> **Relationship to the OSDI draft paper (`NativeBPF`, 2026-12-08):** The table above tracks
+> the broader 6-application reproduction catalog with post-2026-12-08 `master` verifier counts
+> and historical cross-platform `Frozen Baseline` references (`kprog/results/arm64-reported-20261202`).
+> The OSDI draft paper (`docs/kprog-simulator-in-ebpf/` @ `e2fa90eb`) evaluates the four
+> production applications (`Cilium`, `Katran`, `Tetragon`, `Tracee`) on unified x86-64 KVM
+> (**1.50×** per-call / **1.36×** throughput geomean) and physical NVIDIA DGX Spark Cortex-X925 KVM
+> (**1.26×** per-call / **1.21×** throughput geomean), with **260/346 (75.1%)** x86-64 and
+> **214/296 (72.3%)** AArch64 unmodified verifier acceptance. See
+> [`kprog/docs/evaluation.md`](../docs/evaluation.md) and
+> [`kprog/results/osdi-paper-summary.json`](../results/osdi-paper-summary.json).
+
 ## Quick Commands
 
 ```sh

@@ -45,6 +45,28 @@ fetch without access, and no documented command needs them. See
 The upstream kernel RFC described in [`kinsn/README.md`](kinsn/README.md) is a
 later redesign and is not the kernel code of this artifact.
 
+## kprog / NativeBPF (OSDI Draft)
+
+This repository also hosts **kprog / NativeBPF** (OSDI draft manuscript in the private
+`docs/kprog-simulator-in-ebpf/` submodule, pinned at `e2fa90eb`), which verifies untrusted
+x86-64 and AArch64 native kernel extensions through the unmodified Linux eBPF verifier via
+a specialized CPU simulator and executes accepted binaries natively.
+
+| Paper part | Location |
+| --- | --- |
+| Overview, architecture, and trusted specialization pipeline | [`kprog/README.md`](kprog/README.md), [`kprog/docs/design.md`](kprog/docs/design.md) |
+| OSDI draft evaluation alignment, tables, and historical 2026-06-14 snapshot | [`kprog/docs/evaluation.md`](kprog/docs/evaluation.md) |
+| Machine-readable paper-to-evidence ledger & zero-VM consistency checker | [`kprog/results/osdi-paper-summary.json`](kprog/results/osdi-paper-summary.json), [`kprog/tools/verify_paper_alignment.py`](kprog/tools/verify_paper_alignment.py) |
+| x86-64 & AArch64 simulators, verifier lowering, and native linker | [`kprog/x86/`](kprog/x86/), [`kprog/arm64/`](kprog/arm64/), [`kprog/libnativeloader/`](kprog/libnativeloader/), [`kprog/trusted_loader.cpp`](kprog/trusted_loader.cpp) |
+| Unmodified verifier census harness & per-application reproduction catalog | [`kprog/verify/`](kprog/verify/), [`kprog/apps/README.md`](kprog/apps/README.md) |
+| Lean 4 formal proofs (`ClightRefinement` + OSDI snapshot provenance) | [`kprog/formal/README.md`](kprog/formal/README.md) |
+| Hardware differential fidelity & synthetic scaling probes | [`kprog/fidelity/`](kprog/fidelity/), [`kprog/results/kprog_fidelity_20261107/`](kprog/results/kprog_fidelity_20261107/) |
+
+```bash
+python3 kprog/tools/verify_paper_alignment.py   # zero-VM paper-to-artifact consistency check
+./kprog/apps/run.sh unit                        # verifier shaping unit tests (33 tests)
+```
+
 Auto-research framework and benchmark for agentic OS kernel extension
 optimization.
 

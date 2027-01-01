@@ -1,4 +1,94 @@
-# Native Kernel Execution Evaluation
+# kprog / NativeBPF Evaluation (OSDI Draft Alignment)
+
+> **Paper alignment (`docs/kprog-simulator-in-ebpf/` @ `e2fa90eb`, 2026-12-08):**
+> This top section aligns `kprog/` with the current **NativeBPF** OSDI draft manuscript
+> (not yet formally submitted). All structured claims and artifact pointers are tracked in
+> [`kprog/results/osdi-paper-summary.json`](../results/osdi-paper-summary.json) and can be
+> checked without a VM via `python3 kprog/tools/verify_paper_alignment.py`.
+> The earlier 2026-06-14 six-application evaluation snapshot is preserved verbatim below
+> under [Historical Evaluation Snapshot (2026-06-14)](#historical-evaluation-snapshot-2026-06-14).
+
+## OSDI Draft Research Questions & Headline Results
+
+The NativeBPF OSDI draft evaluates dual-ISA (x86-64 and AArch64) simulator-backed native
+verification and execution across four research questions:
+
+- **RQ1 (Coverage):** 42/42 microbenchmarks (29 pure compute + 13 helper/map) pass the
+  unmodified Linux verifier and match default JIT outputs identically on both ISAs. Across
+  four production applications (`Cilium`, `Katran`, `Tetragon`, `Tracee`), the unmodified
+  verifier accepts **260/346 (75.1%)** on x86-64 and **214/296 (72.3%)** on AArch64, safely
+  falling back to the Linux eBPF JIT per program for rejected binaries (`0` missing-ISA
+  rejections; `100%` packet delivery across Katran and Cilium's 4.06B-packet forwarding runs).
+- **RQ2 (Safety & Fidelity):** `0` unsafe native binaries accepted across Linux C
+  `__failure` verifier selftests (**99/101** x86-64 and **84/87** AArch64 rejected; the 2
+  x86-64 and 3 AArch64 passing binaries had the invalid access narrowed/removed by native
+  Clang compilation) and **100%** rejection across **95** native hazard programs plus **16**
+  division tests. Hardware differential tests achieve **100% bit-exact agreement** across
+  **>1.2M** cases (1,144 forms + 30 division fault forms) on Intel Core Ultra 9 285K,
+  **509K** cases (497 forms) on NVIDIA DGX Spark silicon, and **926K** cases (807 forms + 97
+  flag branches) under userspace QEMU.
+- **RQ3 (Performance):** Pure compute microbenchmarks (29 programs) achieve geometric mean
+  speedups over the default JIT of **1.47×** on x86-64 (95% CI `1.32–1.63`, `-46.2%` code
+  size, `-36.1%` static insns `6,952 → 4,443`, `-86.3%` stack spills `424 → 58`) and
+  **1.78×** on bare-metal AArch64 Graviton2 (95% CI `1.58–2.01`, `-51.3%` code size, peak
+  `3.73×` on `otel_unwind_scan`). The 13 helper/map microbenchmarks gain `1.40×–1.43×` on
+  x86-64 and `1.15×` on AArch64 (peak `1.56×`). Across the four production applications,
+  native execution achieves geometric mean speedups of **1.50× per call** / **1.36×
+  throughput** on x86-64 KVM (Tracee `2.48×` / `2.26×`) and **1.26× per call** / **1.21×
+  throughput** on physical NVIDIA DGX Spark Cortex-X925 KVM (Tracee `1.65×` / `1.51×`,
+  Tetragon `1.44×` / `1.36×`).
+- **RQ4 (Verification & Load Cost):** Across the 29 x86-64 microbenchmarks, unmodified
+  kernel verifier checking of the eBPF simulator takes **2.53 ms** median vs. **1.87 ms** for
+  a standard eBPF load (`<1 ms` kernel delta), with **116.2 ms** total median installation
+  latency dominated by one-time userspace linking and specialization. All 8 synthetic
+  100/1,000-instruction scaling binaries pass with exact outputs; the 1,000-instruction
+  pointer-dense binary lowers to `3,047` eBPF instructions verified in `<1 ms`.
+
+## OSDI Draft Summary Tables
+
+### 1. Production Verifier Coverage (`fig:coverage`, `tab:refusals`)
+
+| Application | x86-64 Accepted | AArch64 Accepted | Primary Evidence |
+| --- | :---: | :---: | --- |
+| Cilium | 59 / 64 (92.2%) | 27 / 27 (100%) | [`verify-census-x86`](../results/verify-census-x86/20261204T173059Z-refresh3/summary.json), [`verify-census-arm64`](../results/verify-census-arm64/20261204T091305Z-refresh/README.md) |
+| Katran | 1 / 1 (100%) | 1 / 1 (100%) | same |
+| Tetragon | 68 / 116 (58.6%) | 66 / 114 (57.9%) | same |
+| Tracee | 132 / 165 (80.0%) | 120 / 154 (77.9%) | same |
+| **Total (4 OSDI apps)** | **260 / 346 (75.1%)** | **214 / 296 (72.3%)** | Rejection split below (`86` x86-64, `82` AArch64) |
+
+Remaining rejections (`tab:refusals`, 0 missing-ISA):
+- **x86-64 (86):** 35 BPF 512B stack limit, 26 scalar memory access / pointer provenance, 15 value interval / map bounds, 1 verifier processed instruction limit, 1 helper arg/metadata type, 8 other static verifier checks.
+- **AArch64 (82):** 30 BPF 512B stack limit, 0 scalar/provenance, 29 value interval / map bounds, 21 verifier processed instruction limit, 2 helper arg/metadata type, 0 other.
+
+*Post-draft `master` note:* Commits on `master` after 2026-12-08 (`61119906`..`ac59fa9a`) continued improving verifier shaping (for example, [`kprog/apps/README.md`](../apps/README.md) tracks the broader 6-application catalog and commit `bcf0f7d5` pushed AArch64 Tracee to 100%). Those later improvements are tracked separately and do not retroactively alter the 2026-12-08 OSDI draft numbers above.
+
+### 2. Production Performance (`fig:perf-apps`, 3 × 180 s samples vs. Default JIT)
+
+| Application | x86-64 Per-Call | x86-64 Throughput | AArch64 (DGX Spark) Per-Call | AArch64 (DGX Spark) Throughput | Primary Evidence |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Cilium | 1.297× | 1.289× | 1.059× | 1.022× | [`timing-summary-20261129`](../results/timing-summary-20261129/README.md), [`arm64-spark-run19`](../results/arm64-spark-run19-20261202/README.md) |
+| Tetragon | 1.299× | 1.129× | 1.444× | 1.359× | [`x86-tetragon-repeat-20261129`](../results/x86-tetragon-repeat-20261129), [`arm64-spark-run9`](../results/arm64-spark-run9-20261129/README.md) |
+| Katran | 1.202× | 1.033× | 1.001× | 1.028× | [`timing-summary-20261129`](../results/timing-summary-20261129/README.md), [`arm64-spark-run9`](../results/arm64-spark-run9-20261129/README.md) |
+| Tracee | 2.476× | 2.260× | 1.645× | 1.512× | [`timing-summary-20261129`](../results/timing-summary-20261129/README.md), [`arm64-spark-run8`](../results/arm64-spark-run8-20261126/README.md) |
+| **Geomean (4 apps)** | **1.50×** (`1.496×`) | **1.36×** (`1.358×`) | **1.26×** (`1.260×`) | **1.21×** (`1.212×`) | [`osdi-paper-summary.json`](../results/osdi-paper-summary.json) |
+
+- **Controlled 48-phase Cilium study (x86-64, 8 vCPU / 64 GiB, 4.06B packets zero loss):** **1.19×** (`1.1938×`) median throughput vs. `1.04×` restart noise, reducing median entry latency from `659.2 ns` to `463.9 ns` (**1.40×** paired speedup) — [`corpus/results/cilium_x86_config_parity_counterbalanced_20261010/SUMMARY.md`](../../corpus/results/cilium_x86_config_parity_counterbalanced_20261010/SUMMARY.md).
+- **Comparison vs. BPF-Ext (ATC '26):** x86-64 29 microbenchmarks **1.47×** vs. **1.24×** (27 active), `-46.2%` vs. `-22.8%` emitted code size; identical bare-metal Graviton2 AArch64 29 microbenchmarks **1.78×** vs. **1.21×** overall (`1.23×` on 26 rewritten), `-51.3%` vs. `-14.4%` code size.
+
+### 3. Formal Verification, TCB, and Provenance (`tab:tcb`, `tab:mechanization`)
+
+- **Kernel load path (`tab:tcb`):** `+527 / -72` lines around `bpf_check` in `verifier.c` relative to `bpf-next` (zero verifier static-analysis rule changes); `72` x86-64 and `74` AArch64 operation tokens; load module `1,191` LoC, linker `8,073` LoC, x86-64 headers `5,060` LoC, AArch64 headers `3,387` LoC, specializer & lowering `6,720` LoC.
+- **Formal proof provenance (`tab:mechanization`):** The OSDI draft cites the 2026-11-09 generated-contract Lean 4 snapshot (commits `98122928d8` / `099a096fb8`: `138` shared ISA specs, `306` Lean 4 modules, `2,065` complete theorems with `0` `sorry`/`admit`/`axiom`/`opaque`/`unsafe`/`partial`, `248` C reference tests / `124,531,802` cases, `1,049` compile-time assertions, `124` Clang compiled-bytecode units, `5,016` Armv9.4 ASL Sail comparisons + `63` x86-64 Sail/ACL2 forms). On 2026-11-16, `master` retired that generated-contract route into Git history ([`kprog/formal/results/legacy-retirement/README.md`](../formal/results/legacy-retirement/README.md)) and migrated `kprog/formal/` to direct `ClightRefinement` proofs against external `x86lean` and `LNSym` bindings ([`kprog/formal/README.md`](../formal/README.md)).
+
+---
+
+## Historical Evaluation Snapshot (2026-06-14)
+
+The remainder of this file preserves the earlier 2026-06-14 six-application evaluation snapshot
+(x86 KVM + AWS `t4g.small`, prior to the DGX Spark Cortex-X925 runs, Tracee repairs, and
+unmodified verifier census) verbatim as historical record.
+
+### Native Kernel Execution Evaluation (2026-06-14 Snapshot)
 
 Last updated: 2026-06-14
 

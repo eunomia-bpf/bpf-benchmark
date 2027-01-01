@@ -1,5 +1,17 @@
 # Native simulator verification
 
+> **OSDI draft paper provenance (`Table 3` / `tab:mechanization` vs. current `master`):**
+> The NativeBPF OSDI draft (`docs/kprog-simulator-in-ebpf/` @ `e2fa90eb`) reports the
+> 2026-11-09 generated-contract Lean 4 snapshot (commits `98122928d8` / `099a096fb8`:
+> 138 shared ISA specs, 306 Lean 4 modules, 2,065 complete theorems with 0 `sorry`/`admit`/custom `axiom`,
+> 248 C reference tests / 124,531,802 cases, 1,049 compile-time assertions, 124 Clang bytecode units,
+> 5,016 Armv9.4 ASL Sail comparisons, and 63 x86-64 Sail/ACL2 forms).
+> On 2026-11-16, `master` retired that generated-contract route into Git history
+> ([`results/legacy-retirement/README.md`](results/legacy-retirement/README.md)) and migrated
+> this directory to direct `ClightRefinement` proofs over exported C simulator bodies against
+> `x86lean` and `LNSym` (described below). See [HISTORY.md](HISTORY.md) and
+> [`kprog/results/osdi-paper-summary.json`](../results/osdi-paper-summary.json) for both routes.
+
 This directory executes the actual exported kprog C simulator bodies in
 Clight and proves correspondence with external Lean ISA models. The goal is
 refinement for every implemented operation and one composed dispatcher-step
