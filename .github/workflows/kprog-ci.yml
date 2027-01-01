@@ -22,12 +22,13 @@ jobs:
         with:
           fetch-depth: 0
           filter: blob:none
+          sparse-checkout-cone-mode: false
           sparse-checkout: |
-            README.md
-            .gitmodules
-            kprog
-            docs
-          sparse-checkout-cone-mode: true
+            /*
+            !/vendor/
+            !/corpus/build/
+            !/micro/build/
+            !/docs/tmp/
 
       - name: Verify kprog OSDI paper alignment and links
         run: python3 kprog/tools/verify_paper_alignment.py
