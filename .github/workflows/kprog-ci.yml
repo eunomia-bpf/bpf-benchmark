@@ -19,6 +19,15 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout: |
+            README.md
+            .gitmodules
+            kprog
+            docs
+          sparse-checkout-cone-mode: true
 
       - name: Verify kprog OSDI paper alignment and links
         run: python3 kprog/tools/verify_paper_alignment.py

@@ -30,7 +30,7 @@ theorem per ISA. That complete argument is still in progress; the
   execution, memory, caller and native-state refinement proofs.
   [KProgFormal.lean](KProgFormal.lean) exposes the integrated library.
 - [c/](c/) contains C export profiles. The existing Clight export target
-  generates imports from them; [build/](build/) holds build products.
+  generates imports from them; `build/` holds build products.
 - [oracles/](oracles/) and [tools/](tools/) contain semantic comparisons and
   their drivers. [ReferenceMain.lean](ReferenceMain.lean) uses the same
   specification bindings as the proofs.
